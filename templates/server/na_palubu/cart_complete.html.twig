@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Košík{% endblock %}
+{% block body %}
+    <div class="bg-blue">
+        <div class="cart cart-complete-page">
+            <img src="images/content/horiz-wave.svg" class="cart-wave">
+            <img src="images/content/oval4.svg" class="cart-circle">
+            <div class="container">
+                <div class="cart-heading">
+                    <div class="tab-menu top-menu">
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <a href="" style="cursor: not-allowed;" class="nav-link" aria-selected="true">
+                                    01. Košík
+                                    <img src="images/content/line.png" class="nav-link-image">
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="" style="cursor: not-allowed;" class="nav-link">
+                                    02. Pokladna
+                                    <img src="images/content/line.png" class="nav-link-image">
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="#" class="nav-link active">
+                                    03. Hotovo
+                                    <img src="images/content/line.png" class="nav-link-image">
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="cart-complete">
+                    <div class="row">
+                        <div class="col-12 col-md-8">
+                            <h3>Děkujeme za Vaši objednávku.</h3>
+                            <p>Váš termín byl nyní předběžně rezervován. Na Vámi zadanou e-mailovou adresu obdržíte zálohovou fakturu spolu s dalšími důležitými informacemi.</p>
+                            <p class="mt-2">Zálohu můžete snadno uhradit prostřednictvím QR kódu.</p>
+                            <p class="mt-2">V případě jakýchkoli dotazů nás neváhejte kontaktovat.</p>
+                            <p class="mt-2">Tým Napalubu</p>
+                        </div>
+                        {% if qr %}
+                            <div class="col-12 col-md-4 text-center text-md-start mt-3">
+                                <p>{{ qr|raw }}</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

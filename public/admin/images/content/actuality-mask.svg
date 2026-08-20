@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="487px" height="360px" viewBox="0 0 487 360" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>aktualita-Mask</title>
+    <defs>
+        <path d="M222.992952,422.63691 C262.687262,422.63691 343.200311,409.458472 374.763713,373.819263 C389.96446,356.655632 400.138096,326.48932 407.821717,304.823657 C427.317699,249.850436 421.9641,183.925095 421.9641,127.083474 C421.9641,1.32342226 353.599974,-61.634024 246.283889,-61.634024 C229.386878,-61.634024 214.632581,-61.6647283 168.526105,-62.269669 C122.419629,-62.8746098 105.213829,-69.1169526 87.4133646,-48.2880901 C44.7509677,1.63247362 71.5584648,281.862454 75.9702092,305.064541 C94.9114051,404.679396 135.950594,422.63691 222.992952,422.63691 Z" id="path-1"></path>
+    </defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="aktualita_grafika" transform="translate(-744.000000, -2839.000000)">
+            <g id="další-aktuality" transform="translate(0.000000, 2523.000000)">
+                <g id="foto" transform="translate(744.179051, 316.170886)">
+                    <mask id="mask-2" fill="white">
+                        <use xlink:href="#path-1"></use>
+                    </mask>
+                    <use id="aktualita-Mask" fill="#D8D8D8" transform="translate(243.123271, 179.513639) scale(-1, -1) rotate(90.000000) translate(-243.123271, -179.513639) " xlink:href="#path-1"></use>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

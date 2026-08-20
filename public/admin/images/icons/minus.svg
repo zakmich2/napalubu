@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="3px" viewBox="0 0 20 3" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>minus</title>
+    <defs>
+        <path d="M0.99180311,2.85714286 C0.444045377,2.85714286 0,2.41071429 0,1.85785294 L0,0.999289921 C0,0.447397337 0.455305576,0 0.99180311,0 L19.0081969,0 C19.5559546,0 20,0.446428571 20,0.999289921 L20,1.85785294 C20,2.40974552 19.5446944,2.85714286 19.0081969,2.85714286 L0.99180311,2.85714286 Z" id="path-1"></path>
+    </defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Co-je-potřeba-vědět_grafika" transform="translate(-270.000000, -1140.000000)">
+            <g id="accordeons" transform="translate(238.000000, 881.000000)">
+                <g id="aktivní" transform="translate(0.000000, 222.000000)">
+                    <g id="Group-2" transform="translate(32.000000, 19.000000)">
+                        <g id="icon" transform="translate(0.000000, 18.000000)">
+                            <mask id="mask-2" fill="white">
+                                <use xlink:href="#path-1"></use>
+                            </mask>
+                            <use id="minus" fill="#2577DB" xlink:href="#path-1"></use>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

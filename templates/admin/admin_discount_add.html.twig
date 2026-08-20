@@ -1,0 +1,23 @@
+{% extends 'admin/admin_layout.html.twig' %}
+{% block title %}
+    <title>NaPalubu Admin - Věrnostní slevy }}</title>
+{% endblock %}
+{% block adminContent %}
+    <h1 class="mb-4">Přidat e-mail a počet objednávek</h1>
+
+    <div id="flash" class="mb-3"></div>
+
+    <form id="add-order-form" method="post" action="{{ path('admin_add_discount') }}" class="row g-3">
+        <div class="col-md-6">
+            <label for="email" class="form-label">E-mail</label>
+            <input type="email" id="email" name="email" class="form-control" required placeholder="např. uzivatel@domena.cz">
+        </div>
+        <div class="col-md-3">
+            <label for="count" class="form-label">Počet</label>
+            <input type="number" id="count" name="count" class="form-control" value="1" min="1" required>
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Přidat</button>
+        </div>
+    </form>
+{% endblock %}

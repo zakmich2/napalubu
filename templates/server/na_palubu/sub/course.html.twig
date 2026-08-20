@@ -1,0 +1,34 @@
+<div class="col-lg-4 col-md-6">
+    <a href="{{ item.getUrl() }}" class="offer">
+        <div class="image">
+            <img src="{{ asset(item.getPhoto()) }}" class="img-fluid w-100 maskMilnik">
+            <div class="subinfo subinfo-image">
+                <div class="text-center">
+                    <img src="images/logo/logo-kapitan1.svg" class="img-fluid">
+                </div>
+            </div>
+        </div>
+        <div class="desc">
+            <h4 class="h4-blue">{{ item.getTitle() }}</h4>
+            <p>od {{ item.getPrizeFrom() }}</p>
+            <div class="row offer-infos">
+                <div class="col-6">
+                    {% if colour == 'white' %}
+                        <img src="images/icons/point-white.png" class="img-fluid">
+                    {% else %}
+                        <img src="images/icons/point.png" class="img-fluid">
+                    {% endif %}
+                    <span>{{ item.getHarbour() }}</span>
+                </div>
+                <div class="col-6 text-end">
+                    {% if colour == 'white' %}
+                        <img src="images/icons/cert-white.png" class="img-fluid">
+                    {% else %}
+                        <img src="images/icons/cert.png" class="img-fluid">
+                    {% endif %}
+                    <span>{{ item.getLicence() }}</span>
+                </div>
+            </div>
+        </div>
+    </a>
+</div>

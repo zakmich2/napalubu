@@ -1,0 +1,84 @@
+//ACTUALITIES
+.actualities
+  padding-top: 250px
+  padding-bottom: 150px
+  position: relative
+  &-gray
+    background-color: $blue-ice
+  &-box
+    padding: 0 100px
+  .row
+    margin-left: -40px
+    margin-right: -40px
+  .col-lg-6
+    padding: 0 40px
+  &-wave
+    position: absolute
+    left: 0
+    top: -220px
+  h2
+    margin-bottom: 50px
+  &-circle
+    position: absolute
+    right: -80px
+    top: -60px
+    height: 290px
+    z-index: 4
+.actuality
+  display: block
+  text-decoration: none
+  margin-bottom: 70px
+  .image
+    margin-bottom: 30px
+    position: relative
+    height: 360px
+    .bg
+      -webkit-mask-image: url("../images/content/actuality-mask.svg")
+      mask-image: url("../images/content/actuality-mask.svg")
+      -webkit-mask-repeat: round
+      mask-repeat: round
+    &-info
+      position: absolute
+      bottom: 15px
+      right: -15px
+      width: 80px
+      height: 80px
+      display: flex
+      align-items: center
+      justify-content: center
+      background-color: $blue-light
+      border-radius: 80px
+      padding: 7px
+      span
+        font-size: 11px
+        font-weight: 700
+        color: $white
+        display: block
+        text-align: center
+        text-transform: uppercase
+  h4
+    margin-bottom: 0
+  &-page
+    padding-bottom: 100px
+    h1
+      display: table
+      margin-bottom: 40px
+    h5
+      font-size: 24px
+      line-height: 35px
+      color: $white
+      opacity: 0.8
+      margin-bottom: 30px
+    p
+      opacity: 0.8
+      font-size: 18px
+      line-height: 1.67
+      margin-bottom: 30px
+      font-weight: 300
+      a
+        color: $white
+        text-decoration: none
+        &:hover
+          text-decoration: underline
+    &-box
+      //padding: 0 200px

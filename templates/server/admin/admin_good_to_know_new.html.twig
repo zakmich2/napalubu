@@ -1,0 +1,25 @@
+{% extends 'admin/admin_layout.html.twig' %}
+{% block adminContent %}
+    <div class="col-xl-12 col-md-12 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12">
+                        {{ form_start(form) }}
+                        {{ form_errors(form) }}
+                        {{ form_row(form.Name)}}
+                        {{ form_row(form.Type, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_row(form.OrderNum, {'attr': {'class': ''}})}}
+                        {{ form_widget(form.Content, {'label': '', 'id': 'editor'}) }}
+                        {{ form_row(form.save, { 'label': 'Uložit' }) }}
+                        {{ form_end(form) }}
+                    </div></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function () {
+            $('#summernote').summernote();
+        });
+    </script>
+{% endblock %}

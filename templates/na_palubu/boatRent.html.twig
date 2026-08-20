@@ -1,0 +1,150 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+Pronájem lodí & kapitánské kurzy | Slapy, Orlík & Vltava | Napalubu.eu
+{% endblock %}
+
+{% block body %}
+    <div class="slider">
+        <div class="image">
+            <div class="bg" style="background-image: url('{{asset('images/slider/slide7.jpg')}}')"></div>
+        </div>
+        <div class="container">
+            <div class="content">
+                <h1 class="h1-center h1-white">Pronájem lodí & kapitánské kurzy</h1>
+            </div>
+        </div>
+        <div class="slider-divider"></div>
+        <div class="slider-button slider-button-full">
+            <a href="javascript: ScrollToCallendar();" class="btn-my btn-my-red lh-60">KALENDÁŘ OBSAZENOSTI LODÍ</a>
+        </div>
+        <div class="slider-wave">
+            <img src="{{ asset('images/content/vlna.png') }}" class="img-fluid">
+        </div>
+    </div>
+    <div class="wrapper-blue offers-page">
+        <div class="container">
+            <h2 class="h2-white text-center">Nabídka lodí, kapitánských kurzů a plaveb</h2>
+            <div class="text-center">
+                <h3 class="d-inline-block"><span>Lodě bez průkazu</span><img src="{{ asset('images/content/line.png') }}"></h3>
+            </div>
+            <div class="row row-white">
+                {% for boat in noVmpBoats %}
+                    {% include 'na_palubu/sub/boat.html.twig' with {'colour': 'white'} %}
+                {% endfor %}
+            </div>
+
+            <div class="text-center">
+                <h3 class="d-inline-block"><span>Lodě s průkazem VMP</span><img src="images/content/line.png"></h3>
+            </div>
+            <div class="row row-white">
+                {% for boat in vmpBoats %}
+                    {% include 'na_palubu/sub/boat.html.twig' with {'colour': 'white'} %}
+                {% endfor %}
+            </div>
+            <div class="text-center" id="captainSail">
+                <h3 class="d-inline-block"><span>Kapitánské kurzy a plavby</span><img src="images/content/line.png"></h3>
+            </div>
+            <div class="row line-none">
+                {% for item in courses %}
+                    {% include 'na_palubu/sub/course.html.twig' with {'colour': 'white'} %}
+                {% endfor %}
+            </div>
+        </div>
+        <div class="base-informations-divider"></div>
+    </div>
+    <div class="availability bg-ice">
+        <div class="container position-relative" id="calendarContainer">
+            <img src="{{ asset('images/content/circle-blue-rastr.svg') }}" class="offers-circle">
+            <h2 class="h2-blue text-center" id="h2-blue-calendar">Naplánujte si plavbu snadno a rychle!</h2>
+            <h4 class="h4-blue text-center">Použijte filtr pro lodě s průkazem VMP nebo BEZ.</h4>
+            <div class="calendar" id="calendar">
+                <div class="tab-menu top-menu top-menu-blue">
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link active" id="tab1" data-bs-toggle="tab" data-bs-target="#tab1-pane" type="button" role="tab" aria-controls="tab1-pane" aria-selected="true" tabindex="-1" onclick="LoadTermsByLicenceType(1);">
+                                Lodě bez průkazu
+                                <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" id="tab2" data-bs-toggle="tab" data-bs-target="#tab2-pane" type="button" role="tab" aria-controls="tab2-pane" aria-selected="false" tabindex="-1" onclick="LoadTermsByLicenceType(2);">
+                                Lodě s průkazem VMP
+                                <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tab-content" id="myTabContent">
+                    <div class="tab-pane fade show active" id="tab1-pane" role="tabpanel" aria-labelledby="tab1" tabindex="0">
+                        <div id="calendarBox1">
+                            {{ render_calendar(year, month) }}
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="tab2-pane" role="tabpanel" aria-labelledby="tab2" tabindex="1">
+                        <div id="calendarBox2">
+                            {{ render_calendar(year, month, 2) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="availability-item">
+                {% include 'na_palubu/sub/availTerms.html.twig' %}
+            </div>
+            <!--
+            {% if selectedTerm %}                
+                <div class="availability-item" id="availability-item">
+                    <div class="image">
+                        <img id="availPhoto" src="{{ asset(selectedTerm.getBoat().getMainImagePicture()) }}" class="img-fluid w-100 maskMilnik">
+                    </div>
+                    <div class="name">
+                        <h4 id="availBoatName">{{ selectedTerm.getBoat().getName() }}</h4>
+                        <p id="availTermDate">Termín: {{ selectedTerm.getDateFrom().format('d. ') }} - {{ selectedTerm.getDateTo().format('d.m.Y') }}</p>
+                    </div>
+                    <div class="price">
+                        <p id="availTermPrize">{{ selectedTerm.getPrize(true)|number_format(0, ',', ' ') }} Kč</p>
+                    </div>
+                    <div class="buttons">
+                        <a id="availBoatDetailLink" href="{{ path('boatDetail', {'id' : selectedTerm.getBoat().getId()}) }}" class="btn-my btn-my-blue w-215 lh-60">PROHLÉDNOUT LOĎ</a>
+                        <a id="availReservationLink" href="{{ path('basket') }}" class="btn-my btn-my-red w-215 lh-60">REZERVOVAT</a>
+                    </div>
+                </div>
+            {% endif %}
+            -->
+        </div>
+    </div>
+    <div class="asking">
+        <div class="container position-relative">
+            <img src="{{ asset('images/content/vlna.png') }}" class="img-fluid asking-wave">
+            <div class="row align-items-center">
+                <div class="col-xl-8 text-center text-xl-start">
+                    <h2 class="h2-white">Chcete se nejdříve na&nbsp;něco zeptat?</h2>
+                    <p>Rádi vám poradíme a s výběrem pomůžeme.</p>
+                </div>
+                <div class="col-xl-4 text-center text-xl-end">
+                    <a href="{{ path('contact') }}" class="btn-my btn-my-red lh-60">Kontaktujte nás</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Získání fragmentu ID z URL
+        var fragment = window.location.hash;
+
+        // Pokud je fragment "captainSail", provede se posunutí stránky
+        if (fragment === "#captainSail") {
+            scrollToCaptain();
+        }
+
+        function scrollToCaptain() {
+            // Získání elementu s ID "captainSail"
+            var captainElement = document.getElementById("captainSail");
+
+            // Posunutí stránky o vzdálenost - např. o 50 pixelů nad prvek
+            /*window.scrollTo({
+             top: captainElement.offsetTop + 150,
+             behavior: "smooth" // Plynulé posunutí (můžete také použít "auto" nebo "instant")
+             });*/
+        }
+    </script>
+{% endblock %}

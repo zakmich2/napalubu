@@ -1,0 +1,783 @@
+<!Doctype html>
+<html>
+<head lang="cs">
+    <meta charset="UTF-8">
+    <meta name="author" content="Jakub Drahokoupil">
+    <meta name="robots" content="index, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nabídka lodí</title>
+    <link rel="stylesheet" href="style/bootstrap/css/bootstrap.min.css">
+    <link href="style/font-awesome/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="style/slick/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="style/slick/slick/slick-theme.css"/>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+    <!--[if lt IE 9]>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+</head>
+<body>
+<div class="header large">
+    <nav class="navbar navbar-expand-xl">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="images/logo/logo.svg" class="img-fluid">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fa fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Co je potřeba vědět</a>
+                        <img src="images/content/line.png" class="nav-link-image">
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Pronájem lodí</a>
+                        <img src="images/content/line.png" class="nav-link-image">
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Plavba s kapitánem</a>
+                        <img src="images/content/line.png" class="nav-link-image">
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Ceník</a>
+                        <img src="images/content/line.png" class="nav-link-image">
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Trasa plavby</a>
+                        <img src="images/content/line.png" class="nav-link-image">
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Aktuality</a>
+                        <img src="images/content/line.png" class="nav-link-image">
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">O nás</a>
+                        <img src="images/content/line.png" class="nav-link-image">
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Kontakt</a>
+                        <img src="images/content/line.png" class="nav-link-image">
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <img src="images/icons/user.png" class="img-fluid nav-link-user">
+                            <img src="images/icons/user-blue.png" class="img-fluid nav-link-user-blue">
+                        </a>
+                    </li>
+                    <li class="nav-item d-xl-none">
+                        <a class="nav-link" href="tel:+420608266677"><i class="fa fa-phone"></i>+420 608 266 677</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</div>
+<div class="slider">
+    <div class="image">
+        <div class="bg" style="background-image: url('images/slider/slide7.jpg')"></div>
+    </div>
+    <div class="container">
+        <div class="content">
+            <h1 class="h1-center h1-white">Pronájem lodí</h1>
+        </div>
+    </div>
+    <div class="slider-divider"></div>
+    <div class="slider-button slider-button-full">
+        <a href="#" class="btn-my btn-my-red lh-60">KALENDÁŘ OBSAZENOSTI LODÍ</a>
+    </div>
+    <div class="slider-wave">
+        <img src="images/content/vlna.png" class="img-fluid">
+    </div>
+</div>
+<div class="wrapper-blue offers-page">
+    <div class="container">
+        <h2 class="h2-white text-center">Nabídka lodí, kurzů a soukromých plaveb</h2>
+        <div class="text-center">
+            <h3 class="d-inline-block"><span>Lodě bez průkazu</span><img src="images/content/line.png"></h3>
+        </div>
+        <div class="row row-white">
+            <div class="col-lg-4 col-md-6">
+                <a href="#" class="offer">
+                    <div class="image">
+                        <img src="images/offers/foto1.png" class="img-fluid w-100">
+                        <div class="subinfo subinfo-blue">
+                            <div class="text-center">
+                                <span>2 kajuty</span>
+                                <span>5+1 osob</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <h4 class="h4-blue">Soror</h4>
+                        <p>od 28 000 Kč/týden</p>
+                        <div class="row offer-infos">
+                            <div class="col-6">
+                                <img src="images/icons/point-white.png" class="img-fluid">
+                                <span>Kotviště- Slapy (Nebřich)</span>
+                            </div>
+                            <div class="col-6 text-end">
+                                <img src="images/icons/cert-white.png" class="img-fluid">
+                                <span>Bez kapitánských zkoušek</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="#" class="offer">
+                    <div class="image">
+                        <img src="images/offers/foto2.png" class="img-fluid w-100">
+                        <div class="subinfo subinfo-blue">
+                            <div class="text-center">
+                                <span>2 kajuty</span>
+                                <span>5+1 osob</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <h4 class="h4-blue">Fratris</h4>
+                        <p>od 28 000 Kč/týden</p>
+                        <div class="row offer-infos">
+                            <div class="col-6">
+                                <img src="images/icons/point-white.png" class="img-fluid">
+                                <span>Kotviště- Slapy (Nebřich)</span>
+                            </div>
+                            <div class="col-6 text-end">
+                                <img src="images/icons/cert-white.png" class="img-fluid">
+                                <span>Bez kapitánských zkoušek</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="#" class="offer">
+                    <div class="image">
+                        <img src="images/offers/foto3.png" class="img-fluid w-100">
+                        <div class="subinfo subinfo-blue">
+                            <div class="text-center">
+                                <span>2 kajuty</span>
+                                <span>5+1 osob</span>
+                            </div>
+                        </div>
+                        <div class="subinfo subinfo-red">
+                            <div class="text-center">
+                                <span>LAST</span>
+                                <span>MINUTE</span>
+                                <span>11.9. - 15.9.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <h4 class="h4-blue">Šimtata</h4>
+                        <p>od 24 000 Kč/týden</p>
+                        <div class="row offer-infos">
+                            <div class="col-6">
+                                <img src="images/icons/point-white.png" class="img-fluid">
+                                <span>Kotviště- Slapy (Nebřich)</span>
+                            </div>
+                            <div class="col-6 text-end">
+                                <img src="images/icons/cert-white.png" class="img-fluid">
+                                <span>Bez kapitánských zkoušek</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="#" class="offer">
+                    <div class="image">
+                        <img src="images/offers/foto4.png" class="img-fluid w-100">
+                        <div class="subinfo subinfo-blue">
+                            <div class="text-center">
+                                <span>1 kajuta</span>
+                                <span>4+2 osob</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <h4 class="h4-blue">Lizzie</h4>
+                        <p>od 16 000 Kč/týden</p>
+                        <div class="row offer-infos">
+                            <div class="col-6">
+                                <img src="images/icons/point-white.png" class="img-fluid">
+                                <span>Kotviště- Slapy (Nebřich)</span>
+                            </div>
+                            <div class="col-6 text-end">
+                                <img src="images/icons/cert-white.png" class="img-fluid">
+                                <span>Bez kapitánských zkoušek</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="#" class="offer">
+                    <div class="image">
+                        <img src="images/offers/foto5.png" class="img-fluid w-100">
+                        <div class="subinfo subinfo-blue">
+                            <div class="text-center">
+                                <span>2 kajuty</span>
+                                <span>5+1 osob</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <h4 class="h4-blue">Alinimbus</h4>
+                        <p>od 22 000 Kč/týden</p>
+                        <div class="row offer-infos">
+                            <div class="col-6">
+                                <img src="images/icons/point-white.png" class="img-fluid">
+                                <span>Kotviště- Týn nad Vltavou</span>
+                            </div>
+                            <div class="col-6 text-end">
+                                <img src="images/icons/cert-white.png" class="img-fluid">
+                                <span>Bez kapitánských zkoušek</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="#" class="offer">
+                    <div class="image">
+                        <img src="images/offers/foto6.png" class="img-fluid w-100">
+                        <div class="subinfo subinfo-blue">
+                            <div class="text-center">
+                                <span>2 kajuty</span>
+                                <span>4+2 osob</span>
+                            </div>
+                        </div>
+                        <div class="subinfo subinfo-red">
+                            <div class="text-center">
+                                <span>LAST</span>
+                                <span>MINUTE</span>
+                                <span>11.9. - 15.9.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <h4 class="h4-blue">Sága</h4>
+                        <p>od 20 000 Kč/týden</p>
+                        <div class="row offer-infos">
+                            <div class="col-6">
+                                <img src="images/icons/point-white.png" class="img-fluid">
+                                <span>Kotviště- Týn nad Vltavou</span>
+                            </div>
+                            <div class="col-6 text-end">
+                                <img src="images/icons/cert-white.png" class="img-fluid">
+                                <span>Bez kapitánských zkoušek</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="text-center">
+            <h3 class="d-inline-block"><span>Lodě s průkazem (VMP)</span><img src="images/content/line.png"></h3>
+        </div>
+        <div class="row row-white">
+            <div class="col-lg-4 col-md-6">
+                <a href="#" class="offer">
+                    <div class="image">
+                        <img src="images/offers/foto7.png" class="img-fluid w-100">
+                        <div class="subinfo subinfo-blue">
+                            <div class="text-center">
+                                <span>2 kajuty</span>
+                                <span>6 osob</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <h4 class="h4-blue">Sebulon</h4>
+                        <p>od 18 000 Kč/týden</p>
+                        <div class="row offer-infos">
+                            <div class="col-6">
+                                <img src="images/icons/point-white.png" class="img-fluid">
+                                <span>Kotviště- Týn nad Vltavou</span>
+                            </div>
+                            <div class="col-6 text-end">
+                                <img src="images/icons/cert-white.png" class="img-fluid">
+                                <span>Bez kapitánských zkoušek</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="#" class="offer">
+                    <div class="image">
+                        <img src="images/offers/foto8.png" class="img-fluid w-100">
+                        <div class="subinfo subinfo-blue">
+                            <div class="text-center">
+                                <span>1 kajuta</span>
+                                <span>2+2 osob</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <h4 class="h4-blue">Máňa</h4>
+                        <p>od 11 000 Kč/víkend</p>
+                        <div class="row offer-infos">
+                            <div class="col-6">
+                                <img src="images/icons/point-white.png" class="img-fluid">
+                                <span>Kotviště- Slapy (Nebřich)</span>
+                            </div>
+                            <div class="col-6 text-end">
+                                <img src="images/icons/cert-white.png" class="img-fluid">
+                                <span>Pouze s kapitánem</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="#" class="offer">
+                    <div class="image">
+                        <img src="images/offers/foto9.png" class="img-fluid w-100">
+                        <div class="subinfo subinfo-blue">
+                            <div class="text-center">
+                                <span>4</span>
+                                <span>osoby</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <h4 class="h4-blue">Hausbót</h4>
+                        <p>od 22 000 Kč/týden</p>
+                        <div class="row offer-infos">
+                            <div class="col-6">
+                                <img src="images/icons/point-white.png" class="img-fluid">
+                                <span>Kotviště- Kralupy nad Vltavou</span>
+                            </div>
+                            <div class="col-6 text-end">
+                                <img src="images/icons/cert-white.png" class="img-fluid">
+                                <span>Bez kapitánských zkoušek</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="text-center">
+            <h3 class="d-inline-block"><span>Plavba s kapitánem</span><img src="images/content/line.png"></h3>
+        </div>
+        <div class="row line-none">
+            <div class="col-lg-4 col-md-6">
+                <a href="#" class="offer">
+                    <div class="image">
+                        <img src="images/offers/foto7.png" class="img-fluid w-100">
+                        <div class="subinfo subinfo-image">
+                            <div class="text-center">
+                                <img src="images/logo/logo-kapitan1.svg" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <h4 class="h4-blue">Kapitánské zkoušky v Praze (VMP)</h4>
+                        <p>od 18 000 Kč/týden</p>
+                        <div class="row offer-infos">
+                            <div class="col-6">
+                                <img src="images/icons/point-white.png" class="img-fluid">
+                                <span>Kotviště- Týn nad Vltavou</span>
+                            </div>
+                            <div class="col-6 text-end">
+                                <img src="images/icons/cert-white.png" class="img-fluid">
+                                <span>Bez kapitánských zkoušek</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="#" class="offer">
+                    <div class="image">
+                        <img src="images/offers/foto8.png" class="img-fluid w-100">
+                        <div class="subinfo subinfo-image">
+                            <div class="text-center">
+                                <img src="images/logo/logo-kapitan1.svg" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <h4 class="h4-blue">Kondiční plavby v Praze</h4>
+                        <p>od 11 000 Kč/víkend</p>
+                        <div class="row offer-infos">
+                            <div class="col-6">
+                                <img src="images/icons/point-white.png" class="img-fluid">
+                                <span>Kotviště- Slapy (Nebřich)</span>
+                            </div>
+                            <div class="col-6 text-end">
+                                <img src="images/icons/cert-white.png" class="img-fluid">
+                                <span>Pouze s kapitánem</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="#" class="offer">
+                    <div class="image">
+                        <img src="images/offers/foto9.png" class="img-fluid w-100">
+                        <div class="subinfo subinfo-image">
+                            <div class="text-center">
+                                <img src="images/logo/logo-kapitan1.svg" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <h4 class="h4-blue">Soukromé plavby v Praze</h4>
+                        <p>od 22 000 Kč/týden</p>
+                        <div class="row offer-infos">
+                            <div class="col-6">
+                                <img src="images/icons/point-white.png" class="img-fluid">
+                                <span>Kotviště- Kralupy nad Vltavou</span>
+                            </div>
+                            <div class="col-6 text-end">
+                                <img src="images/icons/cert-white.png" class="img-fluid">
+                                <span>Bez kapitánských zkoušek</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="base-informations-divider"></div>
+</div>
+<div class="availability bg-ice">
+    <div class="container position-relative">
+        <img src="images/content/circle-blue-rastr.svg" class="offers-circle">
+        <h2 class="h2-blue text-center">Podívejte se, jaké lodě jsou ve vašem termínu dostupné</h2>
+        <div class="calendar">
+            <div class="tab-menu top-menu top-menu-blue">
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <a href="#" class="nav-link active" aria-selected="true">
+                            Lodě bez průkazu
+                            <img src="images/content/line.png" class="nav-link-image">
+                        </a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a href="#" class="nav-link">
+                            Lodě s průkazem VMP
+                            <img src="images/content/line.png" class="nav-link-image">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="calendar-box">
+                <img src="images/content/oval3.svg" class="img-fluid oval-left">
+                <img src="images/content/oval2.svg" class="img-fluid oval-right">
+                <div class="calendar-heading">
+                    <i class="fa fa-arrow-left-long calendar-heading-left"></i>
+                    <i class="fa fa-arrow-right-long calendar-heading-right"></i>
+                    <h4 class="h4-blue text-center">Červen 2021</h4>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell"><h5>PO</h5></div>
+                    <div class="calendar-cell"><h5>ÚT</h5></div>
+                    <div class="calendar-cell"><h5>ST</h5></div>
+                    <div class="calendar-cell"><h5>ČT</h5></div>
+                    <div class="calendar-cell"><h5>PÁ</h5></div>
+                    <div class="calendar-cell"><h5>SO</h5></div>
+                    <div class="calendar-cell"><h5>NE</h5></div>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell calendar-cell-disabled">31</div>
+                    <div class="calendar-cell">1</div>
+                    <div class="calendar-cell">2</div>
+                    <div class="calendar-cell">3</div>
+                    <div class="calendar-cell">4</div>
+                    <div class="calendar-cell">5</div>
+                    <div class="calendar-cell">6</div>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-red"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-red"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-red"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-red"><span>Fratris - celý týden</span></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-red"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-red"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-end-half calendar-cell-end-half-red calendar-cell-start-half calendar-cell-start-half-red"></div>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"><span>Soror - celý týden</span></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-end-half calendar-cell-start-half calendar-cell-end-half-darkblue calendar-cell-start-half-red"></div>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"><span>Lizzie - minitýden</span></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-end-half calendar-cell-end-half-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-start-half calendar-cell-start-half-darkblue"><span>Soror - celý týden</span></div>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"><span>Šimtáta - minitýden</span></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-end-half calendar-cell-end-half-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-start-half calendar-cell-start-half-darkblue"><span>Lizzie - minitýden</span></div>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-start-half calendar-cell-start-half-lightblue"><span>Soror - celý týden</span></div>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-start-half calendar-cell-start-half-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"><span>Saga - celý týden</span></div>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell">7</div>
+                    <div class="calendar-cell">8</div>
+                    <div class="calendar-cell">9</div>
+                    <div class="calendar-cell">10</div>
+                    <div class="calendar-cell">11</div>
+                    <div class="calendar-cell">12</div>
+                    <div class="calendar-cell">13</div>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-start-half calendar-cell-start-half-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"><span>Alimbus - celý týden</span></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-end-half calendar-cell-end-half-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue calendar-cell-start calendar-cell-end"><span>Fratris - celý týden</span></div>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-start-half calendar-cell-start-half-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"><span>Saga - celý týden</span></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-end-half calendar-cell-end-half-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue calendar-cell-start calendar-cell-end"><span>Soror - celý týden</span></div>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-lightblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-lightblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-lightblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-lightblue"><span>Sorror - celý týden</span></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-lightblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-lightblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-end-half calendar-cell-end-half-lightblue"></div>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"><span>Lizzie - mini týden</span></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-end-half calendar-cell-end-half-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-darkblue"><span>Šimtata - minitýden</span></div>
+                    <div class="calendar-cell calendar-cell-fill calendar-cell-end-half calendar-cell-end-half-darkblue"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                    <div class="calendar-cell calendar-cell-fill"></div>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell">14</div>
+                    <div class="calendar-cell">15</div>
+                    <div class="calendar-cell">16</div>
+                    <div class="calendar-cell">17</div>
+                    <div class="calendar-cell">18</div>
+                    <div class="calendar-cell">19</div>
+                    <div class="calendar-cell">20</div>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell">21</div>
+                    <div class="calendar-cell">22</div>
+                    <div class="calendar-cell">23</div>
+                    <div class="calendar-cell">24</div>
+                    <div class="calendar-cell">25</div>
+                    <div class="calendar-cell">26</div>
+                    <div class="calendar-cell">27</div>
+                </div>
+                <div class="calendar-row">
+                    <div class="calendar-cell">28</div>
+                    <div class="calendar-cell">29</div>
+                    <div class="calendar-cell">30</div>
+                    <div class="calendar-cell calendar-cell-disabled">1</div>
+                    <div class="calendar-cell calendar-cell-disabled">2</div>
+                    <div class="calendar-cell calendar-cell-disabled">3</div>
+                    <div class="calendar-cell calendar-cell-disabled">4</div>
+                </div>
+            </div>
+        </div>
+        <div class="availability-item">
+            <div class="image">
+                <img src="images/offers/foto1.png" class="img-fluid w-100">
+            </div>
+            <div class="name">
+                <h4>Soror</h4>
+                <p>Termín: 6. -13. června</p>
+            </div>
+            <div class="price">
+                <p>30 000 Kč</p>
+            </div>
+            <div class="buttons">
+                <a href="#" class="btn-my btn-my-blue w-215 lh-60">PROHLÉDNOUT LOĎ</a>
+                <a href="#" class="btn-my btn-my-red w-215 lh-60">REZERVOVAT</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="asking">
+    <div class="container position-relative">
+        <img src="images/content/vlna.png" class="img-fluid asking-wave">
+        <div class="row align-items-center">
+            <div class="col-xl-8 text-center text-xl-start">
+                <h2 class="h2-white">Chcete se nejdříve na&nbsp;něco zeptat?</h2>
+                <p>Rádi vám poradíme a s výběrem pomůžeme.</p>
+            </div>
+            <div class="col-xl-4 text-center text-xl-end">
+                <a href="#" class="btn-my btn-my-red lh-60">Kontaktujte nás</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="footer">
+    <div class="footer-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <h5>FAKTURAČNÍ ADRESA</h5>
+                    <ul>
+                        <li>Půjčovna lodí Napalubu, s. r. o.</li>
+                        <li>Korunní 2569/108</li>
+                        <li>101 00 Praha 10</li>
+                        <li>IČ: 07812469</li>
+                        <li>ID schránky: 994tenj</li>
+                    </ul>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <h5>Doručovací adresa</h5>
+                    <ul>
+                        <li>Hošťálkova 716/63</li>
+                        <li>169 00 Praha 6, Břevnov</li>
+                        <li><a href="tel:+420608266677">+420 608 266 677</a></li>
+                        <li><a href="mailto:info@napalubu.eu">info@napalubu.eu</a></li>
+                    </ul>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <h5>Bankovní spojení</h5>
+                    <ul>
+                        <li>Peněžní ústav: FIO banka</li>
+                        <li>Kód banky: 2010</li>
+                        <li>Číslo účtu: 2401566792</li>
+                        <li>IBAN: CZ2920100000002401566792</li>
+                        <li>BIC/SWIFT: FIOBCZPPXXX</li>
+                    </ul>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <h5>DŮLEŽITÉ DOKUMENTY</h5>
+                    <ul>
+                        <li><a href="#">Podmínky užití webového rozhraní</a></li>
+                        <li><a href="#">Zásady ochrany osobních údajů</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-xl-8">
+                    <ul>
+                        <li><a href="#">Co je potřeba vědět</a></li>
+                        <li><a href="#">Nabídka lodí</a></li>
+                        <li><a href="#">Plavba s kapitánem</a></li>
+                        <li><a href="#">Ceník</a></li>
+                        <li><a href="#">Trasa plavby</a></li>
+                        <li><a href="#">Aktuality</a></li>
+                        <li><a href="#">O nás</a></li>
+                        <li><a href="#">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div class="col-xl-4">
+                    <p>Copyright &copy; 2009 - 2024 Půjčovna lodí Napalubu, s.r.o. <span>Všechna práva vyhrazena.</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
+<script type="text/javascript" src="/style/slick/slick/slick.min.js"></script>
+</body>
+</html>
+<script>
+    $(document).on("scroll", function () {
+        if ($(document).scrollTop() > 10) {
+            $(".header").removeClass("large").addClass("little");
+        } else {
+            $(".header").removeClass("little").addClass("large");
+        }
+    });
+    $(document).ready(function () {
+        if ($(document).scrollTop() > 10) {
+            $(".header").removeClass("large").addClass("little");
+        }
+    });
+    function pageScroll(link) {
+        var speed = 100;
+        var effect = 'swing';
+
+        $('html, body').stop().animate({
+                scrollTop: $(link).offset().top - 80
+            }, speed, effect
+        );
+    }
+    $(document).ready(function () {
+        $('.scroller').on('click', function (e) {
+            var link = $(this).attr('href');
+            pageScroll(link);
+            e.preventDefault();
+        });
+        //NASTAVENÍ SLIDERŮ
+        var width = $(window).width();
+        var numberToShowPreviews = 1;
+        if(width < 1199){
+
+        }
+        if(width < 768){
+
+        }
+        $('.preview-slider').slick({
+            dots: false,
+            infinite: true,
+            speed: 300,
+            slidesToShow: numberToShowPreviews,
+            prevArrow: '.preview-arrow-left',
+            nextArrow: '.preview-arrow-right'
+        });
+    });
+</script>

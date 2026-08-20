@@ -1,0 +1,407 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@font-face {
+  font-family: "NeogroteskPro";
+  src: local("neogrotesk-pro-light-webfont");
+  src: url("/fonts/neogrotesk-pro-light-webfont.woff2") format("woff2");
+  src: url("/fonts/neogrotesk-pro-light-webfont.woff") format("woff");
+  src: url("/fonts/neogrotesk-pro-light-webfont.ttf") format("truetype");
+  src: url("/fonts/neogrotesk-pro-light-webfont.svg") format("svg");
+  font-weight: 300;
+  font-style: normal;
+  font-stretch: normal;
+}
+@font-face {
+  font-family: "NeogroteskPro";
+  src: local("neogrotesk-pro-regular-webfont");
+  src: url("/fonts/neogrotesk-pro-regular-webfont.woff2") format("woff2");
+  src: url("/fonts/neogrotesk-pro-regular-webfont.woff") format("woff");
+  src: url("/fonts/neogrotesk-pro-regular-webfont.ttf") format("truetype");
+  src: url("/fonts/neogrotesk-pro-regular-webfont.svg") format("svg");
+  font-weight: 400;
+  font-style: normal;
+  font-stretch: normal;
+}
+@font-face {
+  font-family: "NeogroteskPro";
+  src: local("neogrotesk-pro-bold-webfont");
+  src: url("/fonts/neogrotesk-pro-bold-webfont.woff2") format("woff2");
+  src: url("/fonts/neogrotesk-pro-bold-webfont.woff") format("woff");
+  src: url("/fonts/neogrotesk-pro-bold-webfont.ttf") format("truetype");
+  src: url("/fonts/neogrotesk-pro-bold-webfont.svg") format("svg");
+  font-weight: 700;
+  font-style: normal;
+  font-stretch: normal;
+}
+* {
+  font-family: "Poppins", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.container {
+  background-color: #E8F1FB;
+}
+.maly-container {
+  background-color: #fff;
+}
+@media (min-width: 767px) {
+  .maly-container {
+    max-width: 600px;
+    margin: auto;
+  }
+}
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1240px;
+    background-color: #E8F1FB;
+  }
+}
+.header {
+  background-color: #0C2342;
+  padding: 15px 30px;
+  max-height: 227px;
+  margin-bottom: 160px;
+  position: relative;
+}
+.header::after {
+  content: "";
+  background-image: url("/images/potvrzeni-rezervace/paint-brush-top.png");
+  background-repeat: no-repeat;
+  background-size: auto;
+  width: 100%;
+  height: 29px;
+  bottom: -20px;
+  z-index: 0;
+  left: 0;
+  position: absolute;
+}
+.header .row {
+  align-items: center;
+}
+.header .col-lg-8 {
+  align-content: center;
+}
+.header .heading {
+  display: inline-block;
+  padding-left: 40px;
+}
+.header .heading h1 {
+  font-size: 16px;
+  color: #fff;
+  line-height: 36px;
+  font-family: 'NeogroteskPro', sans-serif;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+.header .number {
+  display: inline-block;
+  float: right;
+  background-image: url("/images/potvrzeni-rezervace/hashtag-bg.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.header .number span {
+  font-size: 16px;
+  color: #fff;
+  font-family: 'NeogroteskPro', sans-serif;
+  font-weight: 700;
+  display: block;
+  line-height: 30px;
+  padding: 3px 17px;
+}
+.header img.logo {
+  height: 50px;
+}
+.header .obrazek {
+  margin: auto;
+  position: relative;
+  display: block;
+  margin-top: 35px;
+}
+.header .obrazek img {
+  margin: auto;
+  display: block;
+  z-index: 1;
+  position: relative;
+}
+.header-bottom {
+  position: relative;
+  max-width: 340px;
+  margin: auto;
+}
+.header .ikona {
+  position: absolute;
+  top: -5px;
+  z-index: 2;
+  left: -5px;
+}
+.content {
+  position: relative;
+}
+.content h2 {
+  font-size: 18px;
+  font-family: 'NeogroteskPro', sans-serif;
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+.content a {
+  color: #2677DB;
+}
+.content p {
+  font-size: 14px;
+  color: #0C2342;
+  line-height: 21px;
+}
+.content .uvodni-text {
+  padding: 0 30px 40px 30px;
+  position: relative;
+}
+.content .uvodni-text::after {
+  content: "";
+  position: absolute;
+  background-image: url("/images/potvrzeni-rezervace/vlnovka-svisla.png");
+  background-repeat: no-repeat;
+  background-size: auto;
+  height: 80px;
+  width: 52px;
+  bottom: -58px;
+  left: 50%;
+  transform: translate(-50%, -0%);
+}
+.content hr {
+  color: #E8F1FB;
+  opacity: 1;
+  border-top: 2px solid;
+}
+.content .seznam {
+  padding: 60px 30px 30px 30px;
+  position: relative;
+}
+.content .seznam::after {
+  content: "";
+  position: absolute;
+  background-image: url("/images/potvrzeni-rezervace/vlnovka-svisla.png");
+  background-repeat: no-repeat;
+  background-size: auto;
+  height: 80px;
+  width: 52px;
+  bottom: -58px;
+  left: 50%;
+  transform: translate(-50%, -0%);
+}
+.content .seznam ul {
+  padding-left: 30px;
+}
+.content .seznam ul li {
+  position: relative;
+  margin-bottom: 20px;
+  color: #0C2342;
+  font-size: 14px;
+}
+.content .seznam ul li::before {
+  content: "";
+  background-image: url("/images/potvrzeni-rezervace/ul-blue.png");
+  background-repeat: no-repeat;
+  background-size: auto;
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  left: -30px;
+  top:0;
+}
+.content .seznam ul li.orange::before {
+  background-image: url("/images/potvrzeni-rezervace/ul-orange.png");
+}
+.content .seznam ul li::marker {
+  content: "";
+}
+.content .seznam ul li b {
+  font-weight: 500;
+}
+.content .seznam .subpolozka {
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+.content .soupis {
+  padding: 60px 30px 40px 30px;
+}
+.content .soupis h2 span {
+  color: #2677DB;
+  font-family: 'NeogroteskPro', sans-serif;
+}
+.content .soupis h2 {
+  margin-bottom: 20px;
+}
+.content .soupis table {
+  background-color: #E8F1FB;
+  border-radius: 10px;
+  width: 100%;
+  margin-bottom: 10px;
+  border-collapse: collapse;
+}
+.content .soupis table tr td {
+  padding: 20px;
+  font-size: 14px;
+  color: #0C2342;
+}
+.content .soupis table tr td:last-of-type {
+  text-align: end;
+}
+.content .soupis table span {
+  display: block;
+  font-size: 12px;
+  color: #484848;
+}
+.content .soupis table.doplnky tr td {
+  padding: 5px 20px 5px 20px;
+}
+.content .soupis table.doplnky tr:last-of-type td {
+  padding-bottom: 20px !important;
+}
+.content .soupis table.doplnky tr:first-of-type td {
+  padding-top: 20px !important;
+}
+.content .soupis .k-uhrade {
+  background-color: #0C2342;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 10px;
+}
+.content .soupis .k-uhrade h3 {
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+.content .k-uhrade p {
+  color: #99A3B1 !important;
+  font-size: 14px !important;
+  margin-bottom: 0;
+  text-align: center !important;
+}
+.content .soupis table.qr {
+  background-color: #F7C763;
+  position: relative;
+  padding-bottom: 60px;
+  margin-bottom: 70px;
+}
+.content .soupis table.qr tr td span {
+  color: #8E6717;
+  font-weight: 400 !important;
+}
+.content .soupis table.qr tr td {
+  color: #0C2342;
+  padding: 5px 20px 5px 20px;
+  font-weight: 700;
+}
+.content .soupis table.qr tr:last-of-type td {
+  padding-bottom: 20px !important;
+}
+.content .soupis table.qr tr:first-of-type td {
+  padding-top: 20px !important;
+}
+.content .soupis table.qr img {
+  position: absolute;
+  bottom: -50px;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  padding: 6px;
+  background-color: #fff;
+  border-radius: 10px;
+  left: 50%;
+  transform: translate(-50%, -0%);
+}
+.content .soupis p {
+  text-align: center;
+  font-size: 14px;
+  color: #0C2342;
+}
+.content::after {
+  content: "";
+  position: absolute;
+  background-image: url("/images/potvrzeni-rezervace/paint-brush-bottom.svg");
+  background-repeat: no-repeat;
+  background-size: auto;
+  width: 100%;
+  height: 30px;
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+.footer {
+  background-color: #0C2342;
+  padding: 10px 30px 20px 30px;
+}
+.footer .telefon a {
+  font-size: 14px;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 3px 30px;
+  line-height: 43px;
+  text-align: center;
+  display: block;
+}
+.footer .telefon {
+  display: table;
+  background-image: url("/images/potvrzeni-rezervace/telefon-bg.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  margin-bottom: 20px !important;
+  margin: auto;
+}
+.footer p {
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+.footer span {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  color: #99A3B1;
+  margin-bottom: 20px;
+}
+.footer img {
+  margin: auto;
+  display: block;
+  height: 50px;
+  object-fit: contain;
+}
+@media (max-width: 767px) {
+  .header img.logo {
+    margin: auto;
+    display: block;
+    margin-bottom: 30px;
+  }
+  .header .heading {
+    padding-left: 0;
+    display: block;
+  }
+  .header .heading h1 {
+    text-align: center;
+    margin-bottom: 0px;
+  }
+  .header .number {
+    float: unset;
+    margin: auto;
+    display: table;
+  }
+  .header {
+    margin-bottom: 60px;
+    max-height: none;
+  }
+  .header .obrazek img {
+    max-width: 100%;
+  }
+}
+@media (max-width: 575px) {
+  .overflow {
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crew List</title>
+
+<style>
+*{
+    box-sizing:border-box
+}
+
+body{
+    margin:0;
+    padding:20px;
+    background:#eef2f7;
+    font-family:Arial,sans-serif;
+    color:#0B2442;
+}
+
+.page{
+    width:210mm;
+    min-height:297mm;
+    margin:0 auto;
+    padding:14mm;
+    background:#fff;
+    border:1px solid #d8e0ea;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.logo{
+    max-width:78mm;
+    height:auto;
+}
+
+.title{
+    font-size:42px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.section-title{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:20px 0 10px;
+    font-weight:800;
+    font-size:16px;
+    text-align:center;
+}
+
+.section-title:before,
+.section-title:after{
+    content:"";
+    flex:1;
+    height:2px;
+    background:#0B2442;
+    opacity:.55;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:12px;
+}
+
+th{
+    background:#F4F7FB;
+    color:#0B2442;
+    font-size:12px;
+    text-align:left;
+    padding:8px;
+    border:1px solid #C8D3E1;
+}
+
+td{
+    border:1px solid #C8D3E1;
+    padding:6px 8px;
+    height:34px;
+    font-size:13px;
+}
+
+input{
+    width:100%;
+    border:0;
+    outline:0;
+    font-size:14px;
+    color:#0B2442;
+    background:transparent;
+    font-family:Arial,sans-serif;
+}
+
+.checkbox-line{
+    margin:8px 0 14px;
+    font-size:13px;
+    font-weight:700;
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    padding-left:2px;
+}
+
+.check{
+    display:inline-block;
+    width:17px;
+    height:17px;
+    border:1.8px solid #0B2442;
+    flex-shrink:0;
+}
+
+.footer{
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+    margin-top:18px;
+    font-size:12px;
+    line-height:1.55;
+}
+
+.shield{
+    width:46px;
+    height:46px;
+    border:2px solid #0B2442;
+    border-radius:0 0 18px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    flex-shrink:0;
+}
+
+.actions{
+    width:210mm;
+    margin:16px auto;
+    text-align:center;
+}
+
+button{
+    padding:12px 20px;
+    background:#0B2442;
+    color:#fff;
+    border:0;
+    border-radius:8px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+@media print{
+
+    body{
+        background:#fff;
+        padding:0;
+    }
+
+    .page{
+        border:0;
+        margin:0;
+        width:210mm;
+        min-height:297mm;
+        padding:12mm;
+    }
+
+    .actions{
+        display:none;
+    }
+
+    input{
+        border:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="actions">
+    <button onclick="window.print()">Vytisknout / uložit jako PDF</button>
+</div>
+
+<div class="page">
+
+    <div class="header">
+
+        <img class="logo" src="{{ absolute_url(asset('images/logo.png')) }}" alt="Napalubu.eu">
+
+        <div class="title">
+            CREW LIST
+        </div>
+
+    </div>
+
+    <div class="section-title">
+        INFORMACE O PLAVBĚ
+    </div>
+
+    <table>
+
+        <tr>
+            <th>ČÍSLO REZERVACE</th>
+            <th>JMÉNO LODĚ</th>
+            <th>TERMÍN PLAVBY</th>
+        </tr>
+
+        <tr>
+
+            <td>
+                <input value="{{ order.orderNumber|default(order.id) }}">
+            </td>
+
+            <td>
+                <input value="{{ order.boat.name|default('') }}">
+            </td>
+
+            <td>
+                <input value="{{ order.term.dateFrom|date('d.m.Y') }} – {{ order.term.dateTo|date('d.m.Y') }}">
+            </td>
+
+        </tr>
+
+    </table>
+
+    <div class="section-title">
+        KAPITÁN / VŮDCE PLAVIDLA
+    </div>
+
+    <table>
+
+        <tr>
+            <th>JMÉNO A PŘÍJMENÍ</th>
+            <th>DATUM NAROZENÍ</th>
+            <th>TELEFON</th>
+        </tr>
+
+        <tr>
+            <td><input></td>
+            <td><input></td>
+            <td><input></td>
+        </tr>
+
+        <tr>
+            <th colspan="3">ADRESA</th>
+        </tr>
+
+        <tr>
+            <td colspan="3"><input></td>
+        </tr>
+
+        <tr>
+            <th>DRŽITEL PRŮKAZU VMP</th>
+            <th colspan="2">ČÍSLO PRŮKAZU VMP</th>
+        </tr>
+
+        <tr>
+
+            <td>
+                <span class="check"></span> ANO
+                &nbsp;&nbsp;&nbsp;
+                <span class="check"></span> NE
+            </td>
+
+            <td colspan="2">
+                <input>
+            </td>
+
+        </tr>
+
+    </table>
+
+    <div class="section-title">
+        POSÁDKA
+    </div>
+
+    <table>
+
+        <tr>
+            <th style="width:45px;">#</th>
+            <th>JMÉNO A PŘÍJMENÍ</th>
+            <th style="width:210px;">DATUM NAROZENÍ</th>
+        </tr>
+
+        <tr>
+
+            <td>1.</td>
+
+            <td>
+                <input value="{{ order.relation.name|default('') }} {{ order.relation.surname|default('') }}">
+            </td>
+
+            <td>
+                <input value="{{ order.relation.getBirthDate().format('d.m.Y') }}">
+            </td>
+
+        </tr>
+
+        {% for i in 2..11 %}
+        <tr>
+            <td>{{ i }}.</td>
+            <td><input></td>
+            <td><input></td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <div class="section-title">
+        PODPIS KAPITÁNA
+    </div>
+
+    <div class="checkbox-line">
+
+        <span class="check"></span>
+
+        <div>
+            Potvrzuji převzetí plavidla a odpovědnost za posádku po dobu celého pronájmu.
+        </div>
+
+    </div>
+
+    <table>
+
+        <tr>
+            <th style="width:35%;">DATUM</th>
+            <th>PODPIS</th>
+        </tr>
+
+        <tr>
+            <td><input></td>
+            <td><input></td>
+        </tr>
+
+    </table>
+
+    <div class="footer">
+
+        <div class="shield">
+            ⚓
+        </div>
+
+        <div>
+
+            <strong>DŮLEŽITÉ INFORMACE</strong><br>
+
+            • Kapitán / vůdce plavidla odpovídá za posádku i plavidlo po dobu celého pronájmu.<br>
+
+            • Za plavby je zakázáno řízení plavidla pod vlivem alkoholu nebo jiných návykových látek.<br>
+
+            • Veškeré škody nebo technické problémy je potřeba ihned hlásit půjčovně.
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

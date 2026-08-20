@@ -1,0 +1,82 @@
+//MILESTONES
+.milestones
+  padding-top: 220px
+  padding-bottom: 250px
+  .asking-wave
+    z-index: 2
+  h2
+    margin-bottom: 70px
+  .carousel
+    p
+      font-size: 24px
+      color: $blue-s
+      margin-bottom: 0
+      line-height: 31px
+      font-weight: 700
+    .row
+      margin-left: -25px
+      margin-right: -25px
+    .col-lg-5, .col-lg-7
+      padding: 0 25px
+    &-inner
+      max-width: 990px
+      margin: auto
+    &-control
+      &-prev, &-next
+        opacity: 1 !important
+        width: 40px
+        height: 40px
+        top: 50%
+        transform: translateY(-50%)
+        i
+          font-size: 28px
+          color: $blue-light
+      &-prev
+        left: 0
+      &-next
+        right: 0
+    &-indicators
+      position: relative
+      left: 0
+      right: 0
+      top: 0
+      margin-left: 0
+      margin-right: 0
+      align-items: flex-end
+      margin-bottom: 60px
+      &:before
+        content: ""
+        position: absolute
+        left: 0
+        right: 0
+        height: 2px
+        background-color: rgba(84, 102, 123, 0.34)
+        bottom: -15px
+      button
+        text-indent: 0 !important
+        border: none !important
+        font-size: 16px
+        font-weight: 700
+        color: $blue-s
+        width: auto
+        height: auto
+        background-color: transparent
+        opacity: 1 !important
+        position: relative
+        margin: 0 30px
+        &:after
+          content: ""
+          position: absolute
+          width: 14px
+          height: 14px
+          background-color: $blue-s
+          border-radius: 14px
+          left: 50%
+          transform: translateX(-50%)
+          bottom: -20px
+        &.active
+          font-size: 36px
+          color: $blue-light
+          line-height: 1
+          &:after
+            background-color: $blue-light

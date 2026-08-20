@@ -1,0 +1,10 @@
+{{ form_start(boatEquipForm) }}
+{% if showEquipmentName %}
+    <div class="row">
+        <div class="col">{{ form_row(boatEquipForm.EquipmentName) }}</div>
+    </div>
+{% endif %}
+<div class="row">
+    <div class="col">{{ form_row(boatEquipForm.EquipmentItem) }}</div>
+</div>
+{{ form_end(boatEquipForm) }}

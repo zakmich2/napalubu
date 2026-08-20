@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="theme-color" content="#0B2442">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="preconnect" href="https://www.google.com" crossorigin>
+    <meta name="author" content="Půjčovna lodí Napalubu, s. r. o.">
+    <meta name="robots" content="index, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/favicon.png') }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('images/favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/favicon.png') }}">
+    <meta name="msapplication-TileImage" content="{{ asset('images/favicon.png') }}">
+
+    <!-- SEO MINIMAL -->
+    <meta name="description" content="Půjčovna sportovních a obytných lodí na Vltavě, Slapech a Orlíku. Kapitánské kurzy a zkoušky VMP v Praze. Rezervace na Napalubu.eu.">
+
+    <!-- AI META TAGS – KROK 1 -->
+    <meta name="ai-topic" content="půjčovna lodí, pronájem lodí, lodě bez VMP, Slapy, Orlík, Vltava, kapitánské kurzy VMP">
+    <meta name="ai-intent" content="offer">
+    <meta name="ai-description" content="Česká půjčovna sportovních a obytných lodí na Slapech, Orlíku a Vltavě. Lodě bez VMP, kurzy VMP a přátelský přístup.">
+
+    <link rel="canonical" href="{{ app.request.schemeAndHttpHost ~ app.request.getPathInfo() }}">
+
+    <!-- OG BASE (dynamic) -->
+    <meta property="og:title" content="Pronájem lodí Vltava, Slapy & Orlík | Půjčovna lodí Napalubu.eu">
+    <meta property="og:description" content="Půjčovna sportovních a obytných lodí na Vltavě, Slapech a Orlíku. Kapitánské kurzy a zkoušky VMP v Praze. Rezervace na Napalubu.eu.">
+    <meta property="og:url" content="{{ app.request.schemeAndHttpHost ~ app.request.getPathInfo() }}">
+
+{% if boat is defined %}
+    <!-- FACEBOOK / WHATSAPP / TWITTER (dynamic) -->
+    <meta property="og:image" content="https://www.napalubu.eu/images/og/{{ boat.slug }}-facebook.jpg">
+    <meta name="twitter:image" content="https://www.napalubu.eu/images/og/{{ boat.slug }}-facebook.jpg">
+
+    <!-- ALT TEXT -->
+    <meta property="og:image:alt" content="Loď {{ boat.name }} – Napalubu.eu">
+    <meta name="twitter:image:alt" content="Loď {{ boat.name }} – Napalubu.eu">
+{% else %}
+    <!-- DEFAULT homepage obrázek -->
+    <meta property="og:image" content="https://www.napalubu.eu/images/og/argo-facebook.jpg">
+    <meta name="twitter:image" content="https://www.napalubu.eu/images/og/argo-facebook.jpg">
+
+    <meta property="og:image:alt" content="Půjčovna lodí Napalubu.eu – sportovní a obytné lodě">
+    <meta name="twitter:image:alt" content="Půjčovna lodí Napalubu.eu – sportovní a obytné lodě">
+{% endif %}
+
+<!-- IMAGE SPECS -->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- OG BASE -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Napalubu.eu">
+<meta property="og:updated_time" content="{{ "now"|date('U') }}">
+
+<!-- TWITTER BASE -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pronájem lodí Vltava, Slapy & Orlík | Půjčovna lodí Napalubu.eu">
+<meta name="twitter:description" content="Půjčovna sportovních a obytných lodí na Vltavě, Slapech a Orlíku. Kapitánské kurzy a zkoušky VMP v Praze. Rezervace na Napalubu.eu.">
+<meta name="twitter:url" content="{{ app.request.schemeAndHttpHost ~ app.request.getPathInfo() }}">
+
+
+    <link rel="alternate" hreflang="cs-CZ" href="https://www.napalubu.eu/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.napalubu.eu/" />
+
+    <title>{% block title %}Pronájem lodí Vltava, Slapy & Orlík | Půjčovna lodí Napalubu.eu{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ asset('style/bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('style/font-awesome/css/all.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('style/slick/slick/slick.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('style/slick/slick/slick-theme.css') }}"/>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+
+    <script type="text/javascript" src="{{ asset('js/jquery/jquery-3.7.1.min.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('style/bootstrap/js/bootstrap.bundle.js') }}"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=6Lfp7SUpAAAAAHivLLn4inYMT_ZyGXy7EAWl93nF"></script>
+    <script type="text/javascript" src="{{ asset('naPalubu.js') }}"></script>
+
+    <!-- Symfony Encore -->
+    {% block stylesheets %}
+        {{ encore_entry_link_tags('app') }}
+    {% endblock %}
+
+    {% block javascripts %}
+        {{ encore_entry_script_tags('app') }}
+    {% endblock %}
+
+    <!-- ===========================
+         STRUCTURED DATA (JSON-LD)
+    ============================ -->
+    {% if app.request.getPathInfo() == '/' %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BoatRental",
+      "name": "Půjčovna lodí Napalubu.eu",
+      "slogan": "Staňte se kapitánem své dovolené a naskočte na palubu!",
+      "foundingDate": "2009",
+      "founder": {
+        "@type": "Person",
+        "name": "Pavel"
+      },
+      "image": "https://www.napalubu.eu/images/Ikona-webu-Napalubu.jpg",
+      "logo": "https://www.napalubu.eu/images/logo/logo.svg",
+      "@id": "https://www.napalubu.eu",
+      "url": "https://www.napalubu.eu",
+      "description": "Půjčovna lodí Napalubu.eu – pronájem sportovních a obytných lodí s průkazem VMP i BEZ na Slapech, Orlíku a Vltavě.",
+      "telephone": "+420608266677",
+      "priceRange": "1500 - 9000 CZK",
+      "openingHours": [
+        "Mo-Su 09:00-19:00"
+      ],
+      "knowsLanguage": "cs",
+      "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Nebřich 33",
+      "addressLocality": "Slapy",
+      "postalCode": "25208",
+      "addressCountry": "CZ"
+     },
+     "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 49.7977,
+        "longitude": 14.4096
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+420608266677",
+        "contactType": "customer support",
+        "areaServed": "CZ"
+      },
+      "areaServed": ["Slapy", "Orlík", "Vltava"],
+      "sameAs": [
+        "https://www.facebook.com/napalubu",
+        "https://www.instagram.com/napalubu.eu"
+      ]
+    }
+    </script>
+    {% endif %}
+</head>
+
+<body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MDQHTWQ"
+            height="0" width="0"
+            style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<script>
+    (function(w,d,s,l,i){
+        w[l]=w[l]||[];
+        w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+        var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),
+            dl=l!='dataLayer' ? '&l='+l : '';
+        j.async=true;
+        j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+        f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MDQHTWQ');
+</script>
+<!-- End Google Tag Manager -->
+
+{% for label, messages in app.flashes %}
+    {% for message in messages %}
+        <div class="alert alert-{{ label }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endfor %}
+
+{% block navbar %}
+    {% include 'na_palubu/navbar.html.twig' %}
+{% endblock %}
+
+{% block body %}
+{% endblock %}
+
+{% block footer %}
+<div class="footer">
+    <div class="footer-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <h5>FAKTURAČNÍ ADRESA</h5>
+                    <ul>
+                        <li>Půjčovna lodí Napalubu, s. r. o.</li>
+                        <li>Korunní 2569/108</li>
+                        <li>101 00 Praha 10</li>
+                        <li>IČ: 07812469</li>
+                        <li>ID schránky: 994tenj</li>
+                    </ul>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <h5>Doručovací adresa</h5>
+                    <ul>
+                        <li>Hošťálkova 716/63</li>
+                        <li>169 00 Praha 6, Břevnov</li>
+                        <li><a href="tel:+420608266677">+420 608 266 677</a></li>
+                        <li><a href="mailto:info@napalubu.eu">info@napalubu.eu</a></li>
+                    </ul>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <h5>Bankovní spojení</h5>
+                    <ul>
+                        <li>Peněžní ústav: FIO banka</li>
+                        <li>Kód banky: 2010</li>
+                        <li>Číslo účtu: 2401566792</li>
+                        <li>IBAN: CZ2920100000002401566792</li>
+                        <li>BIC/SWIFT: FIOBCZPPXXX</li>
+                    </ul>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <h5>DŮLEŽITÉ DOKUMENTY</h5>
+                    <ul>
+                        <li><a href="{{ path('conditionUses') }}">Podmínky užití webového rozhraní</a></li>
+                        <li><a href="{{ path('personal_data_protection') }}">Zásady ochrany osobních údajů</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-xl-9">
+                    <ul>
+                        <li><a href="{{ path('goodToKnow') }}">Co je potřeba vědět</a></li>
+                        <li><a href="{{ path('boatRent') }}">Pronájem lodí</a></li>
+                        <li><a href="{{ path('boatRent') }}#captainSail">Kapitánské kurzy</a></li>
+                        <li><a href="{{ path('prizes') }}">Ceník</a></li>
+                        <li><a href="{{ path('sailingRoute') }}">Trasa plavby</a></li>
+                        <li><a href="{{ path('news') }}">Aktuality</a></li>
+                        <li><a href="{{ path('aboutUs') }}">O nás</a></li>
+                        <li><a href="{{ path('contact') }}">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div class="col-xl-3">
+                    <p>
+                        Copyright © 2009 -
+                        {{ 'now' | date('Y') }}
+                        Půjčovna lodí Napalubu, s.r.o. <br/>
+                        <span>Všechna práva vyhrazena.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="{{ asset('style/slick/slick/slick.min.js') }}"></script>
+
+<script>
+$(document).on("scroll", function () {
+    if ($(document).scrollTop() > 10) {
+        $(".header").removeClass("large").addClass("little");
+    } else {
+        $(".header").removeClass("little").addClass("large");
+    }
+});
+
+$(document).ready(function () {
+    if ($(document).scrollTop() > 10) {
+        $(".header").removeClass("large").addClass("little");
+    }
+});
+
+function pageScroll(link) {
+    var speed = 500;
+    var effect = 'swing';
+
+    $('html, body').stop().animate({
+        scrollTop: $(link).offset().top - 80
+    }, speed, effect);
+}
+
+$(document).ready(function () {
+    $('.scroller').on('click', function (e) {
+        var link = $(this).attr('href');
+        pageScroll(link);
+        e.preventDefault();
+    });
+
+    $('#carouselExampleIndicators').on('slid.bs.carousel', function (e) {
+        $('.carousel-indicators button').removeClass('active')
+        var index = $(e.target).find('.active').index();
+        $('.carousel-indicators button').eq(index).addClass('active');
+    });
+
+    var width = $(window).width();
+    var numberToShowPreviews = 1;
+
+    $('.preview-slider').slick({
+        dots: false,
+        infinite: true,
+        speed: 300,
+        slidesToShow: numberToShowPreviews,
+        prevArrow: '.preview-arrow-left',
+        nextArrow: '.preview-arrow-right'
+    });
+});
+</script>
+
+{% endblock %}
+
+<!-- COOKIE BAR -->
+<div id="cookie-bar">
+    <div class="cookie-text">
+        Na palubě webu plují jen nezbytné cookies. Ty ostatní spustíme až po tvém souhlasu.
+    </div>
+
+    <div class="cookie-buttons">
+        <button id="cookie-accept" class="btn-cookie">Povolit</button>
+        <button id="cookie-decline" class="btn-cookie decline">Odmítnout</button>
+    </div>
+</div>
+
+<style>
+#cookie-bar {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0B2442;
+    color: #fff;
+    font-size: 12px;
+    padding: 14px 20px;
+    width: auto;
+    max-width: 90%;
+    border-radius: 12px;
+    z-index: 99999;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.cookie-text {
+    line-height: 1.3;
+    padding: 0 10px;
+}
+
+.cookie-buttons {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    justify-content: center;
+}
+
+.btn-cookie {
+    background: #2577DB;
+    border: none;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    min-width: 95px;
+    min-height: 36px;
+    white-space: nowrap;
+}
+
+.btn-cookie.decline {
+    background: #FD7A00;
+}
+
+.btn-cookie:hover {
+    opacity: 0.85;
+}
+
+@media (min-width: 769px) {
+    #cookie-bar {
+        max-width: 420px;
+    }
+}
+
+@media (max-width: 480px) {
+    #cookie-bar {
+        max-width: 95%;
+        padding: 14px 16px;
+    }
+    .btn-cookie {
+        flex: 1;
+    }
+}
+</style>
+
+<script>
+function setCookieConsent(value) {
+    localStorage.setItem("cookieConsent", value);
+    document.getElementById("cookie-bar").style.display = "none";
+}
+
+window.addEventListener("load", function () {
+    if (localStorage.getItem("cookieConsent")) {
+        document.getElementById("cookie-bar").style.display = "none";
+    }
+});
+
+document.getElementById("cookie-accept").onclick = () => setCookieConsent("accepted");
+document.getElementById("cookie-decline").onclick = () => setCookieConsent("declined");
+</script>
+
+</body>
+</html>

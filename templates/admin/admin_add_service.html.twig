@@ -1,0 +1,19 @@
+{% extends 'admin/admin_layout.html.twig' %}
+{% block title %}
+    <title>NaPalubu Admin - Doplňkové služby }}</title>
+{% endblock %}
+{% block adminContent %}
+    <div id="admin_orders" class="adminContentMainDiv">
+        <div class="row no-gutters align-items-center">
+            <a href="{{ path('admin_add_services_new') }}" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i class="fas fa-plus fa-sm text-white-50"></i> Přidat doplňkovou službu</a>
+        </div>
+        <table class="table table-striped table-sm">
+            <thead><tr><th>Jméno</th><th>Cena</th><th>Účtování</th></tr></thead>
+            <tbody>
+                {% for srv in services %}
+                    <tr style="cursor: pointer"><td>{{ srv.getName() }}</td><td>{{ srv.getPrize() }}</td><td>{% if srv.getPerDay() %} za den {%else%} celkem {% endif %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

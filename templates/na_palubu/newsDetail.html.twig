@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Aktualita - {{ news.getTitle() }}{% endblock %}
+
+{% block paralax %}
+    {% block navbar %}
+        {% include 'na_palubu/navbar.html.twig' %}
+    {% endblock %}
+{% endblock %}
+
+{% block body %}
+
+    <div class="slider slider-with-wave">
+        <div class="image">
+            <div class="bg" style="background-image: url('{{ asset(news.getImagePath()) }}')"></div>
+        </div>
+        <div class="slider-divider"></div>
+        <div class="slider-wave">
+            <img src="{{ asset('images/content/vlna.png') }}" class="img-fluid">
+        </div>
+    </div>
+    <div class="wrapper-blue actuality-page">
+        <div class="container">
+            <div class="actuality-page-box">
+                <h1 class="h1-white mb-2"><span>{{ news.getTitle() }}</span><img src="{{ asset('images/content/line.png') }}"></h1>
+                {{ news.getContent() | raw }}
+            </div>
+        </div>
+        <div class="base-informations-divider"></div>
+    </div>
+    <div class="actualities actualities-gray">
+        <img src="{{ asset('images/content/circle-wave.svg') }}" class="actualities-circle">
+        <div class="container">
+            <div class="actualities-box">
+                <h2 class="h2-blue text-center">Další aktuality</h2>
+                <div class="row">
+                    {% for item in items %}
+                    <div class="col-lg-6">
+                        <a href="{{ path('news_detail', {id: item.getId()}) }}" class="actuality">
+                            <div class="image">
+                                <div class="bg" style="background-image: url('{{ asset(item.getImagePath()) }}')"></div>
+                                <div class="image-info">
+                                    <span>{{ item.getDateCreation().format('d') }}. {{ item.getDateCreation().format('F') | trans }} {{ item.getDateCreation().format('Y') }}</span>
+                                </div>
+                            </div>
+                            <div class="name">
+                                <h4 class="h4-blue">{{ item.getTitle() }}</h4>
+                            </div>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="asking">
+        <div class="container position-relative">
+            <img src="{{ asset('images/content/vlna.png') }}" class="img-fluid asking-wave">
+            <div class="row align-items-center">
+                <div class="col-xl-8 text-center text-xl-start">
+                    <h2 class="h2-white">Chcete se nejdříve na&nbsp;něco zeptat?</h2>
+                    <p>Rádi vám poradíme a s výběrem pomůžeme.</p>
+                </div>
+                <div class="col-xl-4 text-center text-xl-end">
+                    <a href="{{ path('contact') }}" class="btn-my btn-my-red lh-60">Kontaktujte nás</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

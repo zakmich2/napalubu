@@ -1,0 +1,195 @@
+// BASE
+*
+  font-family: $font
+  -webkit-font-smoothing: antialiased
+  -moz-osx-font-smoothing: grayscale
+
+.container-fluid
+  padding: 0 50px
+
+h1
+  font-size: 60px
+  line-height: 61px
+  margin-bottom: 20px
+  font-weight: 700
+  position: relative
+  span
+    position: relative
+    z-index: 2
+  &.h1-center
+    text-align: center
+  &.h1-white
+    color: $white
+  img
+    width: calc(100% + 30px) !important
+    position: absolute
+    left: -18px
+    bottom: -5px
+    right: 0
+    z-index: 0
+h2
+  font-size: 48px
+  line-height: 1.04
+  font-weight: 700
+  margin-bottom: 30px
+  position: relative
+  span
+    position: relative
+    z-index: 2
+  &.h2-white
+    color: $white
+  &.h2-blue
+    color: $blue-s
+  img
+    width: calc(100% + 30px) !important
+    position: absolute
+    left: -18px
+    bottom: -5px
+    right: 0
+    z-index: 0
+
+h3
+  font-size: 28px
+  line-height: 26px
+  color: $white
+  margin-bottom: 25px
+  font-weight: 700
+  position: relative
+  &.h3-blue
+    color: $blue-s
+  span
+    position: relative
+    z-index: 2
+  img
+    width: calc(100% + 30px) !important
+    position: absolute
+    left: -18px
+    bottom: -5px
+    right: 0
+    z-index: 0
+
+h4
+  font-size: 21px
+  color: $white
+  margin-bottom: 6px
+  line-height: 1.29
+  font-weight: 700
+  &.h4-blue
+    color: $blue-s
+  &.h4-lightblue
+    color: $blue-light
+
+p
+  font-size: 18px
+  color: $white
+  line-height: 30px
+  margin-bottom: 40px
+  &.support-text
+    font-size: 24px
+    text-align: center
+    line-height: 33px
+    margin: auto
+    margin-bottom: 0
+    max-width: 480px
+
+.text-lightblue
+  color: $blue-light
+
+.text-red
+  color: $red-s
+
+a, button
+  transition: all 0.3s
+  -moz-transition: all 0.3s
+  -webkit-transition: all 0.3s
+  -o-transition: all 0.3s
+
+html, body
+  overflow-x: hidden
+
+section
+  padding: 80px 0
+
+.bg
+  position: absolute
+  left: 0
+  top: 0
+  width: 100%
+  height: 100%
+  background-position: center center
+  background-repeat: no-repeat
+  background-size: cover
+  transition: all 0.8s
+  -moz-transition: all 0.8s
+  -webkit-transition: all 0.8s
+  -o-transition: all 0.8s
+
+.wrapper-blue
+  background-color: $blue-s
+  padding-top: 100px
+  padding-bottom: 260px
+  position: relative
+  z-index: 2
+
+.bg-blue
+  background-color: $blue-s
+  padding-top: 100px
+
+.bg-ice
+  padding-top: 185px
+  background-color: $blue-ice
+  position: relative
+  padding-bottom: 120px
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button
+  -webkit-appearance: none
+  margin: 0
+
+@keyframes pulse
+  0%
+    transform: scale(1)
+  50%
+    transform: scale(1.3)
+  100%
+    transform: scale(1)
+
+/* Firefox */
+input[type=number]
+  -moz-appearance: textfield
+
+.container-right
+  margin-right: 0
+  padding-right: 0
+  max-width: calc(100% - calc(50vw - 660px))
+
+.container-left
+  margin-left: 0
+  padding-left: 0
+  max-width: calc(100% - calc(50vw - 660px))
+
+@media (max-width: 1399px)
+  .container-right
+    padding-right: 0
+    padding-left: 30px
+    max-width: none
+  .container-left
+    padding-left: 0
+    padding-right: 30px
+    max-width: none
+
+@media (min-width: 1400px)
+  .container-right
+    margin-left: calc(50vw - 660px)
+  .container-left
+    margin-right: calc(50vw - 660px)
+
+@media (max-width: 991px)
+  .container-left, .container-right
+    padding: 0 30px !important
+
+.form-control
+  color: $white !important
+  &:focus
+    outline: none !important
+    box-shadow: none !important

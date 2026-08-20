@@ -1,0 +1,248 @@
+//CART
+.cart
+  padding-top: 90px
+  padding-bottom: 174px
+  position: relative
+  &-heading
+    .top-menu
+      margin-bottom: 55px
+      .nav-tabs
+        justify-content: start
+        border-bottom: none !important
+        &:before
+          display: none
+      .nav-item
+        margin: 0
+        flex: 0 0 33.333%
+        max-width: 33.333%
+        border-bottom: solid 1px rgba(84, 102, 123, 0.34)
+      .nav-link
+        display: inline-block
+        font-size: 16px
+        line-height: 31px
+        border-bottom: none !important
+        text-transform: uppercase
+        font-weight: 700
+        text-shadow: none !important
+  &-wave
+    position: absolute
+    bottom: 70px
+    left: -60px
+    width: 183px
+  &-circle
+    position: absolute
+    right: -90px
+    top: 100px
+    height: 180px
+  &-circle-big
+    position: absolute
+    right: -630px
+    top: 50%
+    transform: translateY(-50%)
+    height: 750px
+  &-item
+    padding: 20px 0
+    border-top: solid 1px rgba(84, 102, 123, 0.34)
+    border-bottom: solid 1px rgba(84, 102, 123, 0.34)
+    display: flex
+    align-items: center
+    position: relative
+    margin-top: -1px
+    .image
+      position: relative
+      flex: 0 0 33.333%
+      max-width: 33.333%
+      height: 120px
+      .bg
+        height: 120px
+        width: 160px
+        -webkit-mask-image: url("../images/content/doplnkovesluzby-mask.svg")
+        mask-image: url("../images/content/doplnkovesluzby-mask.svg")
+        -webkit-mask-repeat: no-repeat
+        mask-repeat: no-repeat
+    .name
+      flex: 0 0 33.333%
+      max-width: 33.333%
+      h3
+        margin-bottom: 15px
+        color: $white
+      p
+        font-size: 16px
+        color: $white
+        margin-bottom: 0
+        opacity: 0.8
+    .price
+      flex: 0 0 33.333%
+      max-width: 33.333%
+      &-number
+        font-size: 28px
+        display: inline-block
+        line-height: 26px
+        margin-bottom: 0
+        color: $white
+        font-weight: 700
+    .closer
+      position: absolute
+      top: 50%
+      right: 220px
+      transform: translateY(-50%)
+      cursor: pointer
+      i
+        font-size: 18px
+        color: $white
+        opacity: 0.8
+        padding: 10px
+      &:hover
+        i
+          opacity: 1
+    /* Customize the label (the container) */
+    .check-label
+      display: inline-block
+      position: relative
+      padding-left: 0
+      margin-left: 0
+      cursor: pointer
+      color: rgba(255, 255, 255, 0.8)
+      font-size: 16px
+      letter-spacing: 0.7px
+      font-weight: 700
+      text-transform: uppercase
+      -webkit-user-select: none
+      -moz-user-select: none
+      -ms-user-select: none
+      user-select: none
+      border-bottom: none !important
+      margin-bottom: 0
+      a
+        color: rgba(255, 255, 255, 0.8)
+        text-decoration: underline
+        &:hover
+          color: $white
+          text-decoration: none
+
+    /* Hide the browser's default checkbox */
+    .check-label input
+      position: relative
+      opacity: 0
+      cursor: pointer
+      height: 0
+      width: 0
+
+    /* Create a custom checkbox */
+    .checkmark
+      position: relative
+      display: block
+      height: 30px
+      width: 30px
+      border-radius: 2px
+      border: 1px solid $gray-s
+      margin-top: 10px
+      i
+        position: absolute
+        left: 50%
+        top: 50%
+        transform: translate(-50%, -50%)
+        font-size: 18px
+        color: $white
+        display: none
+        z-index: 5
+
+    /* On mouse-over, add a grey background color */
+    .check-label:hover input ~ .checkmark
+      background-color: #ccc
+
+    /* Create the checkmark/indicator (hidden when not checked) */
+    .checkmark:after
+      content: ""
+      position: absolute
+      width: calc(100% + 4px)
+      height: calc(100% + 4px)
+      left: -2px
+      top: -2px
+      background-color: $red-s
+      border-radius: 2px
+      display: none
+
+    .check-label input:checked ~ .checkmark:after
+      display: block
+
+    .check-label input:checked ~ .checkmark
+      i
+        display: block
+
+  &-bottom
+    margin-top: 40px
+    p
+      font-size: 24px
+      font-weight: 700
+      color: $blue-light
+      margin-bottom: 0
+      text-transform: uppercase
+    .btn-my
+      margin-top: 40px
+      width: 270px
+
+  &-complete
+    &-page
+      padding-bottom: 345px
+    h3
+      color: $white
+      margin-bottom: 20px
+    p
+      font-weight: 300
+      opacity: 0.8
+      max-width: 650px
+      margin-bottom: 0
+  .cart-detail
+    .cart-item
+      padding: 20px
+      .price-number
+        font-size: 24px
+    .cart-bottom
+      margin-top: 25px
+      border-bottom: solid 1px rgba(84, 102, 123, 0.34)
+      padding-bottom: 20px
+      margin-bottom: 35px
+      padding-left: 20px
+      padding-right: 20px
+      p
+        font-size: 28px
+        font-weight: 700
+        text-transform: uppercase
+        color: $blue-light
+    p
+      font-size: 16px
+      line-height: 24px
+      font-weight: 300
+      color: $white
+      a
+        color: $white
+        text-decoration: none
+        &:hover
+          text-decoration: underline
+    .btn-my
+      width: 355px
+  &-detail-page
+    .cart-wave
+      bottom: auto
+      top: 260px
+  &-list
+    ul
+      list-style-type: none
+      padding: 0
+      margin-bottom: 30px
+      li
+        font-size: 16px
+        font-weight: 300
+        color: rgba(255, 255, 255, 0.8)
+        line-height: 1.75
+        strong
+          opacity: 1
+          text-transform: uppercase
+          color: $white
+        a
+          color: rgba(255, 255, 255, 0.8)
+          text-decoration: underline
+          &:hover
+            text-decoration: none
+            color: $white

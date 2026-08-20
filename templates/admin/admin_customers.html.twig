@@ -1,0 +1,14 @@
+{% extends 'admin/admin_layout.html.twig' %}
+{% block adminContent %}
+    <div id="admin_customers" class="adminContentMainDiv">
+        <table class="table table-striped table-sm" id="admin_customers_table">
+            <thead><tr><th>Jméno</th><th>Příjmení</th><th>email</th><th>Kapitán</th></tr></thead>
+            <tbody>
+        {% for user in users %}
+            <tr><td>{{ user.getName() }}</td><td>{{ user.getSurname() }}</td><td>{{ user.getEmail() }}</td><td>{{ user.getUserDiscount() ? user.getUserDiscount().getName() : 'bez slevy' }}</td></tr>
+        {% endfor %}
+            </tbody>
+        </table>
+    </div>
+        {{ dataTable('#admin_customers_table') }}
+{% endblock %}

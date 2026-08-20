@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Uživatelský profil{% endblock %}
+{% block body %}
+    <div class="bg-blue">
+        <div class="profile">
+            <img src="{{ asset('images/content/oval4.svg') }}" class="cart-circle">
+            <img src="{{ asset('images/content/horiz-wave.svg') }}" class="cart-wave">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-3">
+                        <div class="profile-sidebar">
+                            <ul>
+                                <li><a href="{{ path('accountinfo') }}" class="{% if accountMenuItemActivatedIndex is defined and accountMenuItemActivatedIndex == 1 %}active{% endif %}"><span>Informace o účtu</span><img src="{{ asset('images/content/line.png') }}"></a></li>
+                                <li><a href="{{ path('accountpassword') }}" class="{% if accountMenuItemActivatedIndex is defined and accountMenuItemActivatedIndex == 2 %}active{% endif %}"><span>Změna hesla</span><img src="{{ asset('images/content/line.png') }}"></a></li>
+                                <li><a href="{{ path('accountorders') }}" class="{% if accountMenuItemActivatedIndex is defined and accountMenuItemActivatedIndex == 3 %}active{% endif %}"><span>Přehled objednávek</span><img src="{{ asset('images/content/line.png') }}"></a></li>
+                                <li><a href="{{ path('app_logout') }}" class="{% if accountMenuItemActivatedIndex is defined and accountMenuItemActivatedIndex == 4 %}active{% endif %}"><span>Odhlásit se</span><img src="{{ asset('images/content/line.png') }}"></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-xl-9">
+                        {% block form %}
+                        <div class="profile-heading">
+                            <h3>{{ email }}</h3>
+                            {% if user.getUserDiscount().getValue() > 0 %}
+                            <div class="profile-heading-item">
+                                <span>{{ user.getUserDiscount().getName() }} {{ user.getUserDiscount().getValue() }}%</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                            {{ form_start(form) }}
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label for="name" class="label-my">JMÉNO</label>
+                                        {{ form_widget(form.Name, {'attr': {'class': 'form-control input-my'}}) }}
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label for="surname" class="label-my">PŘÍJMENÍ</label>
+                                        {{ form_widget(form.surname, {'attr': {'class': 'form-control input-my'}}) }}
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label for="date" class="label-my">DATUM NAROZENÍ</label>
+                                        {{ form_widget(form.birthdate, {'attr': {'class': 'form-control input-my'}}) }}
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label for="phone" class="label-my">TELEFONNÍ ČÍSLO</label>
+                                        {{ form_widget(form.phone, {'attr': {'class': 'form-control input-my'}}) }}
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label for="address" class="label-my">ADRESA</label>
+                                        {{ form_widget(form.address, {'attr': {'class': 'form-control input-my'}}) }}
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label for="city" class="label-my">MĚSTO</label>
+                                        {{ form_widget(form.city, {'attr': {'class': 'form-control input-my'}}) }}
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label for="psc" class="label-my">PSČ</label>
+                                        {{ form_widget(form.postalcode, {'attr': {'class': 'form-control input-my'}}) }}
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label for="country" class="label-my">ZEMĚ</label>
+                                        {{ form_widget(form.country, {'attr': {'class': 'form-control input-my'}}) }}
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    {{ form_row(form.submit, { 'label': 'ULOŽIT ZMĚNY', 'attr': {'class': 'btn-my btn-my-red lh-60'} }) }}
+                                </div>
+                            </div>
+                            {{ form_end(form) }}
+                        {% endblock %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

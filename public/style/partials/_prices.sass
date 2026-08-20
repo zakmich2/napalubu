@@ -1,0 +1,145 @@
+//PRICES
+.prices
+  padding-bottom: 160px
+  &-pre
+    padding-top: 210px
+    padding-bottom: 210px
+    h2
+      margin-bottom: 20px
+    p
+      color: $gray-s
+      margin-bottom: 40px
+      max-width: 410px
+  .top-menu
+    .nav-tabs
+      &:before
+        display: none
+    .nav-item
+      margin-left: 0
+      margin-right: 50px
+    .nav-link
+      &-image
+        left: -20px
+        width: calc(100% + 40px)
+  &-item
+    margin-top: 150px
+    .row
+      margin-left: -30px
+      margin-right: -30px
+    .col-lg-7, .col-lg-5
+      padding: 0 30px
+    &-circle
+      position: absolute
+      left: -200px
+      top: 38%
+      transform: translateY(-50%)
+      z-index: -1
+    h2
+      display: inline-block
+      margin-bottom: 40px
+      img
+        height: 28px
+        left: 0
+    table
+      width: 100%
+      thead
+        tr
+          th
+            font-size: 14px
+            border-bottom: solid 2px $blue-ice
+            color: #9AA2AE
+            font-weight: 400
+            vertical-align: top
+            padding-bottom: 11px
+            span
+              font-size: 15px
+              color: $blue-light
+              font-weight: 700
+              display: block
+      tbody
+        tr
+          td
+            padding-top: 22px
+            font-size: 16px
+            color: $white
+            vertical-align: top
+            span
+              color: #9AA2AE
+              font-size: 14px
+            strong
+              color: $white
+    .image
+      position: relative
+      a
+        position: absolute
+        left: 50%
+        bottom: -30px
+        transform: translateX(-50%)
+    .content-other
+      margin-top: 40px
+      .other
+        font-size: 18px
+        font-weight: 700
+        display: inline-block
+        color: $white
+        margin-right: 55px
+      &-item
+        font-size: 16px
+        color: $white
+        margin-right: 70px
+        display: inline-block
+        position: relative
+        &:before
+          content: ""
+          display: inline-block
+          position: absolute
+          width: 8px
+          height: 8px
+          border-radius: 8px
+          left: -18px
+          top: 45%
+          transform: translateY(-50%)
+          background-color: $blue-light
+  &-payments
+    padding-top: 260px
+    padding-bottom: 220px
+    .row
+      margin-left: -40px
+      margin-right: -40px
+    .col-lg-6
+      padding: 0 40px
+    .asking-wave
+      z-index: 5
+      top: -300px
+    &-box
+      border-top: solid 2px #b6c1cf
+      padding-top: 50px
+    h4
+      color: $blue-s
+      margin-bottom: 15px
+    ul
+      list-style-type: none
+      padding: 0
+      margin-bottom: 35px
+      li
+        padding-left: 20px
+        position: relative
+        font-size: 18px
+        line-height: 30px
+        color: $gray-s
+        margin-bottom: 18px
+        &:before
+          content: ""
+          position: absolute
+          left: 0
+          top: 10px
+          width: 7px
+          height: 7px
+          border-radius: 7px
+          background-color: $blue-light
+        a
+          text-decoration: underline
+          color: $gray-s
+          &:hover
+            color: $blue-s
+            text-decoration: none

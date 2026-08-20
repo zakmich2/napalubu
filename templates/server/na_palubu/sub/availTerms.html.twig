@@ -1,0 +1,26 @@
+{% if terms %}
+    {% for selectedTerm in terms %}
+        <div class="availability-item">
+            <div class="image">
+                <img id="availPhoto" src="{{ asset(selectedTerm.getBoat().getMainImagePicture()) }}" class="img-fluid w-100 maskMilnik">
+            </div>
+            <div class="name">
+                <h4 id="availBoatName">{{ selectedTerm.getBoat().getName() }}</h4>
+                <p id="availTermDate">Termín: {{ selectedTerm.getDateFrom().format('d. ') }} - {{ selectedTerm.getDateTo().format('d.m.Y') }}</p>
+                <p id="availTermDate">Kotviště: {{ selectedTerm.getboat().getNaPalubuHarbour().getShortName() }}</p>
+                <p id="availTermDate">Obsaditelnost: {{ selectedTerm.getboat().getMaxPersons() }} osob</p>
+                <p id="availTermDate">Počet lůžek: {{ selectedTerm.getboat().getBedsCount() }}</p>
+                <p>{% if selectedTerm.getBoat().getLicenceTypeId() == 1 %}Bez průkazu VMP{% elseif selectedTerm.getBoat().getLicenceTypeId() == 2 %}Pouze s průkazem VMP{%  endif %}</p>
+            </div>
+            <div class="price">
+                <p id="availTermPrize">{{ selectedTerm.getPrize(true)|number_format(0, ',', ' ') }} Kč</p>
+            </div>
+            <div class="buttons">
+                <a id="availBoatDetailLink" href="{{ path('boatDetail', {'id' : selectedTerm.getBoat().getId()}) }}" class="btn-my btn-my-blue w-215 lh-60">PROHLÉDNOUT LOĎ</a>
+                <a id="availReservationLink" onclick="SetTermIdToBasket({{ selectedTerm.getId() }});" href="{{ path('basket') }}" class="btn-my btn-my-red w-215 lh-60">REZERVOVAT</a>
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    {{ noTermsTitle | raw}}
+{% endif %}

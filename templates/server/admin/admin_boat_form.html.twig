@@ -1,0 +1,38 @@
+{{ form_start(form) }}
+<div class="row">
+    <div class="col-5">{{ form_row(form.naPalubuHarbour) }}</div>
+    <div class="col-7">{{ form_row(form.Operator) }}</div>
+</div>
+<div class="row">
+    <div class="col-5">{{ form_row(form.name) }}</div>
+    <div class="col-7">{{ form_row(form.type) }}</div>
+</div>
+<div class="row">
+    <div class="col">{{ form_row(form.description, {'id': 'editor'}) }}</div>
+</div>
+<div class="row">
+    <div class="col-6">{{ form_row(form.LicenceTypeId) }}</div>
+    <div class="col-6">{{ form_row(form.Evidence) }}</div>
+</div>
+<div class="row">
+    <div class="col">{{ form_row(form.Length) }}</div>
+    <div class="col">{{ form_row(form.Width) }}</div>
+    <div class="col">{{ form_row(form.MaxDive) }}</div>
+    <div class="col">{{ form_row(form.HeightAboveWaterLevel) }}</div>
+    <div class="col">{{ form_row(form.Presure) }}</div>
+</div>
+<div class="row">
+    <div class="col">{{ form_row(form.HullConstruction) }}</div>
+    <div class="col">{{ form_row(form.Anchors) }}</div>
+    <div class="col">{{ form_row(form.Engine) }}</div>
+    <div class="col">{{ form_row(form.Speed) }}</div>
+</div>
+<div class="row">
+    <div class="col">{{ form_row(form.RoomCount) }}</div>
+    <div class="col">{{ form_row(form.MaxPersons) }}</div>
+    <div class="col">{{ form_row(form.BedsCount) }}</div>
+</div>
+<div class="row">
+    <div class="col-4">{{ form_row(form.guarantee) }}</div>
+</div>
+{{ form_end(form) }}

@@ -1,0 +1,41 @@
+//TOP-MENU
+.top-menu
+  .nav-tabs
+    border-color: #4D6076 !important
+    justify-content: center
+    position: relative
+    flex-wrap: nowrap
+    &:before
+      content: ""
+      position: absolute
+      bottom: -1px
+      height: 1px
+      left: -120px
+      right: -120px
+      background-color: #4D6076
+  .nav-link
+    font-size: 24px
+    color: $white !important
+    background-color: transparent !important
+    border: none !important
+    padding: 15px 0
+    position: relative
+    &-image
+      position: absolute
+      width: calc(100% + 4px)
+      height: 10px
+      bottom: -5px
+      left: -2px
+      opacity: 0
+    &.active, &:hover
+      text-shadow: 0.5px -0.5px 1px $white
+      .nav-link-image
+        opacity: 1
+  .nav-item
+    margin: 0 55px
+    position: relative
+  &-blue
+    .nav-link
+      color: $blue-s !important
+      &.active, &:hover
+        text-shadow: 0.5px -0.5px 1px $blue-s

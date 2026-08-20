@@ -1,0 +1,289 @@
+{% macro formatNumber(value) %}
+    {{ number_format(value, 0, '', ' ') }}
+{% endmacro %}
+
+<!Doctype html>
+<html>
+    <head lang="cs">
+        <meta charset="UTF-8">
+        <meta name="author" content="Jakub Drahokoupil">
+        <meta name="robots" content="index, follow">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            {% include 'documents/invoiceTypeTitle.html.twig' %}
+        </title>
+
+        <link rel="stylesheet" href="{{ asset('css/compatibleBootstrap.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/smlouva-o-pronajmu-motoroveho-plavidla.css') }}">
+        <link rel="shortcut icon" href="{{ asset('images/favicon.ico') }}" type="image/x-icon">
+        <link rel="stylesheet" href="{{ asset('css/faktura.css') }}">
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <div class="row">
+                    <div class="col-xxl-3">
+                        <img src="{{ asset('images/smlouva-o-pronajmu-motoroveho-plavidla/logo.svg') }}" alt="" class="img-fluid">
+                    </div>
+                    <div class="col-xxl-9">
+                        <div class="heading">
+                            <h1>{% include 'documents/invoiceTypeTitle.html.twig' %}</h1>
+                            <p>Fakturujeme Vám za pronájem plavidla a objednané služby</p>
+                        </div>
+                        <div class="number">
+                            <span>{{ order.getOrderNumber() }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info">
+                <div class="custom-before"></div>
+                <div class="custom-after"></div>
+                <div class="row provozovatel">
+                    <div class="col">
+                        <div class="item">
+                            <span>Dodavatel</span>
+                            <p>Půjčovna lodí Napalubu, s.r.o.</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="item">
+                            <span>Adresa</span>
+                            <p>Korunní 2569/108 <br>101 00 Praha 10</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="item">
+                            <span>Kontakty</span>
+                            <p>+420 608 266 677<br>info@napalubu.eu</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="item">
+                            <span>IČ / DIČ</span>
+                            <p>07812469<br> Neplátce DPH</p>
+                        </div>
+                    </div>
+                    <div class="col center">
+                        <div class="item">
+                            <span>zapsána  Městským soudem v Praze, v oddílu C 307536</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row najemce">
+                    <div class="col">
+                        <div class="item">
+                            <span>Odběratel / Nájemce</span>
+                            <p>{{ order.getRelation().getName() }} {{ order.getRelation().getSurName() }}</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="item">
+                            <span>Adresa</span>
+                            <p>{{ order.getRelation().getAddress() }}<br>{{ order.getRelation().getPostalCode() }} {{ order.getRelation().getCity() }}</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="item">
+                            <span>Kontakty</span>
+                            <p>{{ order.getRelation().getPhone() }}<br>{{ order.getRelation().getEmail() }}</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="item">
+                            <span>IČ / DIČ</span>
+                            <p>-</p>
+                        </div>
+                    </div>
+                    <div class="col center">
+                        <div class="item">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="smlouva-content">
+                <div class="custom-before"></div>
+                <div class="termin">
+                    <h2>Název plavidla a termín</h2>
+                    <div class="tabulka">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td><span>Plavidlo</span>{{ order.getBoat().getName() }}</td>
+                                    <td><span>Cena položky</span>{{ _self.formatNumber(order.getTerm().getPrize(false)) }} Kč</td>
+                                </tr>
+                                <tr>
+                                    <td><span>Termín pronájmu</span>{{ order.getTerm().getDateFrom().format('d. m. Y') }} - {{ order.getTerm().getDateTo().format('d. m. Y') }}</td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% if orderFact.getDiscount() > 0 %}
+                    <div class="kapitan">
+                        <h2>Sleva</h2>
+                        <div class="tabulka">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td>{{ orderFact.getDiscountName()  }}</td>
+                                        <td>Sleva {{ orderFact.getDiscount() }} % <div class="sleva">- {{ _self.formatNumber(orderFact.getDiscountInKc()) }} Kč</div></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                {% endif %}
+                <div class="sluzby">
+                    <h2>Doplňkové služby</h2>
+                    <div class="tabulka">
+                        <table>
+                            <tbody>
+                                {% for srv in order.getAdditionalServices() %}
+                                    <tr>
+                                        <td>{{ srv.getName() }}</td>
+                                        <td>{{ _self.formatNumber(srv.getTotalPrize(order.getTerm().getTotalDays())) }} Kč</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="souhrn">
+                    <h2>Souhrn platby</h2>
+                    <div class="tabulka">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>Cena celkem včetně služeb</td>
+                                    <td>{{ _self.formatNumber(order.getPrize()) }} Kč</td>
+                                </tr>
+                                {% if invoiceType == 1 %}
+                                    <tr>
+                                        <td>Rezervační zálohová platba {{ order.GetDepositInvoicePercentage() }}% z celkové částky</td>
+                                        {% if order.GetDepositInvoicePercentage() == 50 %}
+                                            <td>{{ _self.formatNumber(order.getPrize() / 2) }} Kč</td>
+                                        {% else %}
+                                            <td>{{ _self.formatNumber(order.getPrize()) }} Kč</td>
+                                        {% endif %}
+                                    </tr>
+                                {% elseif invoiceType == 2 %}
+                                    <tr>
+                                        <td>Na zálohách již zaplaceno</td>
+                                        <td>{{ _self.formatNumber(order.paidByNow()) }} Kč</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Celkem k úhradě</td>
+                                        <td>0 Kč</td>
+                                    </tr>
+                                {% elseif invoiceType == 3 %}
+                                    <tr>
+                                        <td>Na zálohách již zaplaceno</td>
+                                        <td>{{ _self.formatNumber(order.paidByNow()) }} Kč</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Doplatek celkové ceny pronájmu</td>
+                                        <td>{{ _self.formatNumber(order.remainsPay()) }} Kč</td>
+                                    </tr>
+                                {% endif %}
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="doplatek">
+                    <div class="row">
+                        <div class="col-xl-3 col-lg-6">
+
+                            {% if invoiceType == 1 %}
+                                <span>
+                                    Prosíme o úhradu <br/>rezervační zálohové platby
+                                </span>
+                                {% if order.GetDepositInvoicePercentage() == 50 %}
+                                    <p class="total">{{ _self.formatNumber(order.getPrize() / 2) }} Kč</p>
+                                {% else %}
+                                    <p class="total">{{ _self.formatNumber(order.getPrize()) }} Kč</p>
+                                {% endif %}
+                            {% elseif invoiceType == 2 %}
+                                <span class="red">
+                                    Neplaťte - již uhrazeno
+                                </span>
+                                <p class="total">0 Kč</p>
+                            {% elseif invoiceType == 3 %}
+                                <span>
+                                    Prosíme o úhradu částky
+                                </span>
+                                <p class="total">{{ _self.formatNumber(order.remainsPay()) }} Kč</p>
+                            {% endif %}
+
+
+                        </div>
+                        <div class="col-xl-2 col-lg-6">
+                            <div class="item">
+                                <span>Bankovní účet</span>
+                                <p>2401566792/2010</p>
+                            </div>
+                            <div class="item">
+                                <span>Variabilní symbol</span>
+                                <p>{{ order.getOrderNumber(false) }}</p>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-lg-6 padding-30" style="">
+                            <div class="item">
+                                <span>Způsob platby</span>
+                                <p>Převodem</p>
+                            </div>
+                            <div class="item">
+                                <span>BIC / SWIFT</span>
+                                <p>FIOBCZPPXXX</p>
+                            </div>
+                        </div>
+                        <div class="col-xl-5 col-lg-6 qr">
+                            <div class="item">
+                                <span>IBAN</span>
+                                <p>CZ2920100000002401566792</p>
+                            </div>
+                            <div class="item">
+                                <div class="subitem">
+                                    <span>Datum vystavení</span>
+                                    <p>{{ "now"|date("d.m.Y") }}</p>
+                                </div>
+                                <div class="subitem">
+                                    <span>Datum splatnosti</span>
+                                    <p>{{ orderFact.getPayDeadLineByType(invoiceType) | date("d.m.Y") }}</p>
+                                    {{ orderFact.getQRByType(invoiceType)|raw }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <div class="footer">
+                <div class="custom-before"></div>
+                
+                <div class="row">
+                    <div class="col-lg-4 left">
+                        <span>{{ "now"|date("d.m.Y") }}</span>
+                        <p>Datum vystavení faktury</p>
+                    </div>
+                    <div class="col-lg-4 center">
+                        <img src="{{ asset('images/smlouva-o-pronajmu-motoroveho-plavidla/logo.svg') }}" alt="" class="img-fluid">
+                    </div>
+                    <div class="col-lg-4 right">
+                        <span>Děkujeme!</span>
+                        <p>Tým Napalubu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

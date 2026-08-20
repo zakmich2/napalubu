@@ -1,0 +1,33 @@
+{% extends 'admin/admin_layout.html.twig' %}
+{% block adminContent %}
+    <div class="col-xl-12 col-md-12 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <a href="{{ path('admin_courses_new') }}" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i class="fas fa-plus fa-sm text-white-50"></i> Přidat položku</a>
+                </div>
+                <div class="row">
+                    <table class="table table-striped table-sm">
+                        <thead><tr><th>Id</th><th>Nadpis</th><th>Přístav</th><th>Licence</th><th>Cena od</th><th>Odkaz</th><th></th></tr></thead>
+                        <tbody>
+                            {% for item in courses %}
+                                <tr>
+                                    <td>{{ item.id }}</td>
+                                    <td>{{ item.getTitle() }}</td>
+                                    <td>{{ item.getHarbour() }}</td>
+                                    <td>{{ item.getLicence() }}</td>
+                                    <td>{{ item.getPrizeFrom() }}</td>
+                                    <td>{{ item.getUrl() }}</td>
+                                    <td style="width: 5%;">
+                                        <a href="{{ path('admin_courses_edit', {'id': item.id}) }}"><i class="fas fa-fw fa-edit"></i></a>
+                                        <a href="javascript:void(0)" onclick="DeleteItem('{{ path('admin_courses_delete', {'id': item.id}) | escape('js') }}', {{ item.id }});"><i class="fas fa-fw fa-trash"></i></a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

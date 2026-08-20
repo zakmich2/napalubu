@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="384px" height="283px" viewBox="0 0 384 283" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Mask</title>
+    <defs>
+        <path d="M176.3544,332.554215 C207.573829,332.554215 270.897049,322.186086 295.721549,294.146957 C307.676881,280.643479 315.678409,256.910149 321.721549,239.864699 C337.055068,196.614546 332.844482,144.747818 332.844482,100.027702 C332.844482,1.08604661 279.076346,-48.4456917 194.672637,-48.4456917 C181.383199,-48.4456917 169.778999,-48.4698482 133.516423,-48.945785 C97.2538484,-49.4217219 83.7215491,-54.3328818 69.7215491,-37.945785 C36.1677296,1.32919262 57.2517282,221.799985 60.7215491,240.054215 C75.6187305,318.42615 107.895903,332.554215 176.3544,332.554215 Z" id="path-1"></path>
+    </defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="trasa" transform="translate(-118.000000, -1006.000000)">
+            <g id="vltava" transform="translate(100.000000, 916.000000)">
+                <g id="martina-slapy" transform="translate(18.000000, 0.000000)">
+                    <g id="Screen-Shot-2021-05-06-at-11.47.33-AM" transform="translate(0.000000, 90.000000)">
+                        <mask id="mask-2" fill="white">
+                            <use xlink:href="#path-1"></use>
+                        </mask>
+                        <use id="Mask" fill="#D8D8D8" transform="translate(192.186822, 141.277107) scale(-1, 1) rotate(90.000000) translate(-192.186822, -141.277107) " xlink:href="#path-1"></use>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

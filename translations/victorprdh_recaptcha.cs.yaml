@@ -1,0 +1,7 @@
+verify.captcha: "Prosím ověřte captcha"
+invalid.captcha: "Captcha je neplatná, zkuste to prosím znovu"
+timeout.captcha: "Captcha již není platný, zkuste to prosím znovu"
+missinginput.captcha: "Prázdný tajný klíč"
+invalidinput.captcha: "Neplatný tajný klíč"
+hostname.captcha: "Neshoda názvu domény"
+badrequest.captcha: "Požadavek nebylo možné dokončit"

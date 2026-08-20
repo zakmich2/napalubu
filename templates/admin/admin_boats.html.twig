@@ -1,0 +1,17 @@
+{% extends 'admin/admin_layout.html.twig' %}
+{% block adminContent %}
+    <div id="admin_harbours" class="adminContentMainDiv">
+        <div class="row no-gutters align-items-center">
+            <a href="{{ path('admin_boat_new') }}" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i class="fas fa-plus fa-sm text-white-50"></i> Přidat loď</a>
+        </div>
+        <table class="table table-striped table-sm" id="admin_boats">
+            <thead><tr><th>Jméno</th><th>typ</th><th>Popis</th></tr></thead>
+            <tbody>
+                {% for boat in boats %}
+                    <tr style="cursor: pointer;" onclick="window.location = '{{ path('admin_boat_detail', {'id' : boat.id, 'tabId' : 1}) }}'"><td>{{ boat.getName() }}</td><td>{{ boat.getType() }}</td><td>{{ boat.getDescription() }}</td></tr>
+                        {% endfor %}
+            </tbody>
+        </table>
+    </div>
+                        {{ dataTable('#admin_boats') }}
+{% endblock %}

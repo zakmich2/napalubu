@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="161px" height="120px" viewBox="0 0 161 120" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Mask</title>
+    <defs>
+        <path d="M73.6886965,139.51807 C86.7772547,139.51807 113.325134,135.164 123.732656,123.389038 C128.744857,117.718286 132.09945,107.751533 134.633,100.593339 C141.061485,82.4305456 139.296222,60.6492424 139.296222,41.869141 C139.296222,0.318839604 116.754255,-20.4818904 81.3685072,-20.4818904 C75.7969906,-20.4818904 70.9319991,-20.4920349 55.7291326,-20.6919033 C40.5262661,-20.8917718 34.852931,-22.9542012 28.9835152,-16.0724808 C14.9162781,0.420948162 23.7556177,93.0071076 25.2103193,100.672926 C31.455873,133.585025 44.9878834,139.51807 73.6886965,139.51807 Z" id="path-1"></path>
+    </defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="pokladna_grafika" transform="translate(-139.000000, -929.000000)">
+            <g id="Rekapitulace" transform="translate(120.000000, 853.000000)">
+                <g id="foto" transform="translate(19.137338, 76.726613)">
+                    <mask id="mask-2" fill="white">
+                        <use xlink:href="#path-1"></use>
+                    </mask>
+                    <use id="Mask" fill="#D8D8D8" transform="translate(80.326344, 59.191726) scale(-1, -1) rotate(90.000000) translate(-80.326344, -59.191726) " xlink:href="#path-1"></use>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

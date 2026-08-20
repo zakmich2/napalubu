@@ -1,0 +1,118 @@
+{% extends 'admin/admin_layout.html.twig' %}
+{% block adminContent %}
+    <div class="row">
+        <div class="card">
+            <div class="card-header border-bottom">
+                <ul class="nav nav-tabs card-header-tabs" id="cardTab" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link {% if activatedTab == 1 %}active{% endif %}" href="{{ path('admin_order_detail', {'id': order.getId(), 'tabId': 1}) }}">
+                            Nájemce
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if activatedTab == 2 %}active{% endif %}" href="{{ path('admin_order_detail', {'id': order.getId(), 'tabId': 2}) }}">
+                            Platby
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="card-body">
+                <div class="tab-content">
+                    <!-- První záložka: Informace o zákazníkovi -->
+                    <div id="home" class="tab-pane fade {% if activatedTab == 1 %}active show{% endif %}">
+                        <div class="row">
+                            <div class="col">
+                                <h5>Informace o zákazníkovi</h5>
+                                <p><strong>Jméno:</strong> {{ order.getRelation().getName() }}</p>
+                                <p><strong>Příjmení:</strong> {{ order.getRelation().getSurname() }}</p>
+                                <p><strong>Email:</strong> {{ order.getRelation().getEmail() }}</p>
+                                <p><strong>Telefon:</strong> {{ order.getRelation().getPhone() }}</p>
+                                <p><strong>Adresa:</strong> {{ order.getRelation().getAddress() }}, {{ order.getRelation().getCity() }} {{ order.getRelation().getPostalcode() }}</p>
+                            </div>
+                            <div class="col">
+                                <h5>Informace o lodi a termínu objednávky</h5>
+                                <p><strong>Loď:</strong> {{ order.getBoat().getName() }}</p>
+                                <p><strong>Začátek rezervace:</strong> {{ order.getTerm().getDateFrom()|date('d.m.Y') }}</p>
+                                <p><strong>Konec rezervace:</strong> {{ order.getTerm().getDateTo()|date('d.m.Y') }}</p>
+                            </div>
+                            <div class="col">
+                                <h5>Souhrn objednávky</h5>
+                                <p><strong>Stav: </strong>{{ order.getState() }}</p>
+                                <p><strong>Cena: </strong>{{ order.getTerm().getPrize()|number_format(0, '', ' ') }} Kč</p>
+                                {% if orderFact.getDiscountInKc() > 0 %}
+                                    <p><strong>Sleva {{ order.getRelation().getUserDiscount().getValue() }} % - {{ order.getRelation().getUserDiscount().getName() }}: </strong> {{ orderFact.getDiscountInKc() }} Kč</p>
+                                {% endif %}
+                                <h5>Doplňkové služby</h5>
+                                <p>
+                                    {% for srv in order.getAdditionalServices() %}
+                                        {{ srv.getName() }} {{ srv.getTotalPrize(order.getTerm().getTotalDays()) }} Kč</br>
+                                    {% endfor %}
+                                </p>
+                                <p><strong>Celkem k platbě: </strong>{{ order.getPrize()|number_format(0, '', ' ') }} Kč</p>
+                                {% if order.PaidByNow() > 0 %}
+                                    <p><strong>Zaplaceno: </strong>{{ order.PaidByNow()|number_format(0, '', ' ') }} Kč</p>
+                                {% endif %}
+                                {% if order.PaidByNow() != order.getPrize() %}
+                                    <p style="color: red;"><strong>Zbývá doplatit: </strong>{{ order.RemainsPay()|number_format(0, '', ' ') }} Kč</p>
+                                {% endif %}
+                            </div>
+                            {% if not order.isCanceled() %}
+                            <div class="col">
+                                <a href="#" class="btn btn-google btn-block" onclick="DeleteItem('/admin/cancel/order/{{order.getId()}}', {{order.getId()}});">Stornovat objednávku</a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <!-- Druhá záložka: Platby -->
+                <div id="payments" class="tab-pane fade {% if activatedTab == 2 %}active show{% endif %}">
+                    <div class="col">
+                        <h5>Platby</h5>
+                        {% if order.remainsPay() > 0 %}
+                            {{ form_start(paymentForm) }}
+                            <div class="row">
+                                <div class="col">
+                                    {{ form_row(paymentForm.date) }}
+                                </div>
+                                <div class="col">
+                                    {{ form_row(paymentForm.prize) }}
+                                </div>
+                                <div class="col">
+                                    {{ form_row(paymentForm.variableSymbol) }}
+                                </div>
+                                <div class="col">
+                                    {{ form_row(paymentForm.savePayment) }}
+                                </div>
+                            </div>
+                            {{ form_end(paymentForm) }}
+                        {% endif %}
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Datum</th>
+                                    <th>Částka</th>
+                                    <th>Variabilní symbol</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for payment in order.getPayments() %}
+                                    <tr>
+                                        <td>{{ payment.getId() }}</td>
+                                        <td>{{ payment.getDate()|date('d.m.Y') }}</td>
+                                        <td>{{ payment.getPrize() }} Kč</td>
+                                        <td>{{ payment.getVariableSymbol() }}</td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="4" class="text-center">Žádné platby nebyly nalezeny.</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

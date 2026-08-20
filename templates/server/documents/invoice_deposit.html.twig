@@ -1,0 +1,241 @@
+{% macro formatNumber(value) %}
+    {{ number_format(value, 0, '', ' ') }}
+{% endmacro %}
+<!DOCTYPE html>
+<html lang="cs">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Faktura</title>
+        <style>
+            * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 10px;
+        }
+
+        .invoice-container {
+            width: 100%;
+            max-width: 595px; /* A4 width in pixels (595px at 72dpi) */
+            min-height: 842px; /* A4 height in pixels */
+            margin: 0 auto;
+            background-color: white;
+            padding: 10px;
+            border: 1px solid #ddd;
+            page-break-inside: avoid;
+        }
+
+        .greyTitle {
+            font-size: 80%;
+            color: grey;
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 10px;
+        }
+
+        .invoice-header .logo img {
+            max-width: 120px;
+        }
+
+        .invoice-info h1 {
+            font-size: 20px;
+            color: #333;
+        }
+
+        .payment-info {
+            
+            justify-content: space-between;
+            margin: 15px 0;
+            background-color: #f0a500;
+            color: white;
+            padding: 10px;
+        }
+
+        .amount-due h2 {
+            font-size: 20px;
+            margin-top: 5px;
+        }
+
+        .dates {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .customer-info {
+            display: flex;
+            justify-content: space-between;
+            background-color: #e0e0e0;
+            padding: 10px;
+        }
+
+        .details table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+        }
+
+        .details th, .details td {
+            border-bottom: 1px solid #ddd;
+            padding: 5px;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        .details th {
+            background-color: #f0f0f0;
+        }
+
+        .invoice-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 10px;
+        }
+
+        @media print {
+            .invoice-container {
+                width: 100%;
+                max-width: 595px;
+                height: 842px;
+                margin: 0 auto;
+                background-color: white;
+                padding: 0;
+                border: none;
+            }
+        }
+        </style>
+    </head>
+    <body>
+        <div class="invoice-container">
+            <header class="invoice-header">
+                <div class="">
+                    <img alt="" src="data:image/png;base64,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" />
+                </div>
+                <div class="invoice-info">
+                    <h1>FAKTURA {{ order.getOrderNumber() }}</h1>
+                    <p class="greyTitle">Zálohová</p>
+                </div>
+            </header>
+
+            <div class="payment-info">
+                <div>
+                    <p>Prosíme o úhradu rezervační zálohové platby</p>
+                    <h2>{{_self.formatNumber(orderFact.getTotalPrizeIncludeDiscount() / 2) }} Kč</h2>
+                </div>
+                <div>
+                    <p>Bankovní účet: 2401566792 / 2010</p>
+                    <p>Variabilní symbol: {{ order.getYearNumber() }}{{ order.getNumber() }}</p>
+                    <p>Způsob platby: Převodem</p>
+                    <p>IBAN: CZ2920100000002401566792</p>
+                    <p>BIC/SWIFT: FIOBCZPPXXX</p>
+                </div>
+            </div>
+
+            <div class="dates">
+                <div>
+                    <p>Datum vystavení</p>
+                    <p>{{ order.getDateCreated().format('d.m.Y') }}</p>
+                </div>
+                <div>
+                    <p>Datum splatnosti</p>
+                    <p>{{ order.getDateCreated()|date_modify("+3 days")|date('d.m.Y') }}</p>
+                </div>
+            </div>
+
+            <div class="customer-info">
+                <div>
+                    <p class="greyTitle">Nájemce plavidla</p>
+                    <p>{{ order.getRelation().getName() }} {{ order.getRelation().getSurname() }}</p>
+                    <p class="greyTitle">{{ order.getRelation().getAddress() }}</p>
+                    <p class="greyTitle">{{ order.getRelation().getPostalCode() }} {{ order.getRelation().getCity() }}</p>
+                </div>
+                <div>
+                    <p class="greyTitle">Fakturační údaje</p>
+                    <p class="greyTitle">IČO: 07812469</p>
+                    <p class="greyTitle">DIČ: XXXXX</p>
+                </div>
+                <div class="qr-code">
+                    {{ qr|raw }}
+                </div>
+            </div>
+
+            <div class="details">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="greyTitle">Název plavidla a termín pronájmu</th>
+                            <th class="greyTitle">Sleva</th>
+                            <th class="greyTitle">Cena s DPH</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{{ order.getBoat().getName() }}</td>
+                            <td></td>
+                            <td>{{ _self.formatNumber(order.getTerm().getPrize(true)) }} Kč</td>
+                        </tr>
+                        <tr>
+                            <td>{{ order.getTerm().getDateFrom()|date('d.m.Y') }} - {{ order.getTerm().getDateTo()|date('d.m.Y') }}</td>
+                            <td></td>
+                            <td></td>                            
+                        </tr>
+                        {% if order.getRelation().getUserDiscount().getValue() > 0 %}
+                        <tr>
+                            <td class="greyTitle">Věrný kapitán</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>{{ order.getRelation().getUserDiscount().getName() }}</td>
+                            <td>{{ order.getRelation().getUserDiscount().getValue() }}%</td>
+                            <td>- {{ _self.formatNumber(order.getRelation().getUserDiscount().getDiscountPrize(order.getTerm().getPrize())) }} Kč</td>
+                        </tr>
+                        {% endif %}
+                        {% if order.getAdditionalServices() %}
+                            <tr>
+                                <td class="greyTitle">DOPLŇKOVÉ SLUŽBY</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            {% for srv in order.getAdditionalServices() %}
+                                <tr>
+                                    <td>{{ srv.getName() }}</td>
+                                    <td></td>
+                                    <td>{{ _self.formatNumber(srv.getTotalPrize(order.getTerm.getTotalDays())) }} Kč</td>
+                                </tr>
+                            {% endfor %}
+                        {% endif %}
+                        <tr>
+                            <td class="greyTitle">SOUHRN PLATBY</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">Cena celkem včetně služeb</td>
+                            <td>{{ orderFact.getTotalPrizeIncludeDiscount()|number_format(0, '', ' ') }} Kč</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><strong>Rezervační zálohová platba 50% z celkové částky</strong></td>
+                            <td><strong>{{_self.formatNumber(orderFact.getTotalPrizeIncludeDiscount() / 2) }} Kč</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <footer class="invoice-footer">
+                <p>Společnost není plátcem DPH</p>
+                <p>Děkujeme! <br> Team Napalubu</p>
+                <p>Půjčovna lodí Napalubu, s. r. o. <br> Korunní 2569/108, 101 00 Praha 10 <br> IČO 07812469</p>
+            </footer>
+        </div>
+    </body>
+</html>

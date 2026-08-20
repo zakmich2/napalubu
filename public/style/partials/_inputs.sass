@@ -1,0 +1,111 @@
+//INPUTS
+.input-my
+  background-color: transparent !important
+  border: none
+  border-bottom: solid 2px rgba(84, 102, 123, 0.34)
+  line-height: 40px
+  border-radius: 0
+  font-size: 16px
+  padding: 0
+  color: rgba(233, 241, 251, 0.76)
+
+.textarea-my
+  min-height: 100px
+  border: solid 2px rgba(84, 102, 123, 0.34)
+  border-radius: 0
+  font-size: 16px
+  padding: 15px 0
+  resize: none
+  background-color: transparent !important
+  color: rgba(233, 241, 251, 0.76)
+
+.label-my
+  font-size: 16px
+  line-height: normal
+  letter-spacing: 0.7px
+  font-weight: 700
+  color: rgba(255, 255, 255, 0.8)
+  text-transform: uppercase
+  margin-bottom: 10px
+  &-white
+    color: $white
+
+.form-group
+  margin-bottom: 25px
+
+.checkbox-my
+  .check-label
+    display: inline-block
+    position: relative
+    padding-left: 40px
+    margin-left: 0
+    cursor: pointer
+    color: $white
+    opacity: 0.8
+    font-size: 16px
+    line-height: 24px
+    font-weight: 300
+    -webkit-user-select: none
+    -moz-user-select: none
+    -ms-user-select: none
+    user-select: none
+    border-bottom: none !important
+    margin-bottom: 0
+    a
+      color: rgba(255, 255, 255, 0.8)
+      text-decoration: underline
+      &:hover
+        color: $white
+        text-decoration: none
+
+  /* Hide the browser's default checkbox */
+  .check-label input
+    position: relative
+    opacity: 0
+    cursor: pointer
+    height: 0
+    width: 0
+
+  /* Create a custom checkbox */
+  .checkmark
+    position: absolute
+    left: 0
+    top: -7px
+    display: block
+    height: 22px
+    width: 22px
+    border-radius: 2px
+    border: 1px solid $gray-s
+    margin-top: 10px
+    i
+      position: absolute
+      left: 50%
+      top: 50%
+      transform: translate(-50%, -50%)
+      font-size: 18px
+      color: $white
+      display: none
+      z-index: 5
+
+  /* On mouse-over, add a grey background color */
+  .check-label:hover input ~ .checkmark
+    background-color: #ccc
+
+  /* Create the checkmark/indicator (hidden when not checked) */
+  .checkmark:after
+    content: ""
+    position: absolute
+    width: calc(100% + 4px)
+    height: calc(100% + 4px)
+    left: -2px
+    top: -2px
+    background-color: $red-s
+    border-radius: 2px
+    display: none
+
+  .check-label input:checked ~ .checkmark:after
+    display: block
+
+  .check-label input:checked ~ .checkmark
+    i
+      display: block

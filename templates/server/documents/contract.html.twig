@@ -1,0 +1,233 @@
+<!Doctype html>
+<html>
+    <head lang="cs">
+        <meta charset="UTF-8">
+        <meta name="author" content="Jakub Drahokoupil">
+        <meta name="robots" content="index, follow">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Smlouva o pronájmu motorového plavidla</title>
+        <link rel="stylesheet" href="{{ asset('css/compatibleBootstrap.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/smlouva-o-pronajmu-motoroveho-plavidla.css') }}">
+        <link rel="shortcut icon" href="{{ asset('images/favicon.ico') }}" type="image/x-icon">
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <div class="row">
+                    <div class="col-3">
+                        <img src="{{ asset('images/smlouva-o-pronajmu-motoroveho-plavidla/logo.svg') }}" alt="" class="img-fluid">
+                    </div>
+                    <div class="col-9">
+                        <div class="heading">
+                            <h1>Smlouva o pronájmu motorového plavidla</h1>
+                            <p>Uzavřena prostřednictvím webového rozhraní www.napalubu.eu</p>
+                        </div>
+                        <div class="number">
+                            <span>{{ order.getOrderNumber() }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info">
+                <div class="custom-before"></div>
+                <div class="custom-after"></div>
+                <div class="row provozovatel">
+                    <div class="col">
+                        <div class="item">
+                            <span>Provozovatel plavidla</span>
+                            <p>{{ order.getBoat().getOperator().getName() }}</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="item">
+                            <span>Adresa</span>
+                            <p>{{ order.getBoat().getOperator().getAddress() }} <br>{{ order.getBoat().getOperator().getPostalCode() }} {{ order.getBoat().getOperator().getCity() }}</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="item">
+                            <span>Kontakty</span>
+                            <p>{{ order.getBoat().getOperator().getPhone() }}<br>{{ order.getBoat().getOperator().getEmail() }}</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="item">
+                            <span>IČ / DIČ</span>
+                            <p>{{ order.getBoat().getOperator().getIdentificationNumber() }}<br>{% if order.getBoat().getOperator().isPayerDPH() %} Plátce DPH{% else %} Neplátce DPH{% endif %}</p>
+                        </div>
+                    </div>
+                    <div class="col center">
+                        <div class="item">
+                            <span>{{ order.getBoat().getOperator().getWritedAt() }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row najemce">
+                    <div class="col">
+                        <div class="item">
+                            <span>Nájemce plavidla</span>
+                            <p>{{ order.getRelation().getName() }} {{ order.getRelation().getSurName() }}</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="item">
+                            <span>Adresa</span>
+                            <p>{{ order.getRelation().getAddress() }}<br>{{ order.getRelation().getPostalCode() }} {{ order.getRelation().getCity() }}</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="item">
+                            <span>Kontakty</span>
+                            <p>{{ order.getRelation().getPhone() }}<br>{{ order.getRelation().getEmail() }}</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="item">
+                            <span>IČ / DIČ</span>
+                            <p>-</p>
+                        </div>
+                    </div>
+                    <div class="col center">
+                        <div class="item">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="smlouva-content">
+                <div class="custom-before"></div>
+                <div class="predmet-pronajmu">
+                    <h2>I. Předmět pronájmu</h2>
+                    <div class="tabulka">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td><span>Název plavidla</span>{{ order.getBoat().getName() }}</td>
+                                    <td><span>Evidenční označení</span>{{ order.getBoat().getEvidence() }}</td>
+                                </tr>
+                                <tr>
+                                    <td><span>Doplňkové služby</span></td>
+                                    <td><span>Objednáno</span></td>
+                                </tr>
+                                {% for srv in order.getAdditionalServices() %}
+                                    <tr>
+                                        <td>{{ srv.getName() }}</td>
+                                        <td>Ano</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="specifikace-pronajmu">
+                    <div class="nadpis-background"></div>
+                    <h2>II. Specifikace převzetí plavidla</h2>
+                    <div class="tabulka">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td><span>Odpovědná osoba</span>{{ order.getBoat().getOperator().getResponsiblePerson().getName() }} {{ order.getBoat().getOperator().getResponsiblePerson().getSurName() }}</td>
+                                    <td><span>Kontakt</span>{{ order.getBoat().getOperator().getResponsiblePerson().getPhone() }}</td>
+                                </tr>
+                                <tr>
+                                    <td><span>Termín pronájmu</span>{{ order.getTerm().getDateFrom().format('d. m. Y') }} - {{ order.getTerm().getDateTo().format('d. m. Y') }}</td>
+                                    <td><span>Místo převzetí a vrácení plavidla</span>{{ order.getBoat().getNaPalubuHarbour().getAddress() }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="cena-pronajmu">
+                    <div class="nadpis-background"></div>
+                    <h2>III. Cena pronájmu</h2>
+                    <div class="tabulka">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td><span>Celková cena včetně služeb</span>{{ orderFact.getTotalPrizeIncludeDiscount()|number_format(0, ',', ' ') }} Kč</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td><span>Na zálohách zaplaceno</span>{{ order.PaidByNow()|number_format(0, ',', ' ') }} Kč</td>
+                                    <td>
+                                    {% if order.PaidByNow() > 0 %}
+                                    <span>Datum platby</span>{{ order.GetLastPaymentDate().format('d. m. Y') }}
+                                    {% endif %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span>Zbývá doplatit</span>{{ order.RemainsPay()|number_format(0, ',', ' ') }} Kč</td>
+                                    <td><span>Splatnost</span>{{ orderFact.getDueDate().format('d. m. Y') }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="podminky-pronajmu">
+                    <div class="nadpis-background"></div>
+                    <h2>IV. Smluvní podmínky</h2>
+                    <div class="tabulka">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>Provozovatel při předání plavidla nájemci, požaduje složení vratné kauce ve výši {{ order.getBoat().getGuarantee()|number_format(0, ',', ' ') }} Kč v hotovosti nebo okamžitou platbou přes QR kód.</td>
+                                </tr>
+                                <tr>
+                                    <td>Pohonné hmoty nejsou zahrnuty v ceně pronájmu plavidla.</td>
+                                </tr>
+                                <tr>
+                                    <td>Nedílnou součástí této smlouvy jsou dokumenty uvedené v článku 1.4 obchodních podmínek provozovatele půjčovny plavidel.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="footer">
+                <div class="custom-before"></div>
+                <div class="custom-after"></div>
+                <div class="row">
+                    <div class="col-4 left">
+                        {% if order.PaidByNow() > 0 %}
+                        <span>{{ order.GetLastPaymentDate().format('d. m. Y') }}</span>
+                        {% else %}
+                            <span>{{ 'now'|date('d. m. Y') }}</span>
+                        {% endif %}
+                        <p>Datum uzavření smlouvy</p>
+                    </div>
+                    <div class="col-4 center">
+                        <img src="{{ asset('images/smlouva-o-pronajmu-motoroveho-plavidla/logo.svg') }}" alt="" class="img-fluid">
+                    </div>
+                    <div class="col-4 right">
+                        <span>Šťastnou plavbu!</span>
+                        <p>Tým Napalubu</p>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+    </body>
+</html>

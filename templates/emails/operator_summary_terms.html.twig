@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="cs">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Přehled objednávek</title>
+
+        <style>
+            @media only screen and (max-width: 600px) {
+
+                .container {
+                    width: 100% !important;
+                }
+
+                .responsive-table,
+                .responsive-table tr,
+                .responsive-table td {
+                    display: block !important;
+                    width: 100% !important;
+                }
+
+                .responsive-table thead {
+                    display: none !important;
+                }
+
+                .responsive-table td {
+                    border: none !important;
+                    border-bottom: 1px solid #ddd !important;
+                    padding: 10px !important;
+                }
+
+                .label {
+                    font-weight: bold;
+                    display: block;
+                    color: #555;
+                    margin-bottom: 3px;
+                }
+            }
+        </style>
+
+    </head>
+
+    <body style="margin:0; padding:0; background-color:#f4f4f4; font-family:Arial, sans-serif;">
+
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f4f4; padding:20px;">
+            <tr>
+                <td align="center">
+
+                    <!-- Container -->
+                    <table class="container" width="800" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;">
+
+                        <tr>
+                            <td style="padding:20px; background-color:#2c3e50; color:#ffffff; text-align:center; font-size:20px;">
+                                Přehled objednávek
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td style="padding:20px;">
+
+                                <table class="responsive-table" width="100%" cellpadding="8" cellspacing="0" border="1" style="border-collapse:collapse; font-size:14px;">
+
+                                    <thead>
+                                        <tr style="background-color:#ecf0f1; font-weight:bold;">
+                                            <td>Loď</td>
+                                            <td>V.S.</td>
+                                            <td>Jméno</td>
+                                            <td>Začátek plavby</td>
+                                            <td>Konec plavby</td>
+                                            <td>Telefon</td>
+                                            <td>Zaplaceno</td>
+                                            <td>Celková cena</td>
+                                            <td>Zbývá zaplatit</td>
+                                            <td>Služby</td>
+                                            <td>Zpráva</td>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        {% if orders %}
+                                            {% for order in orders %}
+                                                {{ orderFact.setOrder(order) }}
+                                                <tr>
+                                                    <td>{{ order.getBoat().getName() }}</td>
+                                                    <td>{{ order.getOrderNumber(false) }}</td>
+                                                    <td>{{ order.getRelation.getName() }} {{ order.getRelation().getSurname() }}</td>
+                                                    <td>{{ order.getTerm().getDateFrom().format('d.m.Y') }}</td>
+                                                    <td>{{ order.getTerm().getDateTo().format('d.m.Y') }}</td>
+                                                    <td>
+                                                        <a href="tel:{{ order.getRelation.getPhone()|replace({' ': ''}) }}">
+                                                            {{ order.getRelation.getPhone() }}
+                                                        </a>
+                                                    </td>
+                                                    <td style="white-space:nowrap;">{{ order.PaidByNow()|number_format(0, ',', ' ') }} Kč</td>
+                                                    <td style="white-space:nowrap;">{{ orderFact.getTotalPrizeIncludeDiscount()|number_format(0, ',', ' ') }} Kč</td>
+                                                    <td style="white-space:nowrap;">{{ order.remainsPay()|number_format(0, ',', ' ') }} Kč</td>
+                                                    <td>{% if order.getAdditionalServices() %}
+                                                            {% for item in order.getAdditionalServices() %}
+                                                                {{ item.getName() }}, 
+                                                            {% endfor %}
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>{{ order.getMessage() }}</td>
+                                                </tr>
+                                            {% endfor %}
+                                        {% endif %}
+                                    </tbody>
+
+                                </table>
+
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td style="padding:15px; font-size:12px; color:#888; text-align:center;">
+                                Tento e-mail byl vygenerován automaticky.
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </td>
+            </tr>
+        </table>
+
+    </body>
+</html>

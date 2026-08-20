@@ -1,0 +1,208 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Košík{% endblock %}
+{% block body %}
+    <div class="bg-blue">
+        <div class="cart cart-detail-page">
+            <img src="{{ asset('images/content/horiz-wave.svg') }}" class="cart-wave">
+            <img src="{{ asset('images/content/oval.svg') }}" class="cart-circle-big">
+            <div class="container">
+                <div class="cart-heading">
+                    <div class="tab-menu top-menu">
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <a href="{{ path('basket') }}" class="nav-link" aria-selected="true">
+                                    01. Košík
+                                    <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="" class="nav-link active">
+                                    02. Pokladna
+                                    <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="" style="cursor: not-allowed;" class="nav-link">
+                                    03. Hotovo
+                                    <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="cart-detail">
+                    {{ form_start(form) }}
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label for="name" class="label-my">JMÉNO</label>
+                                        {{ form_widget(form.firstName) }}
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label for="surname" class="label-my">PŘÍJMENÍ</label>
+                                        {{ form_widget(form.lastName) }}
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label for="date" class="label-my">DATUM NAROZENÍ</label>
+                                                {{ form_widget(form.birthDate) }}
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label for="phone" class="label-my">TELEFONNÍ ČÍSLO</label>
+                                                {{ form_widget(form.phone) }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label for="email" class="label-my">EMAIL</label>
+                                        {{ form_widget(form.email) }}
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label for="address" class="label-my">ADRESA</label>
+                                        {{ form_widget(form.street) }}
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label for="city" class="label-my">MĚSTO</label>
+                                        {{ form_widget(form.city) }}
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label for="psc" class="label-my">PSČ</label>
+                                        {{ form_widget(form.postalCode) }}
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label for="country" class="label-my">ZEMĚ</label>
+                                        {{ form_widget(form.country) }}
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="message" class="label-my">VAŠE ZPRÁVA</label>
+                                        {{ form_widget(form.notes) }}
+                                    </div>
+                                </div>
+                            </div>
+                            <h3 class="mt-5">Rekapitulace objednávky</h3>
+                            <div class="cart-item">
+                                <div class="image">
+                                    <div class="image">
+                                        <div class="bg" style="background-image: url('{{asset(term.getBoat().getMainImagePicture())}}')"></div>
+                                    </div>
+                                </div>
+                                <div class="name">
+                                    <h3>{{ term.getBoat().getName() }}</h3>
+                                    <p>Termín: {{ term.getDateFrom().format('j.') }} - {{ term.getDateTo().format('j.n.Y') }}</p>
+                                </div>
+                                <div class="price text-end">
+                                    <span class="price-number">{{ term.getPrize(true)|number_format(0, ',', ' ') }} Kč</span>
+                                </div>
+                            </div>
+                            {% if services %}
+                                <h3 class="mt-4">Doplňkové služby</h3>
+                            {% endif %}
+                            {% for item in services %}
+                                <div class="cart-item">
+                                    <div class="image">
+                                        <div class="image">
+                                            <div class="bg" style="background-image: url('{{asset(item.getPhoto())}}')"></div>
+                                        </div>
+                                    </div>
+                                    <div class="name">
+                                        <h3>{{ item.getName() }}</h3>
+                                        <p>{{ item.getPrize()|number_format(0, ',', ' ') }} Kč{% if item.getPerDay() %} / den{% endif %}</p>
+                                    </div>
+                                    <div class="price text-end">
+                                        <span class="price-number">{{ item.getTotalPrize(term.getTotalDays())|number_format(0, ',', ' ') }} Kč</span>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                            <div class="cart-bottom">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <h3 class="mt-4">Celkem</h3>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <h3 class="mt-4">{{ totalPrize | number_format(0, ',', ' ') }} Kč</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-my">
+    {{ form_widget(form.agreement) }}
+    
+    <label for="{{ form.agreement.vars.id }}" class="check-label">
+{#        <span class="checkmark"><i class="fa fa-check"></i></span>#}
+        <span class="check-text">
+            Souhlasím s obsahem podmínek užití webového rozhraní a všeobecných obchodních podmínek provozovatele,
+            přičemž jejich znění považuji za jasné a srozumitelné.
+        </span>
+    </label>
+
+    {{ form_errors(form.agreement) }}
+</div>
+
+                                <p class="mt-2">Smlouva mezi nájemcem a provozovatelem plavidla bude uzavřena prostřednictvím webového rozhraní <a href="https://www.napalubu.eu" style="font-style: italic; text-decoration: underline;">napalubu.eu</a>.</p>
+
+                                {{ form_end(form) }}
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="cart-list">
+                                <ul>
+                                    <li><strong>Zprostředkovatel:</strong></li>
+                                    <li>Půjčovna lodí Napalubu s.r.o.</li>
+                                    <li>Korunní 2569/108,</li>
+                                    <li>101 00 Praha 10</li>
+                                    <li>IČO: 078 12 469</li>
+                                    <li>Tel. číslo: <a href="tel:+420608266677">+420 608 266 677</a></li>
+                                    <li>E-mail: <a href="mailto:info@napalubu.eu">info@napalubu.eu</a></li>
+                                </ul>
+                                <ul>
+                                    <li><strong>Provozovatel plavidla</strong></li>
+                                    <li>{{ term.getBoat().getOperator().getName() }}</li>
+                                    <li>{{ term.getBoat().getOperator().getAddress() }}</li>
+                                    <li>{{ term.getBoat().getOperator().getCity() }} {{ term.getBoat().getOperator().getPostalCode() }}</li>
+                                    <li>IČ: {{ term.getBoat().getOperator().getIdentificationNumber() }}</li>
+                                    <li>{% if term.getBoat().getOperator().isPayerDPH() %}Plátce DPH{% else %}Neplátce DPH{% endif %}</li>
+                                    <li>{{ term.getBoat().getOperator().getWritedAt() }}</li>
+                                </ul>
+                                <ul>
+                                    <li><strong>Kotviště</strong></li>
+                                    <li>{{ term.getBoat().getNaPalubuHarbour().getName() }}</li>
+                                    <li>{{ term.getBoat().getNaPalubuHarbour().getAddress() }}</li>
+                                </ul>
+                                <ul>
+                                    <li><strong>Právní dokumenty</strong></li>
+                                    <li><a href="{{ path('vop_pmp') }}">Všeobecné obchodní podmínky provozovatele</a></li>
+                                    <li><a href="{{ path('conditionUses') }}">Podmínky užití webového rozhraní</a></li>
+                                    <li><a href="{{ path('operating_rules_pmp') }}">Provozní řád provozovatele</a></li>
+                                    <li><a href="{{ path('reclamation_pmp') }}">Reklamační řád provozovatele</a></li>
+                                    <li><a href="{{ path('personal_data_protection') }}">Zásady ochrany osobních údajů</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

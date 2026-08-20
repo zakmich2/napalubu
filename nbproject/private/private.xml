@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/E:/Projekty/NaPalubu/NaPalubu/src/Controller/AdminController.php</file>
+            <file>file:/E:/Projekty/NaPalubu/NaPalubu/src/Service/OrderFactory.php</file>
+            <file>file:/E:/Projekty/NaPalubu/NaPalubu/src/Controller/NaPalubuController.php</file>
+            <file>file:/E:/Projekty/NaPalubu/NaPalubu/public/admin/naPalubu.js</file>
+            <file>file:/E:/Projekty/NaPalubu/NaPalubu/templates/admin/admin_order.html.twig</file>
+            <file>file:/E:/Projekty/NaPalubu/NaPalubu/src/Entity/NaPalubuOrder.php</file>
+            <file>file:/E:/Projekty/NaPalubu/NaPalubu/src/Service/OrderService.php</file>
+            <file>file:/E:/Projekty/NaPalubu/NaPalubu/templates/emails/order_cancel_with_payment.html.twig</file>
+            <file>file:/E:/Projekty/NaPalubu/NaPalubu/templates/emails/order_cancel.html.twig</file>
+            <file>file:/E:/Projekty/NaPalubu/NaPalubu/templates/documents/vop.html.twig</file>
+            <file>file:/E:/Projekty/NaPalubu/NaPalubu/templates/documents/basedoc.html.twig</file>
+            <file>file:/E:/Projekty/NaPalubu/NaPalubu/templates/documents/emptydoc.html.twig</file>
+            <file>file:/E:/Projekty/NaPalubu/NaPalubu/templates/base.html.twig</file>
+            <file>file:/E:/Projekty/NaPalubu/NaPalubu/src/Controller/CronController.php</file>
+            <file>file:/E:/Projekty/NaPalubu/NaPalubu/templates/na_palubu/cart_complete.html.twig</file>
+            <file>file:/E:/Projekty/NaPalubu/NaPalubu/templates/na_palubu/orderDetail.html.twig</file>
+        </group>
+    </open-files>
+</project-private>

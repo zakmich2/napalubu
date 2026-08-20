@@ -1,0 +1,39 @@
+{% extends 'admin/admin_layout.html.twig' %}
+{% block adminContent %}
+    <div class="col-xl-12 col-md-12 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <a href="{{ path('admin_needToKnow_new') }}" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i class="fas fa-plus fa-sm text-white-50"></i> Přidat položku</a>
+                </div>
+                <div class="row pt-3">
+                    {{ form_start(form, {'attr': {'id': 'needKnowTypeSelectForm'}}) }}
+                    {{ form_errors(form) }}
+
+                    {{ form_widget(form.type, {'attr': {'class' : 'form-control'}}) }}
+
+                    {{ form_row(form.submit, { 'label': 'Uložit', 'attr': {'class' : 'd-none' }}) }}
+                    {{ form_end(form) }}
+                </div>
+                <div class="row">
+                    <table class="table table-striped table-sm">
+                        <thead><tr><th>Id</th><th>Typ</th><th>Název</th><th>Obsah</th><th></th></tr></thead>
+                        <tbody>
+                            {% for item in items %}
+                                <tr><td>{{ item.id }}</td><td>{{ item.getTypeName() }}</td><td>{{ item.getName() }}</td><td>{{ item.getContent() | slice(0,100) | raw | escape('html') }}...</td><td><a href="{{ path('admin_needToKnow_edit', {'id': item.id}) }}"><i class="fas fa-fw fa-edit"></i></a><a href="javascript:void(0)" onclick="DeleteItem('{{ path('admin_needToKnow_delete', {'id': item.id}) | escape('js') }}', {{ item.id }});"><i class="fas fa-fw fa-trash"></i></a></td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+                            <script type="text/javascript">
+                                $(function(){
+ $("#form_type").on('change', function(){
+   $("#needKnowTypeSelectForm").submit();
+ })
+  
+});
+                            </script>
+{% endblock %}

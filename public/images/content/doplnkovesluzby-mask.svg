@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="161px" height="120px" viewBox="0 0 161 120" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Mask</title>
+    <defs>
+        <path d="M73.820307,140.295519 C86.9201582,140.295519 113.490943,135.941449 123.907445,124.166487 C128.923971,118.495735 132.281458,108.528982 134.817194,101.370788 C141.251226,83.2079942 139.48444,61.426691 139.48444,42.6465897 C139.48444,1.09628823 116.923023,-19.7044418 81.5067439,-19.7044418 C75.9304201,-19.7044418 71.0612311,-19.7145862 55.8452474,-19.9144547 C40.6292636,-20.1143232 34.9510335,-22.1767526 29.0765535,-15.2950322 C14.997179,1.19839679 23.8441453,93.7845562 25.300102,101.450375 C31.5510445,134.362473 45.0947304,140.295519 73.820307,140.295519 Z" id="path-1"></path>
+    </defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="košík_grafika" transform="translate(-120.000000, -609.000000)">
+            <g id="doplnkové-služby" transform="translate(120.000000, 526.000000)">
+                <g id="paddleboard" transform="translate(0.000000, 83.000000)">
+                    <mask id="mask-2" fill="white">
+                        <use xlink:href="#path-1"></use>
+                    </mask>
+                    <use id="Mask" fill="#D8D8D8" transform="translate(80.463682, 59.969175) scale(-1, -1) rotate(90.000000) translate(-80.463682, -59.969175) " xlink:href="#path-1"></use>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

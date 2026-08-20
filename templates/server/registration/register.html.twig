@@ -1,0 +1,22 @@
+{% for flash_error in app.flashes('verify_email_error') %}
+    <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+{% endfor %}
+
+{{ form_start(registrationForm) }}
+<div class="form-group">
+    {{ form_label(registrationForm.email, 'VÁŠ EMAIL:') }}
+    {{ form_widget(registrationForm.email) }}
+    {{ form_errors(registrationForm.email) }}
+</div>
+<div class="form-group">
+    {{ form_label(registrationForm.plainPassword, 'VAŠE HESLO:', {'label_attr': {'class': ''}}) }}
+    {{ form_widget(registrationForm.plainPassword) }}
+    {{ form_errors(registrationForm.plainPassword) }}
+</div>
+<label for="registration_form_agreeTerms"> {{ form_widget(registrationForm.agreeTerms, {'label': ' '}) }} 
+    Odesláním formuláře souhlasíte se <b><a href="{{ path('personal_data_protection') }}">zpracováním osobních údajů</a></b>, abychom vám mohli napsat nebo zavolat.
+</label>
+    {{ form_errors(registrationForm.agreeTerms) }}
+
+<button type="submit" class="btn-my btn-my-red lh-60 w-250" onclick="SubmitRegistration();">REGISTROVAT</button>
+{{ form_end(registrationForm) }}

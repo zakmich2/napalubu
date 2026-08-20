@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="19px" height="23px" viewBox="0 0 19 23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>pristav</title>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
+        <g id="Detail-lodě_grafika" transform="translate(-1042.000000, -935.000000)" stroke="#2577DB" stroke-width="1.4">
+            <g id="Hlavní-info" transform="translate(0.000000, 556.000000)">
+                <g id="ikony-+-text" transform="translate(733.000000, 380.000000)">
+                    <g id="pristav" transform="translate(310.000000, 0.000000)">
+                        <path d="M17.1578947,8.0590593 C17.1578947,12.5101877 10.5663983,20.375 8.57894737,20.375 C6.24790319,20.375 0,12.5101877 0,8.0590593 C0,3.60793092 3.84067772,0 8.57894737,0 C13.317217,0 17.1578947,3.60793092 17.1578947,8.0590593 Z" id="Stroke-1"></path>
+                        <path d="M11.4385965,9.11513158 C11.4385965,10.59573 10.1582524,11.7960526 8.57894737,11.7960526 C6.99964236,11.7960526 5.71929825,10.59573 5.71929825,9.11513158 C5.71929825,7.63453314 6.99964236,6.43421053 8.57894737,6.43421053 C10.1582524,6.43421053 11.4385965,7.63453314 11.4385965,9.11513158 Z" id="Stroke-3"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

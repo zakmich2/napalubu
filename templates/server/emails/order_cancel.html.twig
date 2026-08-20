@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Půjčovna lodí Napalubu">
+    <meta name="robots" content="index, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rezervace zrušena</title>
+
+    <style>
+        body, table, td, div, span, p, a, h1, h2, h3, strong, b {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                         Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue",
+                         Arial, sans-serif !important;
+        }
+        strong, b { font-weight: 700 !important; }
+        body { margin: 0; padding: 0; background-color: #ffffff; }
+        img { border: 0; outline: none; text-decoration: none; display: block; }
+
+        @media only screen and (max-width: 620px) {
+            .hide-mobile { display: none !important; }
+        }
+    </style>
+</head>
+
+<body>
+
+{# ====================================================
+   DETEKCE POHLAVÍ (MUŽ / ŽENA)
+   ==================================================== #}
+
+{% set fname = order.getRelation().getName()|lower %}
+{% set lname = order.getRelation().getSurname()|lower %}
+{% set gender = 'male' %}
+
+{% if lname ends with 'ová' or lname ends with 'á' %}
+    {% set gender = 'female' %}
+{% else %}
+    {% if fname ends with 'a' %}
+        {% set gender = 'female' %}
+    {% endif %}
+{% endif %}
+
+<div style="width:100%; margin:0; padding:0;">
+<div class="maly-container" style="max-width:600px; margin:0 auto;">
+
+
+<!-- NADPIS -->
+<div style="max-width:600px; margin:50px auto 25px auto; text-align:center;">
+    <div style="font-size:32px; font-weight:700; color:#0B2442; line-height:1.2;">
+        {% if gender == 'female' %}
+            Rezervace byla zrušena, kapitánko!
+        {% else %}
+            Rezervace byla zrušena, kapitáne!
+        {% endif %}
+    </div>
+
+    <img src="{{ absolute_url(asset('images/content/line.png')) }}"
+         alt="" style="width:100%; margin:-8px auto 0 auto; display:block;">
+</div>
+
+<!-- HLAVNÍ TEXT -->
+<div style="max-width:560px; margin:0 auto; line-height:1.6; text-align:left;">
+    <p style="font-size:15px; color:#0B2442; margin:0 0 20px 0;">
+        Platba na tvoji rezervaci 
+        <span style="color:#0B2442;">{{ order.getOrderNumber() }}</span>, 
+        splatná do 
+        <strong style="color:#0B2442;">
+            {{ orderFact.getPayDeadLineByType(1).format('d.m.Y') }}
+        </strong>, 
+        k nám zatím nedorazila. 
+        <strong>Podmínkou potvrzení rezervace je úhrada zálohy nebo celé částky podle platebních podmínek</strong>, 
+        proto byla tvoje předběžná rezervace 
+        <strong style="color:#0B2442;">automaticky zrušena</strong>. 
+        Pokud máš o plavbu stále zájem, můžeš si kdykoli vytvořit 
+        <a href="https://www.napalubu.eu"
+           style="color:#2577DB; font-weight:700; text-decoration:none;">
+            <strong>novou rezervaci</strong>
+        </a>.
+        <strong>Rádi tě zase uvidíme na palubě!</strong>
+    </p>
+</div>
+
+<!-- TMAVÝ BLOK – DETAIL -->
+<div style="
+    background:#0B2442;
+    color:#FFFFFF;
+    border-radius:20px;
+    padding:30px 25px;
+    margin:30px auto;
+    border-left:8px solid #FD7A00;
+    border-right:8px solid #FD7A00;
+    max-width:600px;
+    text-align:center;
+">
+
+    <h2 style="color:#FFFFFF; font-size:20px; font-weight:700; margin:0 0 15px 0;">
+        Zrušená rezervace
+        <span style="color:#FD7A00;">{{ order.getOrderNumber() }}</span>
+    </h2>
+
+    <table role="presentation" width="100%" style="text-align:left; font-size:14px;">
+        <tr>
+            <td style="color:#A5B3C3;">Plavidlo</td>
+            <td style="text-align:right; color:#FFFFFF;">
+                {{ order.getBoat().getName() }}
+            </td>
+        </tr>
+
+        <tr>
+            <td style="color:#A5B3C3; padding-top:10px;">Termín</td>
+            <td style="text-align:right; padding-top:10px;">
+                {{ order.getTerm().getDateFrom().format('d.m.Y') }} –
+                {{ order.getTerm().getDateTo().format('d.m.Y') }}
+            </td>
+        </tr>
+
+        <tr>
+            <td style="color:#A5B3C3; padding-top:10px;">Cena pronájmu</td>
+            <td style="text-align:right; padding-top:10px;">
+                {{ orderFact.getTotalPrizeIncludeDiscount()|number_format(0, ',', ' ') }} Kč
+            </td>
+        </tr>
+    </table>
+
+    <!-- FOTKA LODĚ -->
+    <div style="text-align:center; margin:20px auto 10px auto;">
+        <img src="{{ absolute_url(asset(orderFact.getBoatTitulkaW100Mask())) }}"
+             alt=""
+             style="width:70%; max-width:380px; height:auto; margin:0 auto;">
+    </div>
+
+    <!-- KONTAKT A PODPIS -->
+    <p style="font-size:13px; color:#A5B3C3; margin:20px 0 10px 0;">
+        V případě dotazů jsme tu pro tebe:
+    </p>
+
+    <div style="
+        display:inline-block;
+        background:url('{{ absolute_url(asset("images/potvrzeni-rezervace/telefon-bg.png")) }}')
+        no-repeat center/cover;
+        padding:12px 30px;
+        border-radius:20px;
+        margin-bottom:15px;
+    ">
+        <a href="tel:+420608266677"
+           style="color:#FFFFFF; text-decoration:none; font-weight:700; font-size:16px;">
+            +420 608 266 677
+        </a>
+    </div>
+
+    <p style="font-size:14px; margin:10px 0 0 0; color:#FFFFFF;">
+        Doufáme, že se brzy uvidíme na palubě.
+    </p>
+
+    <p style="margin:0; font-size:14px; color:#FD7A00; font-weight:700;">
+        Tým Napalubu.eu
+    </p>
+
+</div>
+
+
+</div> <!-- container -->
+</div> <!-- wrapper -->
+
+</body>
+</html>

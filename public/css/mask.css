@@ -1,0 +1,26 @@
+.maskMilnik{
+    -webkit-mask-image: url('/images/team/maskaMilnik.svg');
+    mask-image: url('/images/team/maskaMilnik.svg');
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+.maskMilnik90{
+    -webkit-mask-image: url('/images/team/maskaMilnik90.svg');
+    mask-image: url('/images/team/maskaMilnik90.svg');
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+.maskBoatThumbnail{
+    -webkit-mask-image: url("/images/content/nahled-mask.svg");
+    mask-image: url("/images/content/nahled-mask.svg");
+    -webkit-mask-repeat: round;
+    mask-repeat: round;
+    mask-size: cover;
+    -webkit-mask-size: cover;
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doplatek rezervace</title>
+<style>
+body, table, td, a { font-family:Arial, sans-serif !important; }
+body { margin:0; padding:0; background:#ffffff; }
+img { border:0; outline:none; text-decoration:none; display:block; }
+</style>
+</head>
+
+<body>
+<table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" style="margin:0 auto;">
+<tr><td>
+
+<!-- NADPIS -->
+<table width="100%" cellpadding="0" cellspacing="0">
+<tr>
+<td align="center" style="padding:50px 0 25px 0;">
+<div style="font-size:36px;font-weight:700;color:#0B2442;line-height:1.2;">
+{% if gender == 'female' %}
+Kapitánko, už jsi skoro na palubě!
+{% else %}
+Kapitáne, už jsi skoro na palubě!
+{% endif %}
+</div>
+<img src="{{ absolute_url(asset('images/content/line.png')) }}" style="width:100%;margin-top:-6px;">
+</td>
+</tr>
+</table>
+
+<!-- INFO BLOK -->
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;">
+  <tr>
+    <td style="padding:0;margin:0;">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;border:1px solid #F0F0F0;border-radius:14px;overflow:hidden;">
+        <tr>
+<td style="padding:6px 18px;background:#FFFFFF;font-size:16px;line-height:24px;color:#1F2937;">
+  Tvá plavba se nezadržitelně blíží a zbývá už jen poslední krok k vyplutí.
+  Doplatek
+  <strong>{{ order.RemainsPay()|number_format(0, ',', ' ') }} Kč</strong>
+  prosím uhraď převodem na účet
+  <strong style="color:#2577DB;">
+    nejpozději do {{ orderFact.getPayDeadLineByType(2).format('d.m.Y') }}
+  </strong>.
+</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<!-- /INFO BLOK -->
+
+<!-- TMAVÝ BLOK -->
+<div style="background:#0B2442;color:#FFFFFF;border-radius:20px;padding:30px 25px;margin:30px auto;border-left:8px solid #2577DB;border-right:8px solid #2577DB;">
+
+<h2 style="font-size:22px;text-align:center;margin:0 0 25px 0;font-weight:700;">
+Doplatek rezervace <span style="color:#FD7A00;">{{ order.getOrderNumber() }}</span>
+</h2>
+
+<!-- NÁJEMCE -->
+<div style="margin-bottom:25px;text-align:left;">
+<div style="font-size:12px;color:#A5B3C3;">Nájemce</div>
+<div style="font-size:16px;font-weight:700;margin-bottom:10px;">
+{{ order.getRelation().getName() }} {{ order.getRelation().getSurname() }}
+</div>
+
+<table width="100%">
+<tr>
+<td style="font-size:14px;">
+<div style="font-size:12px;color:#A5B3C3;">Adresa</div>
+{{ order.getRelation().getAddress() }}<br>
+{{ order.getRelation().getPostalcode() }} {{ order.getRelation().getCity() }}
+</td>
+<td style="font-size:14px;text-align:right;">
+<div style="font-size:12px;color:#A5B3C3;">Kontakty</div>
+{{ order.getRelation().getPhone() }}<br>
+{{ order.getRelation().getEmail() }}
+</td>
+</tr>
+</table>
+</div>
+
+<!-- PLAVIDLO -->
+<table width="100%" style="margin-bottom:20px;text-align:left;">
+<tr>
+<td style="font-size:12px;color:#A5B3C3;">Plavidlo</td>
+<td style="font-size:12px;color:#A5B3C3;text-align:right;">Cena položky</td>
+</tr>
+<tr>
+<td style="font-size:15px;font-weight:700;">
+{{ order.getBoat().getName() }}
+</td>
+<td style="text-align:right;">
+{{ order.getTerm().getPrize()|number_format(0, ',', ' ') }} Kč
+</td>
+</tr>
+</table>
+
+<!-- TERMÍN -->
+<table width="100%" style="margin-bottom:20px;text-align:left;">
+<tr>
+<td style="font-size:12px;color:#A5B3C3;">Termín</td>
+</tr>
+<tr>
+<td style="font-size:15px;font-weight:700;">
+{{ order.getTerm().getDateFrom().format('d.m.Y') }} –
+{{ order.getTerm().getDateTo().format('d.m.Y') }}
+</td>
+</tr>
+</table>
+
+<!-- DOPLŇKOVÉ SLUŽBY -->
+{% if order.getAdditionalServices() %}
+<table width="100%" style="margin-bottom:20px;text-align:left;">
+<tr>
+<td style="font-size:12px;color:#A5B3C3;">Doplňkové služby</td>
+</tr>
+{% for item in order.getAdditionalServices() %}
+<tr>
+<td style="font-size:15px;font-weight:700;">
+{{ item.getName() }}
+</td>
+<td style="text-align:right;">
+{{ item.getPrize()|number_format(0, ',', ' ') }} Kč
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endif %}
+
+<!-- PRVNÍ MODRÁ LINKA -->
+<div style="height:1px;background:#2577DB;opacity:0.35;margin:20px 0;"></div>
+
+<!-- SOUČET -->
+<table width="100%" style="margin-bottom:10px;text-align:left;">
+<tr>
+<td style="font-size:16px;font-weight:700;">Cena celkem</td>
+<td style="text-align:right;font-weight:700;">
+{{ orderFact.getTotalPrizeIncludeDiscount()|number_format(0, ',', ' ') }} Kč
+</td>
+</tr>
+<tr>
+<td>Zaplaceno</td>
+<td style="text-align:right;">
+{{ order.PaidByNow()|number_format(0, ',', ' ') }} Kč
+</td>
+</tr>
+</table>
+
+<!-- DRUHÁ MODRÁ LINKA (mezi Zaplaceno a Zbývá doplatit) -->
+<div style="height:1px;background:#2577DB;opacity:0.35;margin:12px 0;"></div>
+
+<table width="100%" style="margin-bottom:20px;text-align:left;">
+<tr>
+<td style="font-size:18px;font-weight:700;color:#FD7A00;">Zbývá doplatit</td>
+<td style="text-align:right;font-size:18px;font-weight:700;color:#FD7A00;">
+{{ order.RemainsPay()|number_format(0, ',', ' ') }} Kč
+</td>
+</tr>
+</table>
+
+<!-- FOTKA -->
+<table role="presentation" width="100%" style="margin:25px auto;">
+<tr>
+<td align="center">
+<img src="{{ absolute_url(asset(orderFact.getBoatTitulkaW100Mask())) }}"
+     style="width:70%;max-width:380px;height:auto;margin:0 auto;">
+</td>
+</tr>
+</table>
+
+<!-- MODRÝ RÁMEČEK -->
+<div style="
+background:url('{{ absolute_url(asset("images/potvrzeni-rezervace/telefon-bg.png")) }}')
+no-repeat center/cover;
+padding:14px 30px;
+border-radius:25px;
+text-align:center;
+font-size:20px;
+font-weight:700;
+margin:10px auto 25px auto;
+width:fit-content;">
+K úhradě {{ order.RemainsPay()|number_format(0, ',', ' ') }} Kč
+</div>
+
+<!-- SPLATNOST -->
+<div style="text-align:center;margin-bottom:15px;">
+<div style="font-size:12px;color:#A5B3C3;">Datum splatnosti</div>
+<div style="font-size:18px;font-weight:700;color:#FD7A00;">
+{{ orderFact.getPayDeadLineByType(2).format('d.m.Y') }}
+</div>
+</div>
+
+<!-- PLATEBNÍ ÚDAJE -->
+<div style="text-align:center;margin-bottom:10px;">
+<div style="font-size:12px;color:#A5B3C3;">Bankovní účet</div>
+<div style="font-size:18px;font-weight:700;">2401566792/2010</div>
+
+<div style="font-size:12px;color:#A5B3C3;margin-top:8px;">Variabilní symbol</div>
+<div style="font-size:18px;font-weight:700;">
+{{ order.getOrderNumber() }}
+</div>
+
+<div style="font-size:12px;color:#A5B3C3;margin-top:12px;">Způsob platby</div>
+<div style="font-size:18px;font-weight:700;">Převodem</div>
+</div>
+
+<!-- QR -->
+<div style="text-align:center;margin:15px 0 25px 0;">
+<img src="{{ orderFact.getRemainInvoiceQRAsURL() }}"
+     style="width:160px;margin:0 auto;">
+</div>
+
+<!-- FOOTER -->
+<div style="text-align:center;margin-top:10px;">
+
+    <div style="
+        display:inline-block;
+        background:url('{{ absolute_url(asset("images/potvrzeni-rezervace/telefon-bg.png")) }}')
+        no-repeat center/cover;
+        padding:12px 30px;
+        border-radius:20px;
+        margin-bottom:15px;">
+        <a href="tel:+420608266677"
+           style="color:#FFFFFF;text-decoration:none;font-weight:700;font-size:16px;">
+            +420 608 266 677
+        </a>
+    </div>
+
+    <p style="margin:15px 0 0 0;font-size:14px;color:#FFFFFF;">
+        Děkujeme a těšíme se na osobní setkání!
+    </p>
+
+    <p style="margin:0;font-size:14px;color:#FD7A00;font-weight:700;">
+        Tým Napalubu.eu
+    </p>
+
+</div>

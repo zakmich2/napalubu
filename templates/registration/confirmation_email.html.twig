@@ -1,0 +1,22 @@
+{% extends 'emails/base.html.twig' %}
+{% block title %}
+    Potvrzení emailu
+{% endblock %}
+{% block head %}
+    Potvrzení emailu
+{% endblock %}
+{% block body %}
+    <div class="section">
+        <h1>Ahoj! Prosíme potvrďte svůj email!</h1>
+
+        <p>
+            Potvrďte prosím svou e-mailovou adresu kliknutím na následující odkaz: <br><br>
+            <a href="{{ signedUrl }}">Potvrďte svůj email</a>.
+            Platnost tohoto odkazu vyprší za {{ expiresAtMessageKey|trans(expiresAtMessageData, 'VerifyEmailBundle') }}.
+        </p>
+
+        <p>
+            Díky!
+        </p>
+    </div>
+{% endblock %}

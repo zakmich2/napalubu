@@ -1,0 +1,169 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+Kontakt půjčovna lodí Napalubu.eu | Slapy & Orlík
+{% endblock %}
+
+{% block body %}
+
+<!-- =========================================
+     KONTAKT – HLAVNÍ BLOK
+========================================= -->
+<div class="bg-blue">
+    <div class="contact">
+        <div class="container">
+            <div class="row">
+
+                <!-- FOTO -->
+                <div class="col-lg-6 text-center">
+                    <img src="{{ asset('images/content/contact-foto.png') }}" class="img-fluid">
+                </div>
+
+                <!-- TEXTY -->
+                <div class="col-lg-6 mt-5 mt-lg-0">
+
+                    <h2 class="h2-white">Rezervace a péče o zákazníky</h2>
+                    <h4 class="h4-lightblue">Pavel &amp; Kamila Vokrouhlíkovi</h4>
+
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <a href="tel:+420608266677">
+                                <img src="{{ asset('images/icons/phone.png') }}">+420 608 266 677
+                            </a>
+                        </div>
+                        <div class="contact-item">
+                            <a href="mailto:info@napalubu.eu">
+                                <img src="{{ asset('images/icons/envelope.png') }}">info@napalubu.eu
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-opens">
+                        <h3>Kontaktujte nás prosím v této době</h3>
+                        <div class="row">
+                            <div class="col-xl-6">
+                                <p><strong>MIMO SEZÓNU (říjen – duben)</strong></p>
+                                <p>PO – PÁ 9:00 – 17:00</p>
+                            </div>
+                            <div class="col-xl-6">
+                                <p><strong>V SEZÓNĚ (květen – září)</strong></p>
+                                <p>PO – NE 10:00 – 19:00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-socials">
+                        <a href="https://www.youtube.com/@napalubu" class="contact-social">
+                            <img src="{{ asset('images/icons/youtube.png') }}">
+                        </a>
+                        <a href="https://www.instagram.com/pujcovna_lodi_napalubu" class="contact-social">
+                            <img src="{{ asset('images/icons/instagram.png') }}">
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=100063579310520" class="contact-social">
+                            <img src="{{ asset('images/icons/fb.png') }}">
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- =========================================
+     NEWSLETTER
+========================================= -->
+<div class="newsletter">
+    <div class="container">
+        <div class="newsletter-box">
+            <div class="row align-items-center">
+                <div class="col-lg-3">
+                    <img src="images/content/ilustrace-lahve.png" class="img-fluid">
+                </div>
+                <div class="col-lg-9">
+                    <h2 class="h2-white m-0">Naskočte na palubu!</h2>
+                    <h2 class="h2-white m-0">Zadejte svůj e-mail a naše novinky k vám doplují.</h2>
+                    <div class="mb-3"></div>
+
+                    {{ form_start(emailNewsForm) }}
+                        <div class="form-input">
+                            <label for="email" class="label-my label-my-white">EMAIL</label>
+                            {{ form_widget(emailNewsForm.email, { 'attr': {'class': 'input-my form-control', 'id': 'email'} }) }}
+                        </div>
+
+                        <div class="form-button">
+                            {{ form_row(emailNewsForm.submit, { 'label': 'PŘIHLÁSIT', 'attr': {'class': 'btn-my btn-my-red lh-60 w-100'} }) }}
+                        </div>
+                    {{ form_end(emailNewsForm) }}
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- =========================================
+     KONTAKT FORMULÁŘ
+========================================= -->
+<div class="contact-form" id="contactForm">
+    <div class="container">
+        <div class="contact-form-box">
+
+            <img src="images/content/circle-blue-big.svg" class="circle-blue-big">
+
+            {{ form_start(contactForm, { 'attr': {'class': 'form'} }) }}
+
+            <h2 class="h2-blue text-center">Kontaktujte nás</h2>
+
+            {% for message in app.flashes('info') %}
+                <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-error">{{ message }}</div>
+            {% endfor %}
+
+            <div class="form-input">
+                <label for="name" class="label-my">JMÉNO</label>
+                {{ form_widget(contactForm.Name, { 'attr': {'class': 'input-my input-my-light form-control'} }) }}
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-input">
+                        <label class="label-my">TELEFONNÍ ČÍSLO</label>
+                        {{ form_widget(contactForm.Phone, { 'attr': {'class': 'input-my input-my-light form-control'} }) }}
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-input">
+                        <label class="label-my">EMAIL</label>
+                        {{ form_widget(contactForm.Email, { 'attr': {'class': 'input-my input-my-light form-control'} }) }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-input">
+                <label class="label-my">VAŠE ZPRÁVA</label>
+                {{ form_widget(contactForm.Message, { 'attr': {'class': 'textarea-my textarea-my-light form-control'} }) }}
+            </div>
+
+            {{ form_row(contactForm.recaptcha) }}
+
+            <p>Odesláním formuláře souhlasíte se <b><a href="{{ path('personal_data_protection') }}">zpracováním osobních údajů</a></b>.</p>
+
+            {{ form_row(contactForm.submit, { 'label': 'ODESLAT ZPRÁVU', 'attr': {'class': 'btn-my btn-my-red lh-60 w-250'} }) }}
+
+            {{ form_end(contactForm) }}
+
+            <img src="images/content/circle-blue-small.svg" class="circle-blue-small">
+
+        </div>
+    </div>
+</div>
+
+{{ showDialog | raw }}
+
+{% endblock %}
+

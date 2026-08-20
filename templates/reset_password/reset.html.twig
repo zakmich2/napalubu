@@ -1,0 +1,10 @@
+{% extends 'documents/basedoc.html.twig' %}
+{% block title %}Resetovat heslo{% endblock %}
+{% block documentContent %}
+<h1>Resetovat heslo</h1>
+
+    {{ form_start(resetForm) }}
+        {{ form_row(resetForm.plainPassword) }}
+        <button type="submit" class="btn btn-primary">Obnovit heslo</button>
+    {{ form_end(resetForm) }}
+{% endblock %}

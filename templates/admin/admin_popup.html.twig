@@ -1,0 +1,33 @@
+{% extends 'admin/admin_layout.html.twig' %}
+{% block adminContent %}
+    <div class="row">
+        <div class="col-12">
+
+            {{ form_start(form, {'attr': {'id': 'popupform'}}) }}
+            {{ form_errors(form) }}
+            <div class="row pb-3">
+                <div class="col">
+                    <div style="display: block;" id="rulesformitem" class="formitem">
+                        {{ form_widget(form.showContent, {'attr': {'class': 'custom-checkbox custom-control-inout'}}) }}
+                    </div>
+                </div>
+                <div class="col align-items-end">
+                    <div class="row no-gutters align-items-center">
+                        <a href="javascript:void(0);" onclick="ShowPreview();" class="d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i class="fas fa-eye fa-sm text-white-50"></i> Zobrazit náhled</a>
+                    </div>
+                </div>
+            </div>
+            {{ form_widget(form.htmlContent, {'label': '', 'id': 'editor'}) }}
+
+
+            {{ form_row(form.save, { 'label': 'Uložit' }) }}
+            {{ form_end(form) }}
+        </div></div>
+    <script>
+        function ShowPreview() {
+            $.post("{{ path('popup_testing') }}", {data: $(".trumbowyg-editor").html()}, function (data) {
+                $("body").append(data);
+            });
+        }
+    </script>
+{% endblock %}

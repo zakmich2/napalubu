@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Info před plavbou</title>
+
+<style>
+body, table, td, a {
+    font-family: Arial, sans-serif !important;
+}
+
+body {
+    margin:0;
+    padding:0;
+    background:#ffffff;
+}
+
+img {
+    border:0;
+    outline:none;
+    text-decoration:none;
+    display:block;
+}
+
+@media only screen and (max-width:620px){
+
+    table[role="presentation"]{
+        width:100% !important;
+    }
+
+    .mobile-padding{
+        padding:16px !important;
+    }
+
+    .headline{
+        font-size:30px !important;
+        line-height:1.2 !important;
+    }
+
+    .content-text{
+        font-size:15px !important;
+        line-height:24px !important;
+    }
+
+    .call-btn{
+        width:100% !important;
+        box-sizing:border-box !important;
+        text-align:center !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" style="margin:0 auto;">
+<tr>
+<td>
+
+<!-- NADPIS -->
+<table width="100%" cellpadding="0" cellspacing="0">
+<tr>
+<td align="center" style="padding:50px 0 25px 0;">
+
+<div class="headline" style="font-size:36px;font-weight:700;color:#0B2442;line-height:1.2;">
+{% if gender == 'female' %}
+Ahoooj kapitánko 👋
+{% else %}
+Ahoooj kapitáne 👋
+{% endif %}
+</div>
+
+<img src="{{ absolute_url(asset('images/content/line.png')) }}"
+     style="width:100%;margin-top:-6px;">
+
+</td>
+</tr>
+</table>
+
+<!-- INFO BLOK -->
+<table width="100%" cellpadding="0" cellspacing="0"
+       style="border:1px solid #F0F0F0;border-radius:12px;">
+<tr>
+<td class="mobile-padding content-text"
+    style="padding:22px;font-size:16px;line-height:28px;color:#1F2937;">
+
+<strong>Už je to tady 🙂 Za pár dní vyplouváš.</strong><br>
+Než převezmeš kormidlo, mrkni prosím na pár důležitých informací níže.
+Pomůžou ti, aby nalodění i celá plavba proběhly v pohodě a bez zbytečného stresu.<br><br>
+
+<strong>Otázky před vyplutím?</strong><br>
+Podívej se nejdříve do našeho přehledu
+<a href="https://napalubu.eu/co-je-potreba-vedet"
+   target="_blank"
+   style="color:#2577DB;font-weight:700;text-decoration:none;">
+Co je potřeba vědět
+</a>, najdeš tam většinu informací k nalodění, příjezdu do maríny, parkování, plavbě i vylodění.<br><br>
+
+<strong>Crew list</strong><br>
+Pokud je loď pronajata BEZ průkazu, je potřeba určit jednu osobu jako kapitána, která bude po dobu celého pronájmu odpovědná za vedení plavidla i posádku. U lodí s průkazem VMP je kapitánem automaticky držitel průkazu. Crew list si prosím předem vyplň online, vytiskni a přivez s sebou na marinu.<br>
+
+<div style="width:100%;text-align:center;margin:16px 0 20px 0;">
+    <a href="https://www.napalubu.eu/crew-list/{{ orderHasher.encode(order.id) }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="display:block;width:100%;max-width:420px;margin:0 auto;padding:16px 20px;background:#2577DB;color:#FFFFFF;font-weight:700;text-decoration:none;border-radius:12px;text-align:center;box-sizing:border-box;">
+        📄 VYPLNIT CREW LIST
+</a>
+</div><br>
+
+<strong>Plánuješ trasu směrem na Orlík?</strong><br>
+
+Nezapomeň si včas
+<a href="https://www.napalubu.eu/aktualita/15"
+   target="_blank"
+   style="color:#2577DB;font-weight:700;text-decoration:none;">
+rezervovat lodní zdvihadlo.
+</a> Rezervace je možná nejdříve
+<strong>10 dní před plánovanou přepravou</strong>. Při rezervaci budeš potřebovat ev. číslo a technické parametry plavidla, které najdeš v profilu své lodi na našich stránkách. 
+<strong>Plavba z naší mariny ke zdvihadlu trvá přibližně</strong>:<br>
+• cca <strong>5–6 hodin</strong> plavby loděmi BEZ průkazu<br>
+• cca <strong>3 hodiny</strong> loděmi s průkazem VMP<br>
+• přeprava plavidla trvá cca <strong>15–30 minut</strong> a je zdarma.<br><br>
+
+<strong>Plavební komora Kamýk nad Vltavou</strong><br>
+Při plánování delší plavby je potřeba počítat také s provozem plavební komory Kamýk nad Vltavou. Vplouvání začíná vždy <strong>v celou hodinu.</strong> Přibližně 15 minut probíhá čekání na vplutí, následně se vrata uzavírají a samotné proplavení trvá zhruba 30 minut.<br>
+
+• po proudu proplouvají plavidla v <strong>liché hodiny</strong><br>
+• proti proudu v <strong>sudé hodiny</strong><br><br>
+
+<strong>Aktuální provoz a omezení komor a výtahu</strong><br>
+Provoz plavebních komor i lodního výtahu bohužel nedokážeme ovlivnit a závisí na aktuálních provozních i hydrologických podmínkách. V případě technických nebo provozních omezení může dojít k dočasnému omezení provozu. Za provoz plavebních komor a lodního výtahu odpovídá správce vodní cesty Povodí Vltavy. <strong>Aktuální informace</strong> je možné ověřit na <strong>dispečinku PVL:</strong> <a href="tel:+420257329425" style="color:#2577DB;font-weight:700;text-decoration:none;">+420 257 329 425</a>.<br><br>
+
+<strong>Doporučení pro kratší plavby</strong><br>
+Na lodi často nejde ani tak o to uplout co nejvíce kilometrů. To nejhezčí bývá právě klid na vodě, koupání, společné večery, zastávky v zátokách a čas strávený s posádkou. Okolí Slap nabízí spoustu krásných míst, která si můžeš užít bez zbytečného spěchu. Delší trasy přes Orlík směrem do jižních Čech bývají časově náročné a často pak zbývá méně času na samotnou pohodu na vodě. Každý kapitán si ale svou plavbu plánuje po svém 🙂 Záleží jen na tobě, jestli dáš přednost pohodové relaxaci v okolí Slap nebo delším dobrodružným trasám.<br><br>
+
+<strong>Časy nalodění, vylodění i výši kauce najdeš v našem</strong>
+<a href="https://www.napalubu.eu/cenik-a-platebni-podminky"
+   target="_blank"
+   style="color:#2577DB;font-weight:700;text-decoration:none;">
+Ceníku
+</a>Příjezd do mariny doporučujeme naplánovat alespoň
+<strong>30 minut před plánovaným časem nalodění</strong>,
+aby byl dostatek času na klidné předání lodi.<br>
+Pokud potřebuješ domluvit jiný čas nebo den předání, kontaktuj prosím Kapitána přístavu na telefonním kontaktu níže. Společně s tebou doladí čas nalodění.<strong> V případě pozdního příjezdu se může čas předání prodloužit z důvodu již probíhajícího školení ostatních posádek.
+</strong><br><br>
+
+Po příjezdu do mariny prosím <strong>nahlas svůj příjezd kapitánovi přístavu</strong>, který Ti loď zároveň předá:<br><br>
+
+<div style="width:100%; text-align:center;">
+    <strong style="display:block; font-size:18px; color:#0B2442; text-align:center;">
+        ROMAN – Kapitán přístavu
+    </strong>
+
+    <a href="tel:+420732926358" style="display:block; color:#2577DB; font-weight:700; text-decoration:none; font-size:18px; text-align:center; margin-top:8px;">
+        📞 +420 732 926 358
+    </a>
+
+    <a href="tel:+420732926358" class="call-btn" style="display:block; width:100%; max-width:420px; margin:18px auto 0 auto; padding:16px 20px; background:#900000; color:#FFFFFF; font-weight:700; text-decoration:none; border-radius:12px; text-align:center; box-sizing:border-box;">
+        ZAVOLAT KAPITÁNA
+    </a>
+</div>
+
+<!-- FOOTER -->
+<table width="100%" cellpadding="0" cellspacing="0">
+<tr>
+<td align="center"
+    style="padding:30px 10px 50px 10px;
+           font-size:14px;
+           line-height:24px;
+           color:#6B7280;">
+
+Přejeme klidnou pohodovou plavbu a spoustu krásných zážitků na vodě.<br>
+
+<strong style="color:#0B2442;">
+Tak ahoooj na marině 👋Tým Napalubu.eu
+</strong>
+
+</td>
+</tr>
+</table>
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,535 @@
+:root {
+  --blue: #0b2442;
+  --red: #900000;
+  --blue: #0b2442;
+  --slate: #54667b;
+  --light-blue: #2577db;
+  --ice-blue: #e9f1fb;
+  --white: #fff;
+}
+
+@font-face {
+  font-family: NeogroteskPro;
+  src: local(NeogroteskPro-Light),
+    url(assets/font/NeogroteskPro-Light.otf),
+    url(assets/font//NeogroteskPro-Light.ttf) format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-stretch: normal;
+}
+@font-face {
+  font-family: NeogroteskPro;
+  src: local(NeogroteskPro-Regular),
+    url(assets/font//NeogroteskPro-Regular.otf),
+    url(assets/font//NeogroteskPro-Regular.ttf) format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-stretch: normal;
+}
+@font-face {
+  font-family: NeogroteskPro;
+  src: local(NeogroteskPro-Bold),
+    url(assets/font//NeogroteskPro-Bold.otf),
+    url(assets/font//NeogroteskPro-Bold.ttf) format("truetype");
+  font-weight: bold;
+  font-style: normal;
+  font-stretch: normal;
+}
+@font-face {
+  font-family: NeogroteskSC;
+  src: local(NeogroteskSC-Bold),
+    url(assets/font//NeogroteskSC-Bold.otf),
+    url(assets/font//NeogroteskSC-Bold.ttf) format("truetype");
+  font-weight: bold;
+  font-style: normal;
+  font-stretch: normal;
+}
+.H1-white {
+  font-family: NeogroteskPro;
+  font-size: 60px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.02;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--white);
+}
+.H2white {
+  font-family: NeogroteskPro;
+  font-size: 48px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.04;
+  letter-spacing: normal;
+  color: var(--white);
+}
+.H2blueleft {
+  font-family: NeogroteskPro;
+  font-size: 48px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: normal;
+  color: var(--blue);
+}
+.H2bluecentered {
+  font-family: NeogroteskPro;
+  font-size: 48px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.13;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--blue);
+}
+.mobileH1whiteleft {
+  font-family: NeogroteskPro;
+  font-size: 36px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.11;
+  letter-spacing: normal;
+  color: var(--white);
+}
+.mobileH1white {
+  font-family: NeogroteskPro;
+  font-size: 36px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.11;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--white);
+}
+.mobileH2whitecentered {
+  font-family: NeogroteskPro;
+  font-size: 30px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.13;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--white);
+}
+.mobileH2white {
+  font-family: NeogroteskPro;
+  font-size: 30px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.13;
+  letter-spacing: normal;
+  color: var(--white);
+}
+.mobileH2blueleft {
+  font-family: NeogroteskPro;
+  font-size: 30px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.13;
+  letter-spacing: normal;
+  color: var(--blue);
+}
+.mobileH2bluelcentered {
+  font-family: NeogroteskPro;
+  font-size: 30px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.13;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--blue);
+}
+.H3whiteleft {
+  font-family: NeogroteskPro;
+  font-size: 28px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.07;
+  letter-spacing: normal;
+  color: var(--white);
+}
+.H3whitecentered {
+  font-family: NeogroteskPro;
+  font-size: 28px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 0.93;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--white);
+}
+.H3blue {
+  font-family: NeogroteskPro;
+  font-size: 28px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 0.93;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--blue);
+}
+.mobileH3whiteleft {
+  font-family: NeogroteskPro;
+  font-size: 24px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: normal;
+  color: var(--white);
+}
+.mobileH3white {
+  font-family: NeogroteskPro;
+  font-size: 24px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--white);
+}
+.mobileH3tyrkysova {
+  font-family: NeogroteskPro;
+  font-size: 24px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--light-blue);
+}
+.mobileH3blue {
+  font-family: NeogroteskPro;
+  font-size: 24px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--blue);
+}
+.H4white {
+  font-family: NeogroteskPro;
+  font-size: 24px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.5;
+  letter-spacing: normal;
+  color: var(--white);
+}
+.H4light-blue {
+  font-family: NeogroteskPro;
+  font-size: 24px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: normal;
+  color: var(--light-blue);
+}
+.H4blue {
+  font-family: NeogroteskPro;
+  font-size: 24px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.29;
+  letter-spacing: normal;
+  color: var(--blue);
+}
+.mobileh4white-2 {
+  font-family: NeogroteskPro;
+  font-size: 18px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.33;
+  letter-spacing: normal;
+  color: var(--white);
+}
+.mobileh4light-blue {
+  font-family: NeogroteskPro;
+  font-size: 18px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.33;
+  letter-spacing: normal;
+  color: var(--light-blue);
+}
+.mobileh4blue {
+  font-family: NeogroteskPro;
+  font-size: 18px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.33;
+  letter-spacing: normal;
+  color: var(--blue);
+}
+.TextParagraph-Style-white {
+  font-family: NeogroteskPro;
+  font-size: 18px;
+  font-weight: 300;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.67;
+  letter-spacing: normal;
+  color: var(--white);
+}
+.TextParagraph-Style {
+  font-family: NeogroteskPro;
+  font-size: 18px;
+  font-weight: 300;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.67;
+  letter-spacing: normal;
+  color: var(--slate);
+}
+.kalendslo-dne {
+  font-family: NeogroteskPro;
+  font-size: 16.8px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--slate);
+}
+.formulelabel-white {
+  font-family: NeogroteskPro;
+  font-size: 16px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: 0.7px;
+  color: rgba(255, 255, 255, 0.8);
+}
+.formulelabel-blue {
+  font-family: NeogroteskPro;
+  font-size: 16px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.31;
+  letter-spacing: normal;
+  color: var(--blue);
+}
+.Textextracena {
+  font-family: NeogroteskPro;
+  font-size: 16px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.31;
+  letter-spacing: normal;
+  color: var(--light-blue);
+}
+.H5white {
+  font-family: NeogroteskPro;
+  font-size: 16px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.94;
+  letter-spacing: normal;
+  color: var(--white);
+}
+.H5blue {
+  font-family: NeogroteskPro;
+  font-size: 16px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.31;
+  letter-spacing: normal;
+  color: var(--blue);
+}
+.TextextraMapa-pin {
+  font-family: NeogroteskSC;
+  font-size: 16px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--white);
+}
+.kalendNeaktivn-slo {
+  font-family: NeogroteskPro;
+  font-size: 16px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: rgba(84, 102, 123, 0.27);
+}
+.mobileTextParagraph-Style-whitecentered {
+  font-family: NeogroteskPro;
+  font-size: 16px;
+  font-weight: 300;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.63;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--white);
+}
+.mobileTextParagraph-Style-white {
+  font-family: NeogroteskPro;
+  font-size: 16px;
+  font-weight: 300;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.88;
+  letter-spacing: normal;
+  color: var(--white);
+}
+.mobileTextParagraph-Style {
+  font-family: NeogroteskPro;
+  font-size: 16px;
+  font-weight: 300;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.63;
+  letter-spacing: normal;
+  color: var(--slate);
+}
+.Textseznam {
+  font-family: NeogroteskPro;
+  font-size: 16px;
+  font-weight: 300;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.75;
+  letter-spacing: normal;
+  color: var(--slate);
+}
+.MobileTextParagraph-Style-white {
+  font-family: NeogroteskPro;
+  font-size: 16px;
+  font-weight: 300;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.63;
+  letter-spacing: normal;
+  color: var(--white);
+}
+.mobileformulelabel-blue-2 {
+  font-family: NeogroteskPro;
+  font-size: 14px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.33;
+  letter-spacing: normal;
+  color: var(--blue);
+}
+.mobileTextextracena-2 {
+  font-family: NeogroteskPro;
+  font-size: 14px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.25;
+  letter-spacing: normal;
+  color: var(--light-blue);
+}
+.mobileH5white {
+  font-family: NeogroteskPro;
+  font-size: 14px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 2.21;
+  letter-spacing: 0.3px;
+  color: var(--white);
+}
+.TextextraTrasa---as-trvn {
+  font-family: NeogroteskPro;
+  font-size: 14px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.14;
+  letter-spacing: normal;
+  color: #a1aeb7;
+}
+.kalendslo-dne-2 {
+  font-family: NeogroteskPro;
+  font-size: 12.8px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--slate);
+}
+.kalendNeaktivn-slo-2 {
+  font-family: NeogroteskPro;
+  font-size: 12.8px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: rgba(84, 102, 123, 0.27);
+}
+.kalendNzev-lod {
+  font-family: NeogroteskPro;
+  font-size: 10px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--white);
+}
+
+.Rectangle {
+  width: 1440px;
+  height: 312.9px;
+  margin: 300px 0 0;
+  padding: 61px 0 18.9px;
+  background-color: #edf3fc;
+}
+
+.Title {
+  width: 173px;
+  height: 20px;
+  margin: 0 131px 15px 0;
+  font-family: NeogroteskPro;
+  font-size: 16px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  color: var(--blue);
+}

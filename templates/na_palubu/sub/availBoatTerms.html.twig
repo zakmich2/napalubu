@@ -1,0 +1,22 @@
+{% if terms %}
+<div><div class="row">
+    <div class="col-8">
+        <h5>Vyberte termín plavby:</h5>
+    </div>
+    <div class="col">
+        <h5>Cena</h5>
+    </div>
+</div>
+{% for value in terms %}
+    <div class="row">
+        <div class="col-8">
+            <input type="radio" onchange="handleBoatCalendarRadioChange(this);" value="{{ value.getId() }}" id="{{ value.getId() }}" name="selectedTerm" />
+            <label style="cursor: pointer;" for="{{ value.getId() }}">{{ value.getDateFrom().format('d.m.') }} - {{ value.getDateTo().format('d.m.') }} ( {{ value.getDateFromDayShortCut() }} - {{ value.getDateToDayShortCut() }} )</label>
+        </div>
+        <div class="col">{{ value.getPrize(true) | number_format(0, ',', ' ') }} Kč</div>        
+    </div>
+{% endfor %}
+</div>
+{% else %}
+    {{ noTermsTitle | raw}}
+{% endif %}

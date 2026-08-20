@@ -1,0 +1,141 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+Co potřebujete vědět před plavbou | Mapy, pravidla, palivo, počasí | Napalubu.eu
+{% endblock %}
+
+{% block body %}
+
+    <div class="slider slider-with-wave">
+        <div class="image">
+            <div class="bg" style="background-image: url('images/slider/slide2.jpg')"></div>
+        </div>
+        <div class="container">
+            <div class="content">
+                <h1 class="h1-center h1-white">Co je potřeba vědět</h1>
+            </div>
+        </div>
+        <div class="slider-divider"></div>
+        <div class="slider-wave">
+            <img src="images/content/vlna.png" class="img-fluid">
+        </div>
+    </div>
+    <div class="wrapper-blue whattoknow">
+        <div class="container">
+            <div class="tab-menu top-menu">
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="tab1" data-bs-toggle="tab" data-bs-target="#tab1-pane" type="button" role="tab" aria-controls="tab1-pane" aria-selected="true">
+                            Před vyplutím
+                            <img src="images/content/line.png" class="nav-link-image">
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab2" data-bs-toggle="tab" data-bs-target="#tab2-pane" type="button" role="tab" aria-controls="tab2-pane" aria-selected="false">
+                            Během plavby
+                            <img src="images/content/line.png" class="nav-link-image">
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab3" data-bs-toggle="tab" data-bs-target="#tab3-pane" type="button" role="tab" aria-controls="tab3-pane" aria-selected="false">
+                            Závěr plavby
+                            <img src="images/content/line.png" class="nav-link-image">
+                        </button>
+                    </li>
+                </ul>
+            </div>
+            <div class="tab-content" id="myTabContent">
+                <div class="tab-pane fade show active" id="tab1-pane" role="tabpanel" aria-labelledby="tab1" tabindex="0">
+                    <div class="accordion" id="predVyplutimTab">
+                        {% for item in tab1 %}
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading{{ item.getId() }}">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ item.getId() }}" aria-expanded="false" aria-controls="collapse{{ item.getId() }}">
+                                        {{ item.getName() }}
+                                        <img src="images/icons/plus.svg" class="plus">
+                                        <img src="images/icons/minus.svg" class="minus">
+                                    </button>
+                                </h2>
+                                <div id="collapse{{ item.getId() }}" class="accordion-collapse collapse" aria-labelledby="heading{{ item.getId() }}" data-bs-parent="#predVyplutimTab">
+                                    <div class="accordion-body">
+                                        {{ item.getContent()|raw }}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="tab2-pane" role="tabpanel" aria-labelledby="tab2" tabindex="1">
+                    <div class="accordion" id="behemPlavbyTab">
+                        {% for item in tab2 %}
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading{{ item.getId() }}">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ item.getId() }}" aria-expanded="false" aria-controls="collapse{{ item.getId() }}">
+                                        {{ item.getName() }}
+                                        <img src="images/icons/plus.svg" class="plus">
+                                        <img src="images/icons/minus.svg" class="minus">
+                                    </button>
+                                </h2>
+                                <div id="collapse{{ item.getId() }}" class="accordion-collapse collapse" aria-labelledby="heading{{ item.getId() }}" data-bs-parent="#behemPlavbyTab">
+                                    <div class="accordion-body">
+                                        {{ item.getContent()|raw }}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="tab3-pane" role="tabpanel" aria-labelledby="tab3" tabindex="2">
+                    <div class="accordion" id="zaverPlavbyTab">
+                        {% for item in tab3 %}
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading{{ item.getId() }}">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ item.getId() }}" aria-expanded="false" aria-controls="collapse{{ item.getId() }}">
+                                        {{ item.getName() }}
+                                        <img src="images/icons/plus.svg" class="plus">
+                                        <img src="images/icons/minus.svg" class="minus">
+                                    </button>
+                                </h2>
+                                <div id="collapse{{ item.getId() }}" class="accordion-collapse collapse" aria-labelledby="heading{{ item.getId() }}" data-bs-parent="#zaverPlavbyTab">
+                                    <div class="accordion-body">
+                                        {{ item.getContent()|raw }}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="base-informations-divider"></div>
+    </div>
+    <div class="prices-pre bg-ice">
+        <img src="images/content/circle-wave.svg" class="offers-circle">
+        <div class="container position-relative">
+            <div class="row align-items-center">
+                <div class="col-lg-6 text-center">
+                    <img src="images/content/image6.png" class="img-fluid w-100 mb-5 mb-lg-0">
+                </div>
+                <div class="col-lg-5 offset-lg-1">
+                    <h2 class="h2-blue">Ceník a platební podmínky</h2>
+                    <p>Podívejte se, kolik stojí půjčení našich lodí, jaké jsou platební  i storno podmínky a taky jaké nabízíme slevy pro věrné kapitány.</p>
+                    <a href="{{ path('prizes') }}" class="btn-my btn-my-blue lh-60">PROHLÉDNOUT CENÍK</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="asking">
+        <div class="container position-relative">
+            <img src="images/content/vlna.png" class="img-fluid asking-wave">
+            <div class="row align-items-center">
+                <div class="col-xl-8 text-center text-xl-start">
+                    <h2 class="h2-white">Chcete se nejdříve na&nbsp;něco zeptat?</h2>
+                    <p>Rádi vám poradíme a s výběrem pomůžeme.</p>
+                </div>
+                <div class="col-xl-4 text-center text-xl-end">
+                    <a href="{{ path('contact') }}" class="btn-my btn-my-red lh-60">Kontaktujte nás</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

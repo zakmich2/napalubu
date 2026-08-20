@@ -1,0 +1,46 @@
+    <div class="col-lg-6">
+        <h3 class="h3-blue">Objednávka - {{ order.getOrderNumber(false) }}</h3>
+        <h5>Nájemce</h5>
+        <ul>
+            <li>{{ order.getRelation().getName() }} {{ order.getRelation().getSurName() }}</li>
+            <li>nar. {{ order.getRelation().getBirthDate().format('d.m.Y') }}</li>
+            <li>{{ order.getRelation().getAddress() }}</li>
+            <li>{{ order.getRelation().getPostalCode() }} {{ order.getRelation().getCity() }}</li>
+            <li>{{ order.getRelation().getCountry() }}</li>
+            <li>{{ order.getRelation().getEmail() }}</li>
+            <li>tel.: {{ order.getRelation().getPhone() }}</li>
+        </ul>
+        <h3 class="h3-blue">Dokumenty</h3>
+        <ul class="mb-lg-0">
+            <li><a href="{{ path('contract_pdf', {id: order.getId()}) }}">Smlouva o pronájmu</a></li>
+            <li><a href="#">Informace před plavbou</a></li>
+            <li><a href="#">Základní pravidla plavebního provozu</a></li>
+            <li><a href="#">Příručka uživatele plavidla</a></li>
+            <li><a href="#">Crew list</a></li>
+            <li><a href="#">Dárkový poukaz</a></li>
+            <li><a href="#">VOP – provozovatele</a></li>
+            <li><a href="#">Reklamační řád provozovatele</a></li>
+            <li><a href="#">Zásady ochrany osobních údajů</a></li>
+        </ul>
+    </div>
+    <div class="col-lg-6">
+        <h3 class="h3-blue">Souhrn objednávky</h3>
+        <h5>TYP PLAVIDLA</h5>
+        <p>{{ order.getBoat().getName() }}</p>
+        <h5>CENA</h5>
+        <p>{{ order.getTerm().getPrize(true)|number_format(0, '', ' ') }} Kč</p>
+        <h5>Doplňkové služby</h5>
+        <p>
+            {% for srv in order.getAdditionalServices() %}
+                {{ srv.getName() }} {{ srv.getTotalPrize(order.getTerm().getTotalDays()) }} Kč</br>
+            {% endfor %}
+        </p>
+        <h5>Celkem k platbě</h5>
+        <p>{{ order.getPrize()|number_format(0, '', ' ') }} Kč</p>
+        <h5>Zálohová platba</h5>
+        {% for pay in order.getPayments() %}
+        <p>{{pay.getPrize()|number_format(0, '', ' ')}} Kč<span class="text-lightblue"> Zaplaceno {{ pay.getDate.format('d.m.Y') }}</span><a href="{{ path('invoice_deposit_pdf', {id: order.getId()}) }}"><i class="fa fa-file-pdf"></i></a></p>
+        {% endfor %}
+        <h5>DOPLATEK PRONÁJMU</h5>
+        <p>{{order.RemainsPay()|number_format(0, '', ' ')}} Kč<span class="text-red">K zaplacení do {{ order.GetRemainsDayToTermStart() }} dnů</span><a href="#"><i class="fa fa-file-pdf"></i></a></p>
+    </div>

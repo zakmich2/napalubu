@@ -1,0 +1,259 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+Ceník pronájmu lodí | Slapy, Orlík & Vltava | Půjčovna lodí Napalubu.eu
+{% endblock %}
+
+{% block body %}
+
+    <div class="slider">
+        <div class="image">
+            <div class="bg" style="background-image: url('images/slider/slide3.jpg')"></div>
+        </div>
+        <div class="container">
+            <div class="content">
+                <h1 class="h1-center h1-white">Ceník pronájmu lodí</h1>
+            </div>
+        </div>
+        <div class="slider-divider"></div>
+        <div class="slider-button slider-button-full">
+            <a href="#platebni-podminky" class="btn-my btn-my-red lh-60">PŘEČÍST PLATEBNÍ PODMÍNKY</a>
+        </div>
+        <div class="slider-wave">
+            <img src="{{ asset('images/content/vlna.png') }}" class="img-fluid">
+        </div>
+    </div>
+    <div class="wrapper-blue prices">
+        {% for boat in boats %}
+            {% if loop.index0 == 0 %}
+                    <div class="text-center">
+                        <h3 class="d-inline-block"><span>Lodě bez průkazu</span><img src="images/content/line.png"></h3>
+                    </div>
+                    <hr class="white-row"/>
+                {% endif %}
+            <div class="prices-item" id="{{ boat.getId() }}">
+                <div class="container">
+                    <div class="row align-items-center">
+                        {% if loop.index0 is odd %}
+                            <div class="col-lg-5">
+                                <h2 class="h2-white d-lg-none"><span>{{ boat.getName() }}</span><img src="{{ asset('images/content/line.png') }}"></h2>
+                                <div class="image prize">
+                                    <img src="{{ asset('images/content/oval.svg') }}" class="img-fluid prices-item-circle">
+                                    <img src="{{ asset(boat.getMainImagePicture()) }}" class="img-fluid w-100 maskMilnik">
+                                    {% set lastTerm = otr.getLastMinuteTermsByBoat(boat) %}
+                                    {% if lastTerm %}
+                                        {% set lastTerm = lastTerm[0] %}
+                                        <div class="subinfo subinfo-red">
+                                            <div class="text-center">
+                                                {% if lastTerm.isIsFirstMinute() %}
+                                                    <span>FIRST</span>
+                                                {% else %}
+                                                    <span>LAST</span>
+                                                {% endif %}
+                                                <span>MINUTE</span>
+                                                <span>{{ lastTerm.getDiscountRemainTimeText()|raw }}</span>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                    <a href="{{ path('boatDetail', {id: boat.getId()}) }}" class="btn-my btn-my-red lh-60 w-250">PROHLÉDNOUT LOĎ</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-7">
+                            {% else %}
+                                <div class="col-lg-7 order-2 order-lg-1">
+                                {% endif %}
+
+                                <div class="content">
+                                    <h2 class="h2-white d-none d-lg-inline-block"><span>{{ boat.getName() }}</span><img src="images/content/line.png"></h2>
+                                    <div class="table-responsive">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    {% if boat.getPrizeList().showMainSeasonCol() %}<th><span>{{ boat.getPrizeList().getMainSeasonName() }}</span>{{ boat.getPrizeList().getMainSeasonFirstDate() }}<br>{{ boat.getPrizeList().getMainSeasonSecondDate() }}</th>{% endif %}
+                                                    {% if boat.getPrizeList().showTopSeasonCol() %}<th><span>{{ boat.getPrizeList().getTopSeasonName() }}</span>{{ boat.getPrizeList().getTopSeasonFirstDate() }}<br>{{ boat.getPrizeList().getTopSeasonSecondDate() }}</th>{% endif %}
+                                                    {% if boat.getPrizeList().showSecondSeasonCol() %}<th><span>{{ boat.getPrizeList().getNextSeasonName() }}</span>{{ boat.getPrizeList().getNextSeasonFirstDate() }}<br>{{ boat.getPrizeList().getNextSeasonSecondDate() }}</th>{% endif %}
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>{{ boat.getPrizeList().getWeekName() }}</strong><br><span>{{ boat.getPrizeList().getWeekDescription() }}</span></td>
+                                                    <td>{{ boat.getPrizeList().getMainSeasonWeekPrizeHTML() }}</td>
+                                                    <td>{{ boat.getPrizeList().getTopSeasonWeekPrizeHTML() }} </td>
+                                                    {% if boat.getPrizeList().showSecondSeasonCol() %}<td>{{ boat.getPrizeList().getSecondSeasonWeekPrizeHTML() }}</td>{% endif %}
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>{{ boat.getPrizeList().getLongWeekName() }}</strong><br><span>{{ boat.getPrizeList().getLongWeekDescription() }}</span></td>
+                                                    <td>{{ boat.getPrizeList().getMainSeasonLongWeekendPrizeHTML() }}</td>
+                                                    <td>{{ boat.getPrizeList().getTopSeasonLongWeekendPrizeHTML() }}</td>
+                                                    {% if boat.getPrizeList().showSecondSeasonCol() %}<td>{{ boat.getPrizeList().getSecondSeasonLongWeekendPrizeHTML() }}</td>{% endif %}
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>{{ boat.getPrizeList().getShortWeekName() }}</strong><br><span>{{ boat.getPrizeList().getShortWeekDescription() }}</span></td>
+                                                    <td>{{ boat.getPrizeList().getMainSeasonExtraPrizeHTML() }} </td>
+                                                    <td>{{ boat.getPrizeList().getTopSeasonExtraPrizeHTML() }}</td>
+                                                    {% if boat.getPrizeList().showSecondSeasonCol() %}<td>{{ boat.getPrizeList().getSecondSeasonExtraPrizeHTML() }}</td>{% endif %}
+                                                </tr>
+                                                {% if boat.getPrizeList().showRow4() %}
+                                                    <tr>
+                                                        <td><strong>{{ boat.getPrizeList().getRow4Name() }}</strong><br><span>{{ boat.getPrizeList().getRow4Description() }}</span></td>
+                                                        {% if boat.getPrizeList().showMainSeasonCol() %}<td>{{ boat.getPrizeList().getMainSeasonRow4PrizeHTML() }} </td>{% endif %}
+                                                        {% if boat.getPrizeList().showTopSeasonCol() %}<td>{{ boat.getPrizeList().getTopSeasonRow4PrizeHTML() }}</td>{% endif %}
+                                                        {% if boat.getPrizeList().showSecondSeasonCol() %}<td>{{ boat.getPrizeList().getSecondSeasonRow4PrizeHTML() }}</td>{% endif %}
+                                                    </tr>
+                                                {% endif %}
+                                                {% if boat.getPrizeList().showRow5() %}
+                                                    <tr>
+                                                        <td><strong>{{ boat.getPrizeList().getRow5Name() }}</strong><br><span>{{ boat.getPrizeList().getRow5Description() }}</span></td>
+                                                        {% if boat.getPrizeList().showMainSeasonCol() %}<td>{{ boat.getPrizeList().getMainSeasonRow5PrizeHTML() }} </td>{% endif %}
+                                                        {% if boat.getPrizeList().showTopSeasonCol() %}<td>{{ boat.getPrizeList().getTopSeasonRow5PrizeHTML() }}</td>{% endif %}
+                                                        {% if boat.getPrizeList().showSecondSeasonCol() %}<td>{{ boat.getPrizeList().getSecondSeasonRow5PrizeHTML() }}</td>{% endif %}
+                                                    </tr>
+                                                {% endif %}
+                                                {% if boat.getPrizeList().showRow6() %}
+                                                    <tr>
+                                                        <td><strong>{{ boat.getPrizeList().getRow6Name() }}</strong><br><span>{{ boat.getPrizeList().getRow6Description() }}</span></td>
+                                                        {% if boat.getPrizeList().showMainSeasonCol() %}<td>{{ boat.getPrizeList().getMainSeasonRow6PrizeHTML() }} </td>{% endif %}
+                                                        {% if boat.getPrizeList().showTopSeasonCol() %}<td>{{ boat.getPrizeList().getTopSeasonRow6PrizeHTML() }}</td>{% endif %}
+                                                        {% if boat.getPrizeList().showSecondSeasonCol() %}<td>{{ boat.getPrizeList().getSecondSeasonRow6PrizeHTML() }}</td>{% endif %}
+                                                    </tr>
+                                                {% endif %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="content-other">
+                                        <span class="other">Ostatní náklady:</span>
+                                        <span class="motohours content-other-item">Pohonné hmoty</span>
+                                        <span class="caution content-other-item">Vratná kauce {{ boat.getGuarantee() | number_format(0, '.', ' ') }} Kč</span>
+                                    </div>
+                                </div>
+                            </div>
+                            {% if loop.index0 is even %}
+                                <div class="col-lg-5 order-1 orderl-lg-2">
+                                    <h2 class="h2-white d-lg-none"><span>{{ boat.getName() }}</span><img src="{{ asset('images/content/line.png') }}"></h2>
+                                    <div class="image prize">
+                                        <img src="{{ asset(boat.getMainImagePicture()) }}" class="img-fluid w-100 maskMilnik">
+                                        {% set lastTerm = otr.getLastMinuteTermsByBoat(boat) %}
+                                        {% if lastTerm %}
+                                            {% set lastTerm = lastTerm[0] %}
+                                            <div class="subinfo subinfo-red">
+                                                <div class="text-center">
+                                                    {% if lastTerm.isIsFirstMinute() %}
+                                                        <span>FIRST</span>
+                                                    {% else %}
+                                                        <span>LAST</span>
+                                                    {% endif %}
+                                                    <span>MINUTE</span>
+                                                     <span>{{ lastTerm.getDiscountRemainTimeText()|raw }}</span>
+                                                </div>
+                                            </div>
+                                        {% endif %}
+                                        <a href="{{ path('boatDetail', {id: boat.getId()}) }}" class="btn-my btn-my-red lh-60 w-250">PROHLÉDNOUT LOĎ</a>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% if loop.index0 == noVMPCount-1 %}
+                        <hr class="white-row"/>
+                        <div class="text-center prices-item">
+                            <h3 class="d-inline-block"><span>Lodě s průkazem VMP</span><img src="images/content/line.png"></h3>
+                        </div>
+                        
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <div class="base-informations-divider"></div>
+        </div>
+    </div>
+    <div class="prices-payments bg-ice" id="platebni-podminky">
+        <div class="container position-relative">
+            <img src="{{ asset('images/content/vlna.png') }}" class="img-fluid asking-wave">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="prices-payments-box">
+                        <h4>Platební podmínky:</h4>
+                        <ul>
+                            <li><strong>Potvrzení rezervace</strong> po úhradě zálohy nebo celé částky</li>
+                            <li><strong>Při rezervaci více než 28 dní před naloděním</strong> se hradí záloha 50 %, splatná do 3 dnů (doplatek 14 dní před naloděním)</li>
+                            <li><strong>Rezervace méně než 28 dní před naloděním</strong> je platba 100 % splatná do 24 hodin</li>
+                            
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="prices-payments-box">
+                        <h4>Zrušení rezervace (storno poplatky)</h4>
+                        <ul>
+                            <li><strong>60 a více dní před naloděním:</strong> 15 % z celkové ceny</li>
+                            <li><strong>59 – 14 dnů před naloděním:</strong> 50 % z celkové ceny</li>
+                            <li><strong>Méně než 14 dní před naloděním:</strong> 100 % z celkové ceny</li>
+                            <li><strong>Storno můžete změnit!</strong> 🛟 Pojištění <a href="https://www.boatsafe.cz/?promokod=NAPALUBUEU." style="color:orange; font-weight:bold;"> BoatSafe </a>kryje 80 % storno poplatku, lze sjednat do 30 dnů od první platby</li>                                  
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="prices-payments-box">
+                        <h4>Slevy pro věrné kapitány:</h4>
+                        <ul>
+                            <li><strong>🎖️ LEGENDA</strong> - sleva 10 %  (5 a více pronájmů)</li>
+                            <li><strong>🥈 MAZÁK  </strong> - sleva 7 %   (3 a více pronájmů)</li>
+                            <li><strong>🥉 ZELENÁČ</strong> - sleva 5 %   (1 a více pronájmů)</li>
+                            <li><strong>❌ Neplatí pro hodinové a akční termíny</strong></li></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="prices-payments-box">
+                        <h4>Závěrečný úklid:</h4>
+                        <ul>
+                            <li><strong>👤 Svépomocí</strong> – ve stejném stavu jako při převzetí</li>
+                            <li>👷 Pracovníky přístavu, více info v <a href="https://napalubu.eu/co-je-potreba-vedet" style="color:#2577DB; font-weight:bold;">Závěr plavby</a></li>
+                            <li><strong>🪣 Čisté lodě = skvělý zážitek pro všechny naše hosty</strong></li></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="prices-payments-box">
+                        <h4>V ceně pronájmu je zahrnuto:</h4>
+                        <ul>
+                            <li>Pronájem plavidla včetně jeho základního vybavení</li>
+                            <li>Pojištění plavidla (povinné ručení, havarijní a proti odcizení)</li>
+                            <li>Důkladné zaškolení kapitána a posádky před vyplutím</li>
+                            <li>Parkovací místo pro 1 vozidlo při pobytu delším než 1 den</li>
+                            <li>Kotevní stání po dobu pronájmu v domovské marině</li>
+                            <li>Technická podpora v nesnázích 7 dní v týdnu</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="prices-payments-box">
+                        <h4>V ceně pronájmu není zahrnuto:</h4>
+                        <ul>
+                            <li>Platba za pohonné hmoty, více info v <a href="https://napalubu.eu/co-je-potreba-vedet" style="color:#2577DB; font-weight:bold;">Závěr plavby</a></li>
+                            <li>Cestovní pojištění, úrazové pojištění, pojištění kauce či storna</li>
+                            <li>Spoluúčast na pojistném plnění, více info v <a href="https://napalubu.eu/co-je-potreba-vedet" style="color:#2577DB; font-weight:bold;">Před vyplutím</a></li>
+                            <li><strong>Kauci můžete pojistit!</strong> 🛟 Pojištění <a href="https://www.boatsafe.cz/?promokod=NAPALUBUEU." style="color:orange; font-weight:bold;"> BoatSafe </a>chrání vaši kauci a lze jej rychle a pohodlně sjednat online před převzetím lodě</li>    
+                            <li>Ložní prádlo a lůžkoviny (neposkytujeme)</li>
+                            <li>Závěrečný úklid plavidla</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> <!-- konec row -->
+    <div class="asking">
+        <div class="container position-relative">
+            <img src="{{ asset('images/content/vlna.png') }}" class="img-fluid asking-wave">
+            <div class="row align-items-center">
+                <div class="col-xl-8 text-center text-xl-start">
+                    <h2 class="h2-white">Chcete se nejdříve na&nbsp;něco zeptat?</h2>
+                    <p>Rádi vám poradíme a s výběrem pomůžeme.</p>
+                </div>
+                <div class="col-xl-4 text-center text-xl-end">
+                    <a href="{{ path('contact') }}" class="btn-my btn-my-red lh-60">Kontaktujte nás</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

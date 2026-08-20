@@ -1,0 +1,37 @@
+//ACCORDION
+.accordion
+  &-item
+    background-color: transparent
+    border: none
+    border-radius: 0 !important
+  &-body
+    padding: 25px 75px
+    p
+      opacity: 0.8
+  &-button
+    padding:  18px 75px
+    position: relative
+    background-color: transparent !important
+    font-size: 24px
+    font-weight: 700
+    line-height: 24px
+    color: $white !important
+    border-bottom: solid 1px #4D6076
+    border-top: solid 1px #4D6076
+    margin-top: -1px
+    border-radius: 0 !important
+    box-shadow: none !important
+    border-color: #4D6076 !important
+    &:after
+      display: none
+    img
+      position: absolute
+      left: 30px
+      top: 50%
+      transform: translateY(-50%)
+      width: auto !important
+      &.plus
+        height: 20px
+    &[aria-expanded="true"]
+      img.plus
+        display: none

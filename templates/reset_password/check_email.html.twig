@@ -1,0 +1,14 @@
+{% extends 'documents/basedoc.html.twig' %}
+
+{% block title %}Email o resetování hesla byl odeslán{% endblock %}
+
+{% block documentContent %}
+    {% for flash_error in app.flashes('reset_password_error') %}
+        <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+    {% endfor %}
+    <p>
+        Pokud existuje účet odpovídající vašemu e-mailu, byl právě odeslán e-mail s odkazem, který můžete použít k obnovení hesla.
+        Platnost tohoto odkazu vyprší za {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.
+    </p>
+    <p>Pokud e-mail neobdržíte, zkontrolujte prosím složku se spamem nebo <a href="{{ path('app_forgot_password_request') }}">zkuste znovu</a>.</p>
+{% endblock %}

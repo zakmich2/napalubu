@@ -1,0 +1,9 @@
+Ahoj
+
+Chcete-li obnovit své heslo, navštivte prosím následující odkaz
+
+{{ url('app_reset_password', {token: resetToken.token}) }} {{ url('app_reset_password', {token: resetToken.token}) }}
+
+Platnost tohoto odkazu vyprší za {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.
+
+Cheers!

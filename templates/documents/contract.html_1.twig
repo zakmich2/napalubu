@@ -1,0 +1,86 @@
+<style type="text/css">
+    p {margin: 0; padding: 0;}	
+    .ft10{font-size:22px;font-family: 'Neogrotesk Pro Bold';color:#231f20;}
+    .ft11{font-size:22px;font-family: 'Neogrotesk Pro Bold';color:#656262;}
+    .ft12{font-size:16px;font-family: 'Neogrotesk Pro';color:#606264;}
+    .ft13{font-size:19px;font-family: 'Neogrotesk Pro';color:#040606;}
+    .ft14{font-size:14px;font-family: 'Neogrotesk Pro';color:#656262;}
+    .ft15{font-size:14px;font-family: 'Neogrotesk Pro';color:#231f20;}
+    .ft16{font-size:16px;font-family: 'Neogrotesk Pro Regular';color:#231f20;}
+    .ft17{font-size:16px;font-family: 'Neogrotesk Pro';color:#ffffff;}
+    .ft18{font-size:14px;font-family: 'Neogrotesk Pro';color:#ffffff;}
+    .ft19{font-size:19px;font-family: 'Neogrotesk Pro';color:#ffffff;}
+    .ft110{font-size:14px;font-family: 'Neogrotesk Pro';color:#231f20;}
+    .ft111{font-size:19px;font-family: 'Neogrotesk Pro';color:#656262;}
+    .ft112{font-size:14px;font-family: 'Neogrotesk Pro';color:#606264;}
+    .ft113{font-size:16px;font-family: 'Neogrotesk Pro';color:#7b7879;}
+    #title{position:absolute;top:22px;left:302px;white-space:nowrap}
+</style>
+<div id="page1-div" style="background-image: url('{{ asset('photo/target001.png') }}');">
+    <p id="title" class="ft10"><b>SMLOUVA O PRONÁJMU MOTOROVÉHO PLAVIDLA</b></p>
+    <p style="position:absolute;top:50px;left:557px;white-space:nowrap" class="ft11"><b>Číslo smlouvy: {{ 'now' | date('Y') }} - {{ '%04d'| format(order.getNumber())}}</b></p>
+    <p style="position:absolute;top:245px;left:37px;white-space:nowrap" class="ft12">Nájemce plavidla</p>
+    <p style="position:absolute;top:272px;left:37px;white-space:nowrap" class="ft13">{{ order.getRelation().getName() }} &#160;{{ order.getRelation().getSurname() }}</p>
+    <p style="position:absolute;top:306px;left:37px;white-space:nowrap" class="ft12">{{ order.getRelation().getAddress() }}</p>
+    <p style="position:absolute;top:327px;left:37px;white-space:nowrap" class="ft12">{{ order.getRelation().getPostalCode() }} {{ order.getRelation().getCity() }}</p>
+    <p style="position:absolute;top:379px;left:36px;white-space:nowrap" class="ft14">I. PŘEDMĚT PRONÁJMU&#160;</p>
+    <p style="position:absolute;top:442px;left:51px;white-space:nowrap" class="ft15">{{ order.getBoat().getType() }} / {{ order.getBoat().getName() }}</p>
+    <p style="position:absolute;top:443px;left:767px;white-space:nowrap" class="ft15">{{ order.getBoat().getEvidence() }}</p>
+    <p style="position:absolute;top:410px;left:51px;white-space:nowrap" class="ft14">NÁZEV PLAVIDLA</p>
+    <p style="position:absolute;top:480px;left:52px;white-space:nowrap" class="ft14">DOPLŇKOVÉ SLUŽBY</p>
+    <p style="position:absolute;top:510px;left:52px;white-space:nowrap" class="ft15">Paddleboard</p>
+    <p style="position:absolute;top:545px;left:52px;white-space:nowrap" class="ft15">Závěrečný úklid</p>
+    <p style="position:absolute;top:410px;left:689px;white-space:nowrap" class="ft14">EVIDENČNÍ OZNAČENÍ</p>
+    <p style="position:absolute;top:81px;left:321px;white-space:nowrap" class="ft16">uzavřena prostřednictvím webového rozhraní http://www.napalubu.eu</p>
+    <p style="position:absolute;top:120px;left:268px;white-space:nowrap" class="ft17">Provozovatel plavidla</p>
+    <p style="position:absolute;top:131px;left:268px;white-space:nowrap" class="ft18">&#160;</p>
+    <p style="position:absolute;top:144px;left:268px;white-space:nowrap" class="ft19"><b>{{ order.getBoat().getOperator().getName() }}</b></p>
+    <p style="position:absolute;top:173px;left:268px;white-space:nowrap" class="ft18">{{ order.getBoat().getOperator().getAddress() }}</p>
+    <p style="position:absolute;top:191px;left:268px;white-space:nowrap" class="ft18">{{ order.getBoat().getOperator().getPostalCode() }} {{ order.getBoat().getOperator().getCity() }}</p>
+    <p style="position:absolute;top:138px;left:754px;white-space:nowrap" class="ft18">IČ &#160;{{ order.getBoat().getOperator().getIdentificationNumber() }}</p>
+    <p style="position:absolute;top:156px;left:757px;white-space:nowrap" class="ft18">{% if  order.getBoat().getOperator().isPayerDPH()  %}Plátce DPH{% else %}Neplátce DPH{% endif %}</p>
+    <p style="position:absolute;top:174px;left:611px;white-space:nowrap" class="ft18">{{ order.getBoat().getOperator().getWritedAt() }}</p>
+    <p style="position:absolute;top:192px;left:680px;white-space:nowrap" class="ft18"></p>
+    <p style="position:absolute;top:173px;left:454px;white-space:nowrap" class="ft18">{{ order.getBoat().getOperator().getEmail() }}</p>
+    <p style="position:absolute;top:191px;left:454px;white-space:nowrap" class="ft18">{{ order.getBoat().getOperator().getPhone() }}</p>
+    <p style="position:absolute;top:307px;left:322px;white-space:nowrap" class="ft12">{{ order.getRelation().getPhone() }}</p>
+    <p style="position:absolute;top:328px;left:257px;white-space:nowrap" class="ft12">{{ order.getRelation().getEmail() }}</p>
+    <p style="position:absolute;top:1027px;left:51px;white-space:nowrap" class="ft14">DATUM UZAVŘENÍ SMLOUVY</p>
+    <p style="position:absolute;top:1047px;left:51px;white-space:nowrap" class="ft15">{{ order.getDateCreated().format('d.m.Y') }}</p>
+    <p style="position:absolute;top:621px;left:37px;white-space:nowrap" class="ft14">II.SPECIFIKACE PŘEVZETÍ PLAVIDLA&#160;</p>
+    <p style="position:absolute;top:684px;left:51px;white-space:nowrap" class="ft15">{{ order.getBoat().getOperator().getResponsiblePerson().getName() }} {{  order.getBoat().getOperator().getResponsiblePerson().getSurname() }}</p>
+    <p style="position:absolute;top:684px;left:718px;white-space:nowrap" class="ft15">{{ order.getBoat().getOperator().getResponsiblePerson().getPhone() }}</p>
+    <p style="position:absolute;top:652px;left:52px;white-space:nowrap" class="ft14">ODPOVĚDNÁ OSOBA</p>
+    <p style="position:absolute;top:652px;left:784px;white-space:nowrap" class="ft14">KONTAKT&#160;</p>
+    <p style="position:absolute;top:743px;left:51px;white-space:nowrap" class="ft15">{{ order.getTerm().getDateFrom().format('d.m.Y') }} - {{ order.getTerm().getDateTo().format('d.m.Y') }}</p>
+    <p style="position:absolute;top:712px;left:52px;white-space:nowrap" class="ft14">TERMÍN&#160;PRONÁJMU</p>
+    <p style="position:absolute;top:711px;left:570px;white-space:nowrap" class="ft14">MÍSTO PŘEVZETÍ A VRÁCENÍ PLAVIDLA</p>
+    <p style="position:absolute;top:744px;left:446px;white-space:nowrap" class="ft15">{{ order.getBoat().getNaPalubuHarbour().getName() }}</p>
+    <p style="position:absolute;top:788px;left:34px;white-space:nowrap" class="ft14">III.CENA PRONÁJMU&#160;</p>
+    <p style="position:absolute;top:816px;left:779px;white-space:nowrap" class="ft15">{{ order.getPrize()|number_format(0, ',', ' ') }} Kč</p>
+    <p style="position:absolute;top:818px;left:53px;white-space:nowrap" class="ft14">CELKOVÁ CENA VČ. SLUŽEB</p>
+    <p style="position:absolute;top:788px;left:452px;white-space:nowrap" class="ft14">DATUM PLATBY</p>
+    <p style="position:absolute;top:846px;left:788px;white-space:nowrap" class="ft110"><b>{{ order.PaidByNow()|number_format(0, ',', ' ') }} Kč</b></p>
+    <p style="position:absolute;top:876px;left:53px;white-space:nowrap" class="ft14">Zbývá doplatit</p>
+    <p style="position:absolute;top:876px;left:788px;white-space:nowrap" class="ft15">{{ order.RemainsPay()|number_format(0, ',', ' ') }} Kč</p>
+    <p style="position:absolute;top:846px;left:452px;white-space:nowrap" class="ft15">{{ order.GetLastPaymentDate().format('d.m.Y') }}</p>
+    <p style="position:absolute;top:846px;left:53px;white-space:nowrap" class="ft14">Na zálohách zaplaceno</p>
+    <p style="position:absolute;top:480px;left:760px;white-space:nowrap" class="ft14">OBJEDNÁNO</p>
+    <p style="position:absolute;top:516px;left:818px;white-space:nowrap" class="ft15">ANO</p>
+    <p style="position:absolute;top:549px;left:831px;white-space:nowrap" class="ft15">NE</p>
+    <p style="position:absolute;top:583px;left:561px;white-space:nowrap" class="ft15">NEJSOU ZAHRNUTY V CENĚ PRONÁJMU</p>
+    <p style="position:absolute;top:579px;left:53px;white-space:nowrap" class="ft15">Pohonné hmoty</p>
+    <p style="position:absolute;top:875px;left:451px;white-space:nowrap" class="ft15">{{ order.getTerm().getDateFrom().format('d.m.Y') }}</p>
+    <p style="position:absolute;top:925px;left:34px;white-space:nowrap" class="ft14">IV.SMLUVNÍ PODMÍNKY</p>
+    <p style="position:absolute;top:956px;left:53px;white-space:nowrap" class="ft15">Při převzetí plavidla je požadována vratná kauce v hotovosti ve&#160;výši&#160;</p>
+    <p style="position:absolute;top:956px;left:557px;white-space:nowrap" class="ft110"><b>{{ order.getBoat().getGuarantee()|number_format(0, ',', ' ') }} Kč.</b></p>
+    <p style="position:absolute;top:984px;left:53px;white-space:nowrap" class="ft15">Nedílnou součástí této smlouvy jsou dokumenty uvedené v článku 1. 2 obchodních podmínek.</p>
+    <p style="position:absolute;top:1106px;left:53px;white-space:nowrap" class="ft10"><b>Šťastnou plavbu!</b></p>
+    <p style="position:absolute;top:1134px;left:53px;white-space:nowrap" class="ft111">Team Napalubu</p>
+    <p style="position:absolute;top:1129px;left:665px;white-space:nowrap" class="ft15">{{ order.getBoat().getOperator().getName() }}</p>
+    <p style="position:absolute;top:1149px;left:653px;white-space:nowrap" class="ft15">{{ order.getBoat().getOperator().getAddress() }}</p>
+    <p style="position:absolute;top:1169px;left:667px;white-space:nowrap" class="ft15">{{ order.getRelation().getPostalCode() }} {{ order.getRelation().getCity() }}</p>
+    <p style="position:absolute;top:247px;left:508px;white-space:nowrap" class="ft112">Fakturační údaje</p>
+    <p style="position:absolute;top:306px;left:749px;white-space:nowrap" class="ft113">IČO: XXXXXX</p>
+    <p style="position:absolute;top:328px;left:749px;white-space:nowrap" class="ft113">DIČ: XXXXXX</p>
+</div>

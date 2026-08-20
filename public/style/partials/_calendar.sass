@@ -1,0 +1,151 @@
+//CALENDAR
+.calendar
+  padding: 0 120px
+  margin-bottom: 50px
+  &-box
+    background-color: $white
+    padding: 60px
+    border-radius: 32px
+    position: relative
+    .oval-left
+      position: absolute
+      left: -60px
+      width: 80px
+      height: 80px
+      bottom: 160px
+    .oval-right
+      position: absolute
+      right: -70px
+      top: 60px
+      width: 115px
+      height: 115px
+  &-heading
+    position: relative
+    margin-bottom: 25px
+    &-left, &-right
+      position: absolute
+      top: 50%
+      transform: translateY(-50%)
+      color: $blue-light
+      font-size: 32px
+      padding: 5px
+      cursor: pointer
+    &-left
+      left: 60px
+    &-right
+      right: 60px
+    h4
+      color: $blue-light
+      text-transform: uppercase
+      margin-bottom: 0
+      font-size: 24px
+  &-row
+    display: flex
+    flex-wrap: nowrap
+  &-cell
+    flex: 0 0 14.285714%
+    max-width: 14.285714%
+    border-left: solid 0.8px rgba(81, 86, 99, 0.24)
+    padding: 22px 0
+    text-align: center
+    font-size: 16.8px
+    color: $gray-s
+    h5
+      font-weight: 700
+      font-size: 16px
+      margin-bottom: 0
+      text-transform: uppercase
+      color: $blue-s
+    span
+      font-size: 10px
+      font-weight: 700
+      color: $white
+      display: inline-block
+      position: relative
+      z-index: 2
+    &-disabled
+      color: rgba(84, 102, 123, 0.27)
+      font-size: 16px
+    &-fill
+      background-color: transparent
+      border-left: none
+      padding: 0
+      padding-top: 3px
+      height: 26px
+      margin-bottom: 8px
+      display: flex
+      align-items: center
+      justify-content: center
+      position: relative
+      &:before
+        content: ""
+        left: 0
+        top: 0
+        bottom: -10px
+        width: 0.8px
+        position: absolute
+        background-color: rgba(81, 86, 99, 0.24)
+    &-darkblue
+      background-color: $blue-s
+      &:after
+        background-color: $blue-s
+    &-red
+      background-color: $red-s
+      &:after
+        background-color: $red-s
+    &-lightblue
+      background-color: $blue-light
+      &:after
+        background-color: $blue-light
+    &-start
+      border-bottom-left-radius: 33px
+      border-top-left-radius: 33px
+    &-end
+      border-bottom-right-radius: 33px
+      border-top-right-radius: 33px
+    &-start-half
+      background-color: transparent !important
+      &:after
+        content: ""
+        position: absolute
+        width: 49%
+        height: 100%
+        left: 51%
+        top: 0
+        border-bottom-left-radius: 33px
+        border-top-left-radius: 33px
+      &-darkblue
+        background-color: $blue-s
+        &:after
+          background-color: $blue-s
+      &-red
+        background-color: $red-s
+        &:after
+          background-color: $red-s
+      &-lightblue
+        background-color: $blue-light
+        &:after
+          background-color: $blue-light
+    &-end-half
+      background-color: transparent !important
+      &:before
+        content: ""
+        position: absolute
+        width: 49%
+        height: 100%
+        left: 0
+        top: 0
+        border-bottom-right-radius: 33px
+        border-top-right-radius: 33px
+      &-darkblue
+        background-color: $blue-s
+        &:before
+          background-color: $blue-s
+      &-red
+        background-color: $red-s
+        &:before
+          background-color: $red-s
+      &-lightblue
+        background-color: $blue-light
+        &:before
+          background-color: $blue-light

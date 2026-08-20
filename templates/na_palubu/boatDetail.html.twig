@@ -1,0 +1,404 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Loď {{ boatName }} | Pronájem lodí Vltava, Slapy & Orlík | Půjčovna lodí Napalubu.EU{% endblock %}
+
+{% block body %}
+    <div class="slider slider-with-images">
+        <div id="carouselExampleIndicators" class="carousel carousel-fade slide" data-bs-ride="true">
+            <div class="carousel-inner">
+                {% for image in images %}
+                    <div class="carousel-item {% if loop.first %}active{% endif %}">
+                        <div class="bg" style="background-image: url('{{ asset(image.getFilePath()) }}')"></div>
+                    </div>
+                {% endfor %}
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                <i class="fa fa-arrow-left-long"></i>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                <i class="fa fa-arrow-right-long"></i>
+            </button>
+        </div>
+        <div class="slider-divider"></div>
+    </div>
+<div class="wrapper-blue ship">
+    <div class="container position-relative">
+    <div class="carousel-indicators">
+        {% for image in images %}
+            <button
+                type="button"
+                class="{% if loop.first %}active{% endif %}"
+                data-bs-target="#carouselExampleIndicators"
+                data-bs-slide-to="{{ loop.index0 }}"
+                aria-current="{% if loop.first %}true{% else %}false{% endif %}"
+                aria-label="Slide {{ loop.index }}"
+            >
+                <img src="{{ asset(image.getFilePath()) }}" class="img-fluid">
+            </button>
+        {% endfor %}
+    </div>
+</div>
+        <div class="container">
+            <div class="ship-heading">
+                <div class="name">
+                    <h2 class="h2-white">{{ boat.getName() }}</h2>
+                    <h4 class="h4-lightblue">{{ boat.getType() }}</h4>
+                </div>
+                <div class="infos">
+                    <div class="info info-blue">
+                        <div class="text-center">
+                            <p>{{ boat.getRoomCount() }} KAJUTY</p>
+                            <p>{{ boat.getBedsCount() }} &nbsp;<i class="fa-solid fa-bed"></i></p>
+                        </div>
+                    </div>
+                    {% set lastTerm = otr.getLastMinuteTermsByBoat(boat) %}
+                    {% if lastTerm %}
+                        {% set lastTerm = lastTerm[0] %}
+                        <div class="info info-red">
+                            <div class="text-center">
+                                {% if lastTerm.isIsFirstMinute() %}
+                                    <p>FIRST MINUTE</p>
+                                {% else %}
+                                    <p>LAST MINUTE</p>
+                                {% endif %}
+                                 <p>{{ lastTerm.getDiscountRemainTimeText()|raw }}</p>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="ship-desc">
+                <div class="row">
+                    <div class="col-lg-6">
+                        {{ boat.getDescription() | raw }}
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="ship-desc-item">
+                                    <div class="name">
+                                        <img src="{{ asset('images/icons/license.svg') }}" class="img-fluid">
+                                        <span>Požadovaná licence</span>
+                                    </div>
+                                    <div class="content">
+                                        <p>{{ licenceName }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="ship-desc-item">
+                                    <div class="name">
+                                        <img src="{{ asset('images/icons/pristav.svg') }}" class="img-fluid">
+                                        <span>Domovský přístav</span>
+                                    </div>
+                                    <div class="content">
+                                        <p>{{ boat.getNaPalubuHarbour().getName() }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="ship-desc-item">
+                                    <div class="name">
+                                        <img src="{{ asset('images/icons/obsaditelnost.svg') }}" class="img-fluid">
+                                        <span>Obsaditelnost</span>
+                                    </div>
+                                    <div class="content">
+                                        <p>Max {{ boat.getMaxPersons() }} osob</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="ship-desc-item">
+                                    <div class="name">
+                                        <img src="{{ asset('images/icons/revir.svg') }}" class="img-fluid">
+                                        <span>Revír</span>
+                                    </div>
+                                    <div class="content">
+                                        <p>{{ boat.getNaPalubuHarbour().getRevire() }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="ship-desc-item">
+                                    <div class="name">
+                                        <img src="{{ asset('images/icons/kajuty.svg') }}" class="img-fluid">
+                                        <span>Počet kajut</span>
+                                    </div>
+                                    <div class="content">
+                                        <p>{{ boat.getRoomCount() }} kajuty</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="ship-desc-item">
+                                    <div class="name">
+                                        <img src="{{ asset('images/icons/oblast.svg') }}" class="img-fluid">
+                                        <span>Oblast</span>
+                                    </div>
+                                    <div class="content">
+                                        <p>{{ boat.getNaPalubuHarbour().getRegion() }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="base-informations-divider"></div>
+</div>  <!-- uzavření .container -->
+</div>  <!-- uzavření .wrapper-blue ship -->
+
+<div class="bg-ice ship-content">
+        <div class="container position-relative">
+            <img src="{{ asset('images/content/vlna.png') }}" class="img-fluid asking-wave">
+            <div class="row">
+                <div class="col-12 order-2 order-xl-1 overflow-auto">
+                    <div class="tab-menu top-menu top-menu-blue">
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <a href="#cenik" class="nav-link active" aria-selected="true">
+                                    Ceník
+                                    <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="#technicalParameters" class="nav-link">
+                                    Technické parametry
+                                    <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="#equipment" class="nav-link">
+                                    Vybavení
+                                    <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="#kitchenEquipment" class="nav-link">
+                                    Kuchyňské vybavení
+                                    <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="#description" class="nav-link">
+                                    Popis plavidla
+                                    <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl-8 order-3 order-xl-2">
+                    <h3 class="h3-blue" id="cenik">Ceník</h3>
+                    <div class="content prices-item">
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        {% if boat.getPrizeList().showMainSeasonCol() %}<th><span>{{ boat.getPrizeList().getMainSeasonName() }}</span>{{ boat.getPrizeList().getMainSeasonFirstDate() }}<br>{{ boat.getPrizeList().getMainSeasonSecondDate() }}</th>{% endif %}
+                                        {% if boat.getPrizeList().showTopSeasonCol() %}<th><span>{{ boat.getPrizeList().getTopSeasonName() }}</span>{{ boat.getPrizeList().getTopSeasonFirstDate() }}<br>{{ boat.getPrizeList().getTopSeasonSecondDate() }}</th>{% endif %}
+                                        {% if boat.getPrizeList().showSecondSeasonCol() %}<th><span>{{ boat.getPrizeList().getNextSeasonName() }}</span>{{ boat.getPrizeList().getNextSeasonFirstDate() }}<br>{{ boat.getPrizeList().getNextSeasonSecondDate() }}</th>{% endif %}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>{{ boat.getPrizeList().getWeekName() }}</strong><br><span>{{ boat.getPrizeList().getWeekDescription() }}</span></td>
+                                        <td>{{ boat.getPrizeList().getMainSeasonWeekPrizeHTML() }}</td>
+                                        <td>{{ boat.getPrizeList().getTopSeasonWeekPrizeHTML() }} </td>
+                                        {% if boat.getPrizeList().showSecondSeasonCol() %}<td>{{ boat.getPrizeList().getSecondSeasonWeekPrizeHTML() }}</td>{% endif %}
+                                    </tr>
+                                    <tr>
+                                        <td><strong>{{ boat.getPrizeList().getLongWeekName() }}</strong><br><span>{{ boat.getPrizeList().getLongWeekDescription() }}</span></td>
+                                        <td>{{ boat.getPrizeList().getMainSeasonLongWeekendPrizeHTML() }}</td>
+                                        <td>{{ boat.getPrizeList().getTopSeasonLongWeekendPrizeHTML() }}</td>
+                                        {% if boat.getPrizeList().showSecondSeasonCol() %}<td>{{ boat.getPrizeList().getSecondSeasonLongWeekendPrizeHTML() }}</td>{% endif %}
+                                    </tr>
+                                    <tr>
+                                        <td><strong>{{ boat.getPrizeList().getShortWeekName() }}</strong><br><span>{{ boat.getPrizeList().getShortWeekDescription() }}</span></td>
+                                        <td>{{ boat.getPrizeList().getMainSeasonExtraPrizeHTML() }} </td>
+                                        <td>{{ boat.getPrizeList().getTopSeasonExtraPrizeHTML() }}</td>
+                                        {% if boat.getPrizeList().showSecondSeasonCol() %}<td>{{ boat.getPrizeList().getSecondSeasonExtraPrizeHTML() }}</td>{% endif %}
+                                    </tr>
+                                    {% if boat.getPrizeList().showRow4() %}
+                                        <tr>
+                                            <td><strong>{{ boat.getPrizeList().getRow4Name() }}</strong><br><span>{{ boat.getPrizeList().getRow4Description() }}</span></td>
+                                            {% if boat.getPrizeList().showMainSeasonCol() %}<td>{{ boat.getPrizeList().getMainSeasonRow4PrizeHTML() }} </td>{% endif %}
+                                            {% if boat.getPrizeList().showTopSeasonCol() %}<td>{{ boat.getPrizeList().getTopSeasonRow4PrizeHTML() }}</td>{% endif %}
+                                            {% if boat.getPrizeList().showSecondSeasonCol() %}<td>{{ boat.getPrizeList().getSecondSeasonRow4PrizeHTML() }}</td>{% endif %}
+                                        </tr>
+                                    {% endif %}
+                                    {% if boat.getPrizeList().showRow5() %}
+                                        <tr>
+                                            <td><strong>{{ boat.getPrizeList().getRow5Name() }}</strong><br><span>{{ boat.getPrizeList().getRow5Description() }}</span></td>
+                                            {% if boat.getPrizeList().showMainSeasonCol() %}<td>{{ boat.getPrizeList().getMainSeasonRow5PrizeHTML() }} </td>{% endif %}
+                                            {% if boat.getPrizeList().showTopSeasonCol() %}<td>{{ boat.getPrizeList().getTopSeasonRow5PrizeHTML() }}</td>{% endif %}
+                                            {% if boat.getPrizeList().showSecondSeasonCol() %}<td>{{ boat.getPrizeList().getSecondSeasonRow5PrizeHTML() }}</td>{% endif %}
+                                        </tr>
+                                    {% endif %}
+                                    {% if boat.getPrizeList().showRow6() %}
+                                        <tr>
+                                            <td><strong>{{ boat.getPrizeList().getRow6Name() }}</strong><br><span>{{ boat.getPrizeList().getRow6Description() }}</span></td>
+                                            {% if boat.getPrizeList().showMainSeasonCol() %}<td>{{ boat.getPrizeList().getMainSeasonRow6PrizeHTML() }} </td>{% endif %}
+                                            {% if boat.getPrizeList().showTopSeasonCol() %}<td>{{ boat.getPrizeList().getTopSeasonRow6PrizeHTML() }}</td>{% endif %}
+                                            {% if boat.getPrizeList().showSecondSeasonCol() %}<td>{{ boat.getPrizeList().getSecondSeasonRow6PrizeHTML() }}</td>{% endif %}
+                                        </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="content-other">
+                            <span class="other">Ostatní náklady:</span>
+                            <span class="motohours content-other-item">Pohonné hmoty</span>
+                            <span class="caution content-other-item">Vratná kauce {{ boat.getGuarantee() | number_format(0, '.', ' ') }} Kč</span>
+                        </div>
+                    </div>
+                    <div class="ship-content-infos">
+                        <h3 class="h3-blue" id="technicalParameters">Technické parametry</h3>
+                        <div class="row">
+                            <div class="col-lg-6 mb-0">
+                                <ul>
+                                    {% for eqp in techEquipments %}
+                                        {% if loop.index is odd %}
+                                            <li><strong>{{ eqp.getEquipmentName() }}:</strong> {{ eqp.getEquipmentItem() }}</li>
+                                            {% endif %}
+                                        {% endfor %}
+                                </ul>
+                            </div>
+                            <div class="col-lg-6">
+                                <ul>
+                                    {% for eqp in techEquipments %}
+                                        {% if loop.index is even %}
+                                            <li><strong>{{ eqp.getEquipmentName() }}:</strong> {{ eqp.getEquipmentItem() }}</li>
+                                            {% endif %}
+                                        {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        <h3 class="h3-blue" id="equipment">Vybavení lodi</h3>
+                        <div class="row">
+                            <div class="col-lg-6 mb-0">
+                                <ul>
+                                    {% for eqp in boatEquipments %}
+                                        {% if loop.index is odd %}
+                                            <li>{{ eqp.getEquipmentItem() }}</li>
+                                            {% endif %}
+                                        {% endfor %}
+                                </ul>
+                            </div>
+                            <div class="col-lg-6">
+                                <ul>
+                                    {% for eqp in boatEquipments %}
+                                        {% if loop.index is even %}
+                                            <li>{{ eqp.getEquipmentItem() }}</li>
+                                            {% endif %}
+
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        <h3 class="h3-blue" id="kitchenEquipment">Kuchyňské vybavení lodi</h3>
+                        <div class="row">
+                            <div class="col-lg-6 mb-0">
+                                <ul>
+                                    {% for eqp in kitchenEquipments %}
+                                        {% if loop.index is odd %}
+                                            <li>{{ eqp.getEquipmentItem() }}</li>
+                                            {% endif %}
+                                        {% endfor %}
+                                </ul>
+                            </div>
+                            <div class="col-lg-6">
+                                <ul>
+                                    {% for eqp in kitchenEquipments %}
+                                        {% if loop.index is even %}
+                                            <li>{{ eqp.getEquipmentItem() }}</li>
+                                            {% endif %}
+                                        {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        <h3 class="h3-blue" id="description">Popis plavidla</h3>
+                        <ul>
+                            {% for eqp in boatDescriptions %}
+                                <li>{{ eqp.getEquipmentItem() }}</li>
+                                {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl-4 order-1 order-xl-3">
+                    <div class="calendar mb-5 mb-xl-0">
+                        <img src="{{ asset('images/content/oval.svg') }}" class="calendar-circle">
+                        <div class="calendar-box" id="calendar">
+                            {{ render_boat_calendar(boat.getId(), year, month) }}
+                        </div>
+                        <div class="calendar-button">
+                            <a href="javascript: CheckTermSelected('{{ path('basket') }}');" id="calendarBoatButton" type="submit" class="btn-my btn-my-red lh-60 w-100">REZERVOVAT</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-divider slider-divider-white"></div>
+    </div>
+    <div class="offers offers-white">
+        <img src="{{ asset('images/content/circle-wave.svg') }}" class="offers-circle">
+        <div class="container position-relative">
+            <h2 class="h2-blue text-center">Podobné lodě, které by vás mohly zajímat</h2>
+            <div class="row">
+                {% for sBoat in similarBoats %}
+                    <div class="col-lg-4 col-md-6">
+                        <a href="{{ path('boatDetail', {'id': sBoat.getId()}) }}" class="offer">
+                            <div class="image">
+                                <img src="{{ asset(sBoat.getMainImagePicture()) }}" class="img-fluid w-100 maskMilnik">
+                                <div class="subinfo subinfo-blue">
+                                    <div class="text-center">
+                                        <span>{{ sBoat.getRoomCount() }} kajut{% if sBoat.getRoomCount() > 1 and sBoat.getRoomCount() < 5 %}y{% elseif sBoat.getRoomCount() == 1 %}a{% endif %}</span>
+                                        <span>{{ sBoat.getBedsCount() }} osob</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="desc">
+                                <h4 class="h4-blue">{{ sBoat.getName() }}</h4>
+                                <p>od {{ sBoat.getPrizeList().getPrizeFrom() }}</p>
+                                <div class="row offer-infos">
+                                    <div class="col-6">
+                                        <img src="{{ asset('images/icons/point.png') }}" class="img-fluid">
+                                        <span>Kotviště - {{ sBoat.getNaPalubuHarbour().getShortName() }}</span>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <img src="{{ asset('images/icons/cert.png') }}" class="img-fluid">
+                                        {% if sBoat.getLicenceTypeId() == 1 %}
+                                            <span>{{ 'napalubu.nolicence' | trans}}</span>
+                                        {% else %}
+                                            <span>{{ 'napalubu.vmp' | trans}}</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="asking">
+        <div class="container position-relative">
+            <img src="{{ asset('images/content/vlna.png') }}" class="img-fluid asking-wave">
+            <div class="row align-items-center">
+                <div class="col-xl-8 text-center text-xl-start">
+                    <h2 class="h2-white">Chcete se nejdříve na&nbsp;něco zeptat?</h2>
+                    <p>Rádi vám poradíme a s výběrem pomůžeme.</p>
+                </div>
+                <div class="col-xl-4 text-center text-xl-end">
+                    <a href="{{ path('contact') }}" class="btn-my btn-my-red lh-60">Kontaktujte nás</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,473 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@font-face {
+  font-family: "NeogroteskPro";
+  src: local("neogrotesk-pro-light-webfont");
+  src: url("/fonts/neogrotesk-pro-light-webfont.woff2") format("woff2");
+  src: url("/fonts/neogrotesk-pro-light-webfont.woff") format("woff");
+  src: url("/fonts/neogrotesk-pro-light-webfont.ttf") format("truetype");
+  src: url("/fonts/neogrotesk-pro-light-webfont.svg") format("svg");
+  font-weight: 300;
+  font-style: normal;
+  font-stretch: normal;
+}
+@font-face {
+  font-family: "NeogroteskPro";
+  src: local("neogrotesk-pro-regular-webfont");
+  src: url("/fonts/neogrotesk-pro-regular-webfont.woff2") format("woff2");
+  src: url("/fonts/neogrotesk-pro-regular-webfont.woff") format("woff");
+  src: url("/fonts/neogrotesk-pro-regular-webfont.ttf") format("truetype");
+  src: url("/fonts/neogrotesk-pro-regular-webfont.svg") format("svg");
+  font-weight: 400;
+  font-style: normal;
+  font-stretch: normal;
+}
+@font-face {
+  font-family: "NeogroteskPro";
+  src: local("neogrotesk-pro-bold-webfont");
+  src: url("/fonts/neogrotesk-pro-bold-webfont.woff2") format("woff2");
+  src: url("/fonts/neogrotesk-pro-bold-webfont.woff") format("woff");
+  src: url("/fonts/neogrotesk-pro-bold-webfont.ttf") format("truetype");
+  src: url("/fonts/neogrotesk-pro-bold-webfont.svg") format("svg");
+  font-weight: 700;
+  font-style: normal;
+  font-stretch: normal;
+}
+* {
+  font-family: "Poppins", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1240px;
+  }
+}
+.header {
+  background-color: #0C2342;
+  padding: 20px 60px;
+}
+.header .row {
+  align-items: center;
+}
+.header .col-lg-8 {
+  align-content: center;
+}
+.header .heading {
+  display: inline-block;
+  padding-left: 60px;
+}
+.header .heading h1 {
+  font-size: 26px;
+  color: #fff;
+  font-family: 'NeogroteskPro', sans-serif;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.header .heading p {
+  color: #99A3B1;
+  font-size: 16px;
+  margin-bottom: 0;
+}
+.header .number {
+  display: inline-block;
+  float: right;
+  background-image: url("/images/doplatkova-faktura/hashtag-bg.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.header .number span {
+  font-size: 26px;
+  color: #fff;
+  font-family: 'NeogroteskPro', sans-serif;
+  font-weight: 700;
+  display: block;
+  padding: 8px 22px;
+}
+.info {
+  padding: 60px 60px 0 60px;
+  position: relative;
+  background-color: #fff;
+}
+.info::before {
+  content: "";
+  background-image: url("/images/doplatkova-faktura/paint-brush-top.svg");
+  background-repeat: no-repeat;
+  background-size: auto;
+  width: 100%;
+  height: 60px;
+  position: absolute;
+  top: -20px;
+  left: 0;
+}
+.info .provozovatel {
+  border-bottom: solid 2px #E8F1FB;
+}
+.info .provozovatel .col, .info .najemce .col {
+  padding: 0;
+}
+.info span {
+  color: #484848;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+}
+.info p {
+  font-size: 18px;
+  color: #0C2342;
+}
+.info .col.center {
+  align-content: center;
+}
+.info .najemce .item {
+  padding: 10px 0;
+}
+.smlouva-content {
+  padding: 50px 0 120px 0;
+  background-color: #E8F1FB;
+  position: relative;
+}
+.smlouva-content::before {
+  content: "";
+  background-image: url("/images/doplatkova-faktura/paint-brush-bottom.svg");
+  background-repeat: no-repeat;
+  background-size: auto;
+  width: 100%;
+  height: 60px;
+  position: absolute;
+  top: -30px;
+  left: 0;
+}
+.smlouva-content h2 {
+  font-size: 20px;
+  color: #fff;
+  position: relative;
+  padding-left: 60px;
+  width: fit-content;
+  font-family: 'NeogroteskPro', sans-serif;
+  line-height: 50px;
+  padding-right: 30px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  z-index: 9;
+}
+.smlouva-content h2::before {
+  content: "";
+  width: 100%;
+  height: 50px;
+  background-image: url("/images/doplatkova-faktura/nadpis.svg");
+  background-repeat: no-repeat;
+  background-size: auto;
+  background-position: right;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+}
+.smlouva-content .tabulka {
+  margin: 0 60px;
+}
+.smlouva-content table {
+  background-color: #fff;
+  border-spacing: 0 30px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  width: 100%;
+  border-collapse: collapse;
+}
+.smlouva-content table tr {
+  
+}
+.smlouva-content table tr td {
+  padding: 5px 0;
+  font-size: 18px;
+  color: #0C2342;
+  border-bottom: solid 2px #E8F1FB;
+}
+.smlouva-content table tr td:last-of-type {
+  text-align: right;
+  padding-right: 30px;
+  padding-left: 5px;
+}
+.smlouva-content table tr td:first-of-type {
+  padding-left: 30px;
+  padding-right: 5px;
+}
+.smlouva-content table span {
+  display: block;
+  color: #484848;
+  font-size: 14px;
+}
+.smlouva-content table tr.odsazeni {
+  border-spacing: 0 30px;
+}
+.smlouva-content table tr:last-child td:first-child {
+  border-bottom-left-radius: 10px;
+}
+  
+.smlouva-content table tr:last-child td:last-child {
+  border-bottom-right-radius: 10px;
+}
+.smlouva-content table .sleva {
+  display: inline-block;
+  color: #DD573A;
+  margin-left: 40px;
+}
+.smlouva-content .kapitan table tr td {
+  line-height: 50px;
+}
+.smlouva-content .sluzby table tr td {
+  line-height: 40px;
+}
+.smlouva-content .souhrn table tr td {
+  line-height: 50px;
+}
+.smlouva-content .souhrn table tr:last-of-type td {
+  font-weight: 700;
+}
+
+.doplatek {
+  border-radius: 10px;
+  background-color: #F7C763;
+  margin: 0 60px;
+  padding: 26px 30px 26px 30px;
+}
+.doplatek span {
+  color: #8E6717;
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+.doplatek p {
+  font-size: 18px;
+  font-weight: 500;
+  color: #0C2342;
+  margin-bottom: 10px;
+}
+.doplatek p.total {
+  color: #0C2342;
+  font-family: 'NeogroteskPro', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+}
+.doplatek .subitem {
+  display: inline-block;
+}
+.doplatek .subitem:last-of-type {
+  padding-left: 40px;
+}
+.doplatek .qr {
+  position: relative;
+}
+.doplatek .qr img {
+  position: absolute;
+  width: 97px;
+  height: 97px;
+  object-fit: contain;
+  object-position: center;
+  right: 0;
+  padding: 6px;
+  background-color: #fff;
+  border-radius: 10px;
+  top: 50%;
+  transform: translate(-0%, -50%);
+}
+.padding-30 {
+  padding-left: 30px;
+}
+
+
+.footer {
+  background-color: #0C2342;
+  padding: 20px 60px 20px 60px;
+  position: relative;
+}
+.footer::before {
+  content: "";
+  width: 100%;
+  height: 60px;
+  background-image: url("/images/doplatkova-faktura/paint-brush-footer.svg");
+  background-repeat: no-repeat;
+  background-size: auto;
+  background-position: right;
+  position: absolute;
+  top: -40px;
+  right: 0;
+  z-index: 9;
+}
+.footer::after {
+  content: "";
+  width: 78px;
+  height: 120px;
+  background-image: url("/images/doplatkova-faktura/vlnovka-svisla.png");
+  background-repeat: no-repeat;
+  background-size: auto;
+  background-position: right;
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9;
+}
+.footer span {
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+  font-family: 'NeogroteskPro', sans-serif;
+}
+.footer p {
+  font-size: 16px;
+  color: #99A3B1;
+}
+.footer img {
+  display: block;
+  margin: auto;
+  height: 40px;
+}
+.footer .right span, .footer .right p {
+  text-align: right;
+  display: block;
+}
+.footer .center {
+  align-content: end;
+}
+
+@media (max-width: 1400px) {
+  .header {
+  }
+  .header img {
+    margin: auto;
+    display: block;
+    margin-bottom: 60px;
+  }
+  .header .heading {
+    padding-left: 0;
+  }
+  .info .provozovatel .item {
+    padding-right: 15px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .info .col {
+    flex: 0 0 33.333%;
+    width: 33.333%;
+  }
+  .doplatek {
+    padding-bottom: 160px;
+    position: relative;
+  }
+  .doplatek .qr img {
+    bottom: 0;
+    left: 30px;
+    top: unset;
+    transform: translate(-0%, -50%);
+  }
+  .doplatek .qr {
+    position: initial;
+  }
+  .doplatek .subitem:last-of-type {
+    padding-left: 0;
+  }
+  .padding-30 {
+    padding-left: 12px;
+  }
+  .doplatek .subitem {
+    display: block;
+  }
+}
+
+@media (max-width: 991px) {
+  .header .heading h1, .header .heading p {
+    text-align: center;
+  }
+  .header .heading {
+    display: block;
+  }
+  .header .number {
+    float: none;
+    display: block;
+    margin: auto;
+    width: fit-content;
+    margin-top: 40px;
+  }
+  .header .number span {
+    width: fit-content;
+  }
+  .footer {
+    padding-top: 60px;
+  }
+  .footer span {
+    display: block;
+    text-align: center;
+  }
+  .footer p {
+    text-align: center;
+  }
+  .footer .right span, .footer .right p {
+    text-align: center;
+  }
+  .footer .right {
+    padding-top: 20px;
+  }
+}
+@media (max-width: 767px) {
+  .header {
+    padding: 20px 30px;
+  }
+  .info .col {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+  .info .provozovatel {
+    padding: 0 0 30px 0;
+  }
+  .info .najemce {
+    padding: 30px 0 0 0;
+  }
+  .info {
+    padding: 60px 30px;
+  }
+  .info .najemce .item {
+    padding: 0;
+  }
+  .smlouva-content .tabulka {
+    margin: 0 30px;
+  }
+}
+
+@media (max-width: 575px) {
+  .smlouva-content h2 {
+    padding-left: 30px;
+  }
+  .tabulka {
+    overflow-x: auto;
+  }
+  .smlouva-content h2 {
+    font-size: 18px;
+  }
+  .smlouva-content table tr td {
+    font-size: 16px;
+  }
+  .smlouva-content .tabulka {
+    margin: 0 15px !important;
+  }
+  .doplatek {
+    margin: 0 15px;
+  }
+  .doplatek p {
+    font-size: 16px;
+  }
+  .smlouva-content .souhrn table tr td {
+    line-height: 35px;
+  }
+  .smlouva-content table tr td:last-of-type {
+    text-align: right;
+    padding-right: 10px;
+    padding-left: 5px;
+  }
+  .smlouva-content table tr td:first-of-type {
+    padding-left: 10px;
+    padding-right: 5px;
+  }
+}

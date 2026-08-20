@@ -1,0 +1,43 @@
+{% extends 'na_palubu/account.html.twig' %}
+
+{% block form %}
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>OBJEDNÁVKA</th>
+                    <th>DATUM</th>
+                    <th>PLAVIDLO</th>
+                    <th>TERMÍN</th>
+                    <th>CENA</th>
+                    <th>STAV</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr data-bs-toggle="modal" onclick="javascript:OrderModal({{ order.getId() }});">
+                        <td><span class="d-xl-none">OBJEDNÁVKA</span>{{ order.getOrderNumber(false) }}</td>
+                        <td><span class="d-xl-none">DATUM</span>{{ order.getDateCreated().format('d.m.Y') }}</td>
+                        <td><span class="d-xl-none">PLAVIDLO</span>{{ order.getBoat().getName() }}</td>
+                        <td><span class="d-xl-none">TERMÍN</span>{{ order.getTerm().getDateFrom().format('d.m.Y') }}-{{ order.getTerm().getDateTo().format('d.m.Y') }}</td>
+                        <td><span class="d-xl-none">CENA</span>{{ order.getPrize() }} Kč</td>
+                        <td><span class="d-xl-none">STAV</span>{{ order.getState() }}</td>
+                        <td class="d-xl-none"><a class="btn-my btn-my-red lh-50 w-100">ZOBRAZIT DETAIL OBJEDNÁVKY</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <!-- ModalOrder -->
+    <div class="modal fade modal-profile" id="ModalOrder" tabindex="-1" aria-labelledby="ModalOrderLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <div class="row" id="ModalOrderContent">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

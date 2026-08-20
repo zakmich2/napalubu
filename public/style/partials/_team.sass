@@ -1,0 +1,74 @@
+//TEAM
+.team
+  position: relative
+  padding-top: 180px
+  padding-bottom: 200px
+  background-color: $blue-s
+  z-index: 2
+  &-circle
+    position: absolute
+    right: 40px
+    top: -250px
+  .carousel
+    max-width: 1200px
+    margin: auto
+    .row
+      margin-left: -45px
+      margin-right: -45px
+    .col-lg-5, .col-lg-7
+      padding: 0 45px
+    &-control
+      &-prev, &-next
+        opacity: 1 !important
+        width: 40px
+        height: 40px
+        top: 45%
+        transform: translateY(-50%)
+        i
+          font-size: 28px
+          color: $blue-light
+      &-prev
+        left: -80px
+      &-next
+        right: -80px
+    &-indicators
+      position: relative
+      left: 0
+      right: 0
+      top: 0
+      margin-left: 0
+      margin-right: 0
+      margin-top: 60px
+      flex-wrap: wrap
+      justify-content: start
+      button
+        text-indent: 0 !important
+        border: none !important
+        font-size: 16px
+        font-weight: 700
+        color: $blue-s
+        width: auto
+        height: auto
+        background-color: transparent
+        opacity: 1 !important
+        position: relative
+        flex: 0 0 16.666%
+        max-width: 16.666%
+        margin: 0 !important
+        margin-bottom: 30px !important
+        img
+          width: calc(100% - 40px)
+          margin: 0 20px
+        &.active, &:hover
+          img
+            opacity: 0.6
+  h3
+    font-size: 38px
+    line-height: 26px
+    margin-bottom: 35px
+    color: $blue-light
+  p
+    opacity: 0.8
+    margin-bottom: 0
+  .offers-wave
+    bottom: -380px

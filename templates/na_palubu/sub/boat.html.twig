@@ -1,0 +1,54 @@
+<div class="col-lg-4 col-md-6">
+    <a href="{{ path('boatDetail', {id: boat.getId()}) }}" class="offer">
+        <div class="image">
+            <img src="{{ asset(boat.getMainImagePicture()) }}" class="img-fluid w-100 maskMilnik">
+            <div class="subinfo subinfo-blue">
+                <div class="text-center">
+                    <span>{{ boat.getRoomCount() }} kajuty</span>
+                    <span>{{ boat.getBedsCount() }} &nbsp;<i class="fa-solid fa-bed"></i></span>
+                </div>
+            </div>
+            {% set lastTerm = otr.getLastMinuteTermsByBoat(boat) %}
+            {% if lastTerm %}
+                {% set lastTerm = lastTerm[0] %}
+                <div class="subinfo subinfo-red">
+                    <div class="text-center">
+                        {% if lastTerm.isIsFirstMinute() %}
+                            <span>FIRST</span>
+                        {% else %}
+                            <span>LAST</span>
+                        {% endif %}
+                        <span>MINUTE</span>
+                        <span>{{ lastTerm.getDiscountRemainTimeText()|raw }}</span>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        <div class="desc">
+            <h4 class="h4-blue">{{ boat.getName() }}</h4>
+            <p>od {{ boat.getPrizeList().getPrizeFrom() }}</p>
+            <div class="row offer-infos">
+                <div class="col-6">
+                    {% if colour == 'white' %}
+                        <img src="{{ asset('images/icons/point-white.png') }}" class="img-fluid">
+                    {% else %}
+                        <img src="{{ asset('images/icons/point.png') }}" class="img-fluid">
+                    {% endif %}
+                    <span>Kotviště - {{ boat.getNaPalubuHarbour().getShortName() }}</span>
+                </div>
+                <div class="col-6 text-end">
+                    {% if colour == 'white' %}
+                        <img src="{{ asset('images/icons/cert-white.png') }}" class="img-fluid">
+                    {% else %}
+                        <img src="{{ asset('images/icons/cert.png') }}" class="img-fluid">
+                    {% endif %}
+                    {% if boat.getLicenceTypeId() == 1 %}
+                    <span>{{ 'napalubu.nolicence' | trans}}</span>
+                    {% else %}
+                        <span>{{ 'napalubu.vmp' | trans}}</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </a>
+</div>

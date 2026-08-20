@@ -1,0 +1,122 @@
+{% extends 'emails/base.html.twig' %}
+{% block title %}
+    PŘEDBĚŽNÁ REZERVACE {{ order.getOrderNumber() }}
+{% endblock %}
+{% block head %}
+    PŘEDBĚŽNÁ REZERVACE {{ order.getOrderNumber() }}
+{% endblock %}
+{% block body %}
+    <div class="section">
+        <p style="font-weight: bold;">Dobrý den,</p>
+        <p>Děkujeme, že jste si vybrali <span style="font-weight: bold;">Napalubu.eu</span> pro vaši příští plavbu! <span class="emoji">⛴️😊</span></p>
+        <p>V příloze tohoto e-mailu naleznete <span style="font-weight: bold;">zálohovou fakturu</span> na <span style="font-weight: bold;">{{ percentage }} %</span> celkové částky za pronájem lodě. Prosíme o úhradu této zálohy <span style="font-weight: bold;">nejpozději do {{ payBeforeDayCount }} dnů</span>, abychom pro vás mohli závazně rezervovat termín. Po připsání platby na náš účet bude vaše rezervace závazně potvrzena.</p>
+    </div>
+
+    <div class="section">
+        <h2>Důležitá upozornění <span class="emoji">🔑</span></h2>
+        <ul>
+            <li><span style="font-weight: bold;">Pozor na termín splatnosti!</span> Pokud platba neprojde včas, <span style="font-weight: bold;">rezervace se automaticky zruší</span> a váš termín se uvolní pro další zájemce.</li>
+            <li>Pro hladký průběh prosíme o dodržení termínů splatnosti. Děkujeme za pochopení! <span class="emoji">🙏</span></li>
+        </ul>
+    </div>
+
+    <hr>
+
+    <h2>Co udělat před provedením platby?</h2>
+    <div class="section">
+        <h3>Fakturační údaje, výběr typu plavidla a termín <span class="emoji">📝⛴️📅</span></h3>
+        <p>Podívejte se na soupis objednávky a ověřte, že všechny zadané údaje jsou správné. Pokud objevíte chybu, dejte nám vědět co nejdříve.</p>
+    </div>
+
+    <div class="section">
+        <h3>Předložení průkazu VMP při převzetí lodě <span class="emoji">📝✅</span></h3>
+        <p>Pokud jste si objednali loď s požadavkem na <span style="font-weight: bold;">průkaz VMP</span>, budete při převzetí plavidla vyzváni k jeho předložení. Zkontrolujte si prosím platnost průkazu, který vás opravňuje k vedení plavidla s neomezeným výkonem na vnitrozemských vodních cestách ČR.</p>
+        <p style="font-size: smaller;">Průkazy VMP musí být vydány podle <span style="font-weight: bold;">rezoluce č. 40 Evropské hospodářské komise OSN. </span><span style="font-weight: bold;">Platnost svého průkazu si můžete ověřit <a class="c25" href="https://www.google.com/url?q=https://chatgpt.com/c/674061f7-f318-8006-a065-756e5124b545?model%3Do1-preview&amp;sa=D&amp;source=editors&amp;ust=1734461407022424&amp;usg=AOvVaw1prPvIFhKPa2ZIntr3D19i">ZDE</a> </span>Průkazy vydané před <span style="font-weight: bold;">1. 1. 2015</span> a průkazy vydané rezidentům ČR v jiné zemi jsou na území ČR <span style="font-weight: bold;">neplatné!</span>❌</p>
+    </div>
+    <div class="section">
+        <h3>Sleva pro členy Kapitánského klubu ⚓</h3>
+        <p>Pokud jste členem našeho exkluzivního Kapitánského klubu a nebyla vám započtena sleva, dejte nám
+            prosím vědět <span style="font-weight: bold;">před uhrazením zálohové platby. </span>Změnám po uhrazení zálohy již nemůžeme vyhovět.❗
+            💸</p>
+    </div>
+    <div class="section">
+        <h3>Platba přes fond zaměstnavatele nebo firemní faktura💼</h3>
+        <p>Pokud si přejete platit přes fond zaměstnavatele nebo požadujete firemní fakturu, nahlaste nám tento
+            požadavek <span style="font-weight: bold;">již nyní . </span>Změnám po uhrazení zálohy již nemůžeme vyhovět.❗💸</p>
+    </div>
+    <div class="section">
+        <h3>Nejčastější dotazy❓</h3>
+        <p>Na co se nejčastěji ptáte? Odpovědi najdete <span style="font-weight: bold;"><a href="{{ url('goodToKnow') }}">ZDE</a> .</span></p>
+    </div>
+    <div class="section">
+        <h3>📬 Sledujte naše e-maily</h3>
+        <p>Budeme vás průběžně informovat o dalších krocích, abyste si mohli plavbu užít bez starostí.</p>
+    </div>
+    <hr/>
+    <h3 class="mt-5">Soupis objednávky {{ order.getOrderNumber() }}</h3>
+    <div class="cart-item">
+        <div class="image">
+            <div class="image">
+                <img class="bg" src="{{absolute_url(asset(order.getTerm().getBoat().getMainImagePicture()))}}" />
+            </div>
+        </div>
+        <div class="name">
+            <h3>{{ order.getTerm().getBoat().getName() }}</h3>
+            <p>Termín: {{ order.getTerm().getDateFrom().format('j.') }} - {{ order.getTerm().getDateTo().format('j.n.Y') }}</p>
+        </div>
+        <div class="price text-end">
+            <span class="price-number">{{ order.getTerm().getPrize()|number_format(0, ',', ' ') }} Kč</span>
+        </div>
+    </div>
+    {% if order.getRelation().getUserDiscount().getValue() > 0 %}
+        <div class="cart-item">
+            <div class="image">
+                <div class="image">
+
+                </div>
+            </div>
+            <div class="name">
+                <h3>{{ order.getRelation().getUserDiscount().getName() }}</h3>
+                <p>Sleva {{ order.getRelation().getUserDiscount().getValue() }} % </p>
+            </div>
+            <div class="price text-end">
+                <span class="price-number">- {{ order.getRelation().getUserDiscount().getDiscountPrize(order.getTerm().getPrize())| number_format(0, ',', ' ') }} Kč</span>
+            </div>
+        </div>
+    {% endif %}
+    <h3 class="mt-4">Doplňkové služby</h3>
+    {% for item in order.getAdditionalServices() %}
+        <div class="cart-item">
+            <div class="image">
+                <div class="image">
+                    <img class="bg" src="{{absolute_url(asset(item.getPhoto()))}}" />
+                </div>
+            </div>
+            <div class="name">
+                <h3>{{ item.getName() }}</h3>
+                <p>{{ item.getPrize()|number_format(0, ',', ' ') }} Kč{% if item.getPerDay() %} / den{% endif %}</p>
+            </div>
+            <div class="price text-end">
+                <span class="price-number">{{ item.getTotalPrize(order.getTerm().getTotalDays())|number_format(0, ',', ' ') }} Kč</span>
+            </div>
+        </div>
+    {% endfor %}
+    <div class="cart-bottom">
+        <div class="row">
+            <div class="col-6">
+                <p class="text-white">Celkem</p>
+            </div>
+            <div class="col-6 text-end">
+                <p>{{ order.getPrize() | number_format(0, ',', ' ') }} Kč</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-4"></div>
+            <div class="col-4 mt-4">
+                <h3>QR platba</h3>
+                <img src="{{ orderFact.getDepositInvoiceQRAsURL()}}" />
+            </div>
+            <div class="col-4"></div>
+        </div>
+    </div>
+{% endblock %}

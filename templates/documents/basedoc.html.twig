@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% set menuItemActivatedIndex = '0' %}
+{% block paralax %}
+        {% block navbar %}
+            {% if useNavbar is not defined or useNavbar %}
+            {% include 'na_palubu/navbar.html.twig' %}
+            {% endif %}
+        {% endblock %}    
+{% endblock %}
+{% block body %}
+    <div class="bg-blue documents">
+        <div class="contact">
+            <div class="contact-form documents" id="contactForm">
+                <div class="container">
+                    <div class="contact-form-box">
+                        <div class="form">
+                            {% block documentContent %}
+                            {% endblock %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

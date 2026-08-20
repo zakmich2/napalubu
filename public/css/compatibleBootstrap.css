@@ -1,0 +1,82 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Jednoduchý grid system */
+.row {
+  display: block;
+  margin: 0 -15px;
+}
+
+.row:after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+[class*='col-'] {
+  float: left;
+  padding: 0 15px;
+}
+
+.col-12 { width: 100%; }
+.col-9 { width: 75%; }
+.col-6 { width: 50%; }
+.col-4 { width: 33.33333333%; }
+.col-3 { width: 25%; }
+
+/* Pro pět stejných sloupců */
+.col {
+  float: left;
+  width: 20%;
+  padding: 0 15px;
+}
+
+/* Typography */
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  color: #212529;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+th, td {
+  padding: 0.75rem;
+  border: 1px solid #dee2e6;
+}
+
+/* Utilities */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-left { text-align: left; }
+
+.img-fluid {
+  max-width: 100%;
+  height: auto;
+}

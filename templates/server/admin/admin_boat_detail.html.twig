@@ -1,0 +1,229 @@
+{% extends 'admin/admin_layout.html.twig' %}
+{% block title %}
+    <title>NaPalubu Admin - Detail lodi {{ boat.getName() }} č. {{ boat.getId() }}</title>
+{% endblock %}
+{% block adminContent %}
+    <div class="container">
+        <div class="row">
+            <div class="card">
+                <div class="card-header border-bottom">
+                    <ul class="nav nav-tabs card-header-tabs" id="cardTab" role="tablist">
+                        <li class="nav-item"><a class="nav-link {% if activatedTab == 1 %}active{% endif %}" href="{{ path('admin_boat_detail', {'id': boat.getId(), 'tabId': 1}) }}">Home</a></li>
+                        <li class="nav-item"><a class="nav-link {% if activatedTab == 9 %}active{% endif %}" href="{{ path('admin_boat_detail', {'id': boat.getId(), 'tabId': 9}) }}">Technické parametry</a></li>
+                        <li class="nav-item"><a class="nav-link {% if activatedTab == 2 %}active{% endif %}" href="{{ path('admin_boat_detail', {'id': boat.getId(), 'tabId': 2}) }}">Fotky</a></li>
+                        <li class="nav-item"><a class="nav-link {% if activatedTab == 3 %}active{% endif %}" href="{{ path('admin_boat_detail', {'id': boat.getId(), 'tabId': 3}) }}">Vybavení lodi</a></li>
+                        <li class="nav-item"><a class="nav-link {% if activatedTab == 4 %}active{% endif %}" href="{{ path('admin_boat_detail', {'id': boat.getId(), 'tabId': 4}) }}">Kuchyňské vybavení lodi</a></li>
+                        <li class="nav-item"><a class="nav-link {% if activatedTab == 5 %}active{% endif %}" href="{{ path('admin_boat_detail', {'id': boat.getId(), 'tabId': 5}) }}">Popis plavidla</a></li>
+                        <li class="nav-item"><a class="nav-link {% if activatedTab == 6 %}active{% endif %}" href="{{ path('admin_boat_detail', {'id': boat.getId(), 'tabId': 6}) }}">Ceník</a></li>
+                        <li class="nav-item"><a class="nav-link {% if activatedTab == 7 %}active{% endif %}" href="{{ path('admin_boat_detail', {'id': boat.getId(), 'tabId': 7}) }}">Termíny</a></li>
+                        <li class="nav-item"><a class="nav-link {% if activatedTab == 8 %}active{% endif %}" href="{{ path('admin_boat_detail', {'id': boat.getId(), 'tabId': 8}) }}">Objednávky</a></li>
+                        <li class="nav-item"><a class="nav-link {% if activatedTab == 10 %}active{% endif %}" href="{{ path('admin_boat_detail', {'id': boat.getId(), 'tabId': 10}) }}">Doplňkové služby</a></li>
+                    </ul>
+                </div>
+                <div class="card-body">
+                    <div class="tab-content">
+                        <div id="home" class="tab-pane fade {% if activatedTab == 1 %}active show{% endif %}">
+                            <div class="col">
+                                {% include 'admin/admin_boat_form.html.twig' %}
+                            </div>
+                        </div>
+                        <div id="photos" class="tab-pane fade {% if activatedTab == 2 %}active show{% endif %}">
+                            <h3>Fotky</h3>
+                            <div class="row">
+                                {% for img in boatImages %}
+                                    <div class="col">
+                                        <div class="icon-container100"><img src="{{ asset(img.getFilePath()) }}" width="100" /><img class="rightBottom" src="{{ asset('images/redcross32.png') }}" onclick="DeleteItem('{{ path('admin_delete_boat_photo', {'hash': img.getHash() , 'boatId' : boat.id}) }}', '{{ img.getHash() }}');"></i></div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            <div class="row">
+                                {{ form_start(imagesForm) }}
+                                {{ form_end(imagesForm) }}
+                            </div>
+                        </div>
+                        <div id="boatEquipment" class="tab-pane fade {% if activatedTab == 3 %}active show{% endif %}">
+                            <h3>Vybavení lodi</h3>
+                            <div class="col">
+                                {% include 'admin/admin_boat_equipment_form.html.twig' with {'showEquipmentName': false} %}
+                            </div>
+                            {% for equip in boatEquips %}
+                                <div class="row">
+                                    <div class="col-6">
+                                        {{ equip.getEquipmentItem() }}
+                                    </div>
+                                    <div class="col">
+                                        <a class="ml-2" href="javascript:void(0)" onclick="DeleteItem('{{ path('admin_delete_boat_equipment', {'id': equip.id, 'boatId' : boat.id}) | escape('js') }}', {{ equip.id }});"><i class="fas fa-fw fa-trash"></i></a>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div id="kitchenEquipment" class="tab-pane fade {% if activatedTab == 4 %}active show{% endif %}">
+                            <h3>Kuchyňské vybavení lodi</h3>
+                            <div class="col">
+                                {% include 'admin/admin_boat_equipment_form.html.twig' with {'showEquipmentName': false, 'boatEquipForm': kitchenEquipForm} %}
+                            </div>
+                            {% for equip in kitchenEquips %}
+                                <div class="row">
+                                    <div class="col-6">
+                                        {{ equip.getEquipmentItem() }}
+                                    </div>
+                                    <div class="col">
+                                        <a class="ml-2" href="javascript:void(0)" onclick="DeleteItem('{{ path('admin_delete_boat_equipment', {'id': equip.id, 'boatId' : boat.id}) | escape('js') }}', {{ equip.id }});"><i class="fas fa-fw fa-trash"></i></a>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div id="boatDesc" class="tab-pane fade {% if activatedTab == 5 %}active show{% endif %}">
+                            <h3>Popis plavidla</h3>
+                            <div class="col">
+                                {% include 'admin/admin_boat_equipment_form.html.twig' with {'showEquipmentName': false, 'boatEquipForm': boatDescriptionForm} %}
+                            </div>
+                            {% for equip in boatDescriptions %}
+                                <div class="row">
+                                    <div class="col-6">
+                                        {{ equip.getEquipmentItem() }}
+                                    </div>
+                                    <div class="col">
+                                        <a class="ml-2" href="javascript:void(0)" onclick="DeleteItem('{{ path('admin_delete_boat_equipment', {'id': equip.id, 'boatId' : boat.id}) | escape('js') }}', {{ equip.id }});"><i class="fas fa-fw fa-trash"></i></a>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div id="prizeList" class="tab-pane fade {% if activatedTab == 6 %}active show{% endif %}">
+                            <h3>Ceník</h3>
+                            {% include 'admin/admin_boat_prizelist_form.html.twig' %}
+                        </div>
+                        <div id="termines" class="tab-pane fade {% if activatedTab == 7 %}active show{% endif %}">
+                            <h3>Termíny</h3>
+                            {{ form_start(termForm) }}
+                            <div class="row">
+                                <div class="col">{{ form_row(termForm.dateFrom) }}</div><div class="col">{{ form_row(termForm.dateTo) }}</div>
+                            </div>
+                            <div class="row">
+                                <div class="col">{{ form_row(termForm.description) }}</div><div class="col">{{ form_row(termForm.prize) }}</div>
+                            </div>
+                            {{ form_end(termForm) }}
+                            <div class="row"><div class="col-md-2 thead-dark">Název</div><div class="col-md-2 thead-dark">Začátek</div><div class="col-md-2 thead-dark">Konec</div><div class="col-md-2 text-end thead-dark">Cena</div><div class="col-md-3 text-left">Last minute sleva</div><div class="col-md-1 text-center"></div></div>
+                                {% for term in terms %}
+                                <div class="row {{ loop.index0 is odd ? 'bg-light' : 'even' }}">
+                                    <div class="col-md-2">
+                                        {{ term.getDescription() }}
+                                    </div>
+                                    <div class="col-md-2">
+                                        {{ term.getDateFrom().format('d.m.Y') }}
+                                    </div>
+                                    <div class="col-md-2">
+                                        {{ term.getDateTo().format('d.m.Y') }}
+                                    </div>
+                                    <div class="col-md-2">
+                                        {% if term.isLastOrFirstMinute() %}<span style="text-decoration: line-through;">{%endif%}{{ term.getPrize() }}{% if term.isLastOrFirstMinute() %}</span><span class="ml-3">{{ term.getPrize(true) }}</span>{%endif%}
+                                    </div>
+                                        <div class="col-md-3" id="{{ term.getId() }}_percentCol">{% if term.isLastOrFirstMinute() %}{{ term.percentDiscount }}%{% else %}<input type="text" size="4" name="percentVal_{{ term.getId() }}" id="percentVal_{{ term.getId() }}" /> <a href="javascript:void(0);" class="btn btn-sm btn-primary" onclick="updateRowWithInputValue({{ term.getId() }});"><i class="fas fa-fw fa-save"></i>Ulozit</a>{% endif %}</div>
+                                        <div class="col-md-1">
+                                        <a class="ml-2" href="javascript:void(0)" onclick="DeleteItem('{{ path('admin_delete_boat_term', {'id': term.id, 'boatId' : boat.id}) | escape('js') }}', {{ term.id }});"><i class="fas fa-fw fa-trash"></i></a>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div id="orders" class="tab-pane fade {% if activatedTab == 8 %}active show{% endif %}">
+                            <h3>Objednávky</h3>
+                            <p>Tady budou zobrazeny objednávky lodě.</p>
+                        </div>
+                        <div id="technicalEquipment" class="tab-pane fade {% if activatedTab == 9 %}active show{% endif %}">
+                            <h3>Technické parametry</h3>
+                            <div class="col">
+                                {% include 'admin/admin_boat_equipment_form.html.twig' with {'showEquipmentName': true, 'boatEquipForm': techEquipForm} %}
+                            </div>
+                            {% for equip in technicalEquips %}
+                                <div class="row">
+                                    <div class="col">
+                                        {{ equip.getEquipmentName() }}
+                                    </div>
+                                    <div class="col-6">
+                                        {{ equip.getEquipmentItem() }}
+                                    </div>
+                                    <div class="col">
+                                        <a class="ml-2" href="javascript:void(0)" onclick="DeleteItem('{{ path('admin_delete_boat_equipment', {'id': equip.id, 'boatId' : boat.id}) | escape('js') }}', {{ equip.id }});"><i class="fas fa-fw fa-trash"></i></a>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div id="orders" class="tab-pane fade {% if activatedTab == 10 %}active show{% endif %}">
+                            {{ form_start(addServicesForm) }}
+                            {{ form_end(addServicesForm) }}
+                            <h3>Nastavené doplňkové služby u lodi {{ boat.getName() }}</h3>
+                            <div class="row">
+                                {% for addServ in addServices %}
+                                    <div class="col">
+                                        {{ addServ.name }}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        /**
+         * Odešle AJAXem hodnotu z inputu a aktualizuje HTML cílového elementu.
+         *
+         * @param {string} inputId - ID input elementu, ze kterého se vezme hodnota.
+         * @param {string} targetRowId - ID elementu (např. divu nebo řádku tabulky), jehož HTML obsah se nahradí.
+         * @param {string} url - URL, kam se pošle AJAX požadavek (např. '/admin/update-item').
+         * @param {string} method - HTTP metoda (GET, POST, PUT, DELETE), výchozí je 'POST'.
+         */
+        function updateRowWithInputValue(id) {
+            var inputId = 'percentVal_' + id;
+            var targetRowId = id + '_percentCol';
+            const inputElement = document.getElementById(inputId);
+            const targetRowElement = document.getElementById(targetRowId);
+
+            if (!inputElement) {
+                console.error(`Chyba: Input element s ID '${inputId}' nebyl nalezen.`);
+                return;
+            }
+
+            if (!targetRowElement) {
+                console.error(`Chyba: Cílový element s ID '${targetRowId}' nebyl nalezen.`);
+                return;
+            }
+
+            const valueToSend = inputElement.value;
+
+            // Příprava dat pro odeslání. Pro jednoduchost posíláme jako FormData.
+            // Můžete poslat i jako JSON, pokud váš backend očekává JSON:
+            // const data = { value: valueToSend };
+            // headers: { 'Content-Type': 'application/json' },
+            // body: JSON.stringify(data),
+            const formData = new FormData();
+            formData.append('percentValue', valueToSend); // 'value' je název, pod kterým data přijme váš Symfony kontroler
+            formData.append('termId', id);
+
+            fetch('/admin/lastminute/add', {
+                method: 'POST',
+                body: formData, // Použijte formData pro 'multipart/form-data'
+            })
+                    .then(response => {
+                        if (!response.ok) {
+                            // Pokud je odpověď chybová (např. 404, 500)
+                            throw new Error(`HTTP chyba! Status: ${response.status}`);
+                        }
+                        return response.text(); // Získáme odpověď jako čistý text (HTML)
+                    })
+                    .then(htmlContent => {
+                        jsonResult = JSON.parse(htmlContent);
+                        if (jsonResult.status) {
+                            location.reload();
+                        } else {
+                            alert('Nepodařilo se nastavit last minute slevu.');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Došlo k chybě při AJAX požadavku:', error);
+                        alert('Při aktualizaci došlo k chybě: ' + error.message);
+                    });
+        }
+    </script>
+{% endblock %}

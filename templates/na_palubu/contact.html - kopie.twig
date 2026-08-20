@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Kontakt{% endblock %}
+
+{% block paralax %}
+    {% block navbar %}
+        {% include 'na_palubu/navbar.html.twig' %}
+    {% endblock %}
+{% endblock %}
+
+{% block body %}
+
+    <div class="container">
+        <div class="row">
+            <div class="col-6">
+                <img src="{{ asset('photo/PavelKamila.jpg') }}" class="contact_foto">
+            </div>
+            <div class="col-6">
+                <div id="contact_text">
+                    <h2 class="white">Rezervace a péče o zákazníky</h2>
+                    <p>PAVEL & KAMILA VOKROUHLÍKOVI</p>
+                    <p> <img src="{{ asset('photo/ikona.svg') }}" class="ikona"> <span class="number">+420 608 266 677</span><img src="{{ asset('photo/mail.svg') }}" class="mail"></p>
+                    <p id="contact_h3">Kontaktujte nás prosím v této době</p>
+                    <div class="container">
+                        <div class="row contactTimes">
+                            <div class="col">
+                                MIMO SEZÓNU (říjen – duben)
+                                <span class="openTimes">PO – PÁ  9:00 – 17:00hod</span>
+                            </div>
+                            <div class="col">
+                                V SEZÓNĚ (květen – září)
+                                <span class="openTimes">PO – NE 10:00 – 19:00hod</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="socialIcon"><a href="https://www.youtube.com/@napalubu"><img src="{{ asset('photo/youtube.svg') }}"></a></span>
+                        <span class="socialIcon"><a href="https://www.instagram.com/pujcovna_lodi_napalubu"><img src="{{ asset('photo/instagram.svg') }}"></a></span>
+                        <span class="socialIcon"><a href="https://www.facebook.com/profile.php?id=100063579310520"><img src="{{ asset('photo/facebook.svg') }}"></a></span>
+                        <div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-4"><img src="{{ asset('photo/ilustrace-lahve.png') }}"/></div>
+            <div class="col-8">
+                <h2 class="white">Pokud chcete dostávat novinky od kapitána, zadejte svůj e-mail</h2>
+                <div class="accountValue">
+                    <div class="acountDetailTitle">Email</div>
+                    <div class="accountDetailValue"><input type="text" id="form_Name" name="form[email]" required="required" value=""></div>
+                </div>
+                <span class="rectangleButton">PŘIHLÁSIT</span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-10 offset-1" id="contactForm">
+                {{ form_start(contactForm) }}
+                <h3 class="h3BlueCenter">Kontaktujte nás</h3>
+                <div><div class="contactFormInput">{{ form_widget(contactForm.Name) }}</div></div>
+                <div><span class="contactFormInput halfInput">{{ form_widget(contactForm.Phone) }}</span><span class="contactFormInput halfInput">{{ form_widget(contactForm.Email) }}</span></div>
+                <div class="contactFormInput">{{ form_widget(contactForm.Message) }}</div>
+                <div>
+                    {{ form_row(contactForm.submit, { 'label': 'ODESLAT ZPRÁVU', 'attr': {'class': 'rectangleButton'} }) }}
+                </div>
+                {{ form_end(contactForm) }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="360"
+   height="487"
+   viewBox="0 0 360 487"
+   version="1.1"
+   id="svg1070"
+   sodipodi:docname="maskaMilnik90.svg"
+   inkscape:version="1.2.1 (9c6d41e410, 2022-07-14)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <sodipodi:namedview
+     id="namedview1072"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="2.2611111"
+     inkscape:cx="244.12776"
+     inkscape:cy="103.26781"
+     inkscape:window-width="1920"
+     inkscape:window-height="1001"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1070" />
+  <title
+     id="title1057">aktualita-Mask</title>
+  <defs
+     id="defs1060">
+    <path
+       d="m 222.99295,422.63691 c 39.69431,0 120.20736,-13.17844 151.77076,-48.81765 15.20075,-17.16363 25.37439,-47.32994 33.05801,-68.9956 19.49598,-54.97322 14.14238,-120.89857 14.14238,-177.74019 0,-125.7600477 -68.36413,-188.717494 -175.68021,-188.717494 -16.89701,0 -31.65131,-0.0307 -77.75779,-0.635645 C 122.41963,-62.87461 105.21383,-69.116953 87.413365,-48.28809 44.750968,1.6324736 71.558465,281.86245 75.970209,305.06454 94.911405,404.6794 135.95059,422.63691 222.99295,422.63691 Z"
+       id="path-1" />
+  </defs>
+  <g
+     id="Page-1"
+     stroke="none"
+     stroke-width="1"
+     fill="none"
+     fill-rule="evenodd"
+     transform="matrix(0,-1,-1,0,358.98685,486.98685)">
+    <g
+       id="aktualita_grafika"
+       transform="translate(-744,-2839)">
+      <g
+         id="další-aktuality"
+         transform="translate(0,2523)">
+        <g
+           id="foto"
+           transform="translate(744.17905,316.17089)">
+          <mask
+             id="mask-2"
+             fill="#ffffff">
+            <use
+               xlink:href="#path-1"
+               id="use1062" />
+          </mask>
+          <use
+             id="aktualita-Mask"
+             fill="#d8d8d8"
+             transform="rotate(-90,243.12327,179.51364)"
+             xlink:href="#path-1" />
+        </g>
+      </g>
+    </g>
+  </g>
+  <metadata
+     id="metadata1245">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>aktualita-Mask</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg>

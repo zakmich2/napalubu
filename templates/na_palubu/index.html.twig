@@ -1,0 +1,243 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pronájem lodí Vltava, Slapy & Orlík | Půjčovna lodí Napalubu.eu{% endblock %}
+
+{% block body %}
+    <div class="slider">
+        <div class="image">
+            <div class="bg" style="background-image: url('images/slider/slide1.png')"></div>
+        </div>
+        <div class="container">
+            <div class="content">
+                <h1 class="h1-center h1-white">Staňte se kapitánem své dovolené a naskočte na palubu!</h1>
+                <p class="support-text">Půjčovna sportovních a obytných lodí na Vltavě, Slapech a Orlíku. Kapitánské kurzy a zkoušky VMP v Praze.</p>
+            </div>
+        </div>
+        <div class="slider-divider"></div>
+        <div class="slider-button">
+            <a href="{{ path('boatRent') }}" class="btn-my btn-my-red lh-60 w-250">Pronajmout loď</a>
+        </div>
+        <div class="slider-wave">
+            <img src="{{ asset('images/content/vlna.png') }}" class="img-fluid">
+        </div>
+    </div>
+    <div class="wrapper-blue">
+        <div class="base-informations">
+            <div class="container container-left">
+                <div class="row align-items-center base-informations-1">
+                    <div class="col-lg-7 order-2 order-lg-1">
+                        <img src="{{ asset('images/content/image1.png') }}" class="img-fluid">
+                    </div>
+                    <div class="col-lg-5 order-1 order-lg-2">
+                        <h2 class="h2-white"><span>Pronajměte si obytnou motorovou loď na Vltavě i&nbsp;bez  kapitánského průkazu!</span><img src="images/content/line.png"></h2>
+                        <p>Nemáte průkaz VMP? Žádný problém – s námi můžete vyplout i bez něj! <br> 🪪 Máte průkaz VMP? Skvěle! U nás si můžete pronajmout i sportovní lodě, které vyžadují více zkušeností. <br> Díky zaškolení od našeho zkušeného týmu rychle získáte jistotu za kormidlem a můžete vyrazit za nezapomenutelnými zážitky. Dobrodružství na palubě našich lodí už čeká, stačí se jen odrazit od břehu!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="container container-right">
+                <div class="row base-informations-2">
+                    <div class="col-lg-5">
+                        <h2 class="h2-white"><span>Naše flotila!</span><img src="images/content/line.png"></h2>
+                        <p>Každá z našich deseti lodí vám připraví nezapomenutelný zážitek. Ať už toužíte po dobrodružství, adrenalinových sportovních chvílích nebo klidném odpočinku, naše flotila splní vaše očekávání. Nezmeškejte příležitost vyrazit na vodu. Vyberte si svou vysněnou loď a zarezervujte si termín ještě dnes!</p>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="base-informations-images">
+                            <img src="{{ asset('images/content/image2.png') }}" class="img-fluid image1">
+                            <img src="{{ asset('images/content/image3.png') }}" class="img-fluid image2">
+                            <img src="{{ asset('images/content/image4.png') }}" class="img-fluid image3">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="base-informations-3">
+                    <p>Záleží nám na vaší dovolené!
+Chceme, abyste si ji užili naplno a načerpali novou energii. Proto pro vás připravujeme spolehlivé lodě a v přátelské atmosféře vás naučíme je ovládat bez stresu. Pak už stačí jen vyrazit na vodu, objevovat malebné scenérie a nechat se unášet proudem nezapomenutelných zážitků!</p>
+                </div>
+            </div>
+        </div>
+        <div class="base-informations-divider"></div>
+    </div>
+    <div class="offers">
+        <img src="images/content/circle-wave.svg" class="offers-circle">
+        <div class="container position-relative">
+            <h2 class="h2-blue text-center">Nabídka lodí, kapitánských kurzů a plaveb</h2>
+            <!--<div class="tab-menu top-menu top-menu-blue">
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <a href="#" class="nav-link active" aria-selected="true">
+                            Lodě bez průkazu
+                            <img src="images/content/line.png" class="nav-link-image">
+                        </a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a href="#" class="nav-link">
+                            Lodě s průkazem (VMP)
+                            <img src="images/content/line.png" class="nav-link-image">
+                        </a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a href="#" class="nav-link">
+                            Plavba s kapitánem
+                            <img src="images/content/line.png" class="nav-link-image">
+                        </a>
+                    </li>
+                </ul>
+            </div>-->
+            <div class="text-center">
+                <h3 class="h3-blue d-inline-block"><span>Lodě bez průkazu</span><img src="images/content/line.png"></h3>
+            </div>
+            <div class="row">
+                {% for boat in noVmpBoats %}
+                    {% include 'na_palubu/sub/boat.html.twig' with {'colour': 'red'} %}
+                {% endfor %}                
+            </div>
+            <div class="text-center">
+                <h3 class="h3-blue d-inline-block"><span>Lodě s průkazem VMP</span><img src="images/content/line.png"></h3>
+            </div>
+            <div class="row">
+                {% for boat in vmpBoats %}
+                    {% include 'na_palubu/sub/boat.html.twig' with {'colour': 'red'} %}
+                {% endfor %}
+            </div>
+            <div class="text-center">
+                <h3 class="h3-blue d-inline-block"><span>Kapitánské kurzy a plavby</span><img src="images/content/line.png"></h3>
+            </div>
+            <div class="row line-none">
+                {% for item in courses %}
+                    {% include 'na_palubu/sub/course.html.twig' with {'colour': 'red'} %}
+                {% endfor %}
+            </div>
+            <div class="offers-wave">
+                <img src="images/content/vlna.png" class="img-fluid">
+            </div>
+        </div>
+        <div class="slider-divider"></div>
+    </div>
+    <div class="visions">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-4 col-lg-6 col-md-6">
+                    <h2 class="h2-white">Naše vize a hodnoty</h2>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 text-center">
+                    <div class="visions-box">
+                        <h3>Profesionální přístup</h3>
+                        <p>Díky nasbíraným zkušenostem v průběhu posledních 17 let se nám podařilo pochopit vaše potřeby a současně poznat možnosti lodního světa. Tyto zkušenosti se nám daří zúročit v profesionálním přístupu k Vám.</p>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 text-center">
+                    <div class="visions-box">
+                        <h3>Spolehlivost</h3>
+                        <p>Spolehlivost pro nás znamená nejen dodržet dojednané závazky vůči vám, ale také mít spolehlivé a funkční lodě. Pokud i přes veškerou snahu dojde k jakékoliv technické závadě, zajišťujeme non-stop technickou podporu, která se snaží bezodkladně problém řešit.</p>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 text-center">
+                    <div class="visions-box">
+                        <h3>Zaškolení</h3>
+                        <p>Vnímáme  vaše časté obavy z řízení lodi, se kterou nemáte předchozí zkušenosti. Jako jedni z mála si dáváme opravdu záležet na důkladném proškolení nezkušené posádky.</p>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 text-center">
+                    <div class="visions-box">
+                        <h3>Klidné prostředí</h3>
+                        <p>Víme, že od dovolené očekáváte především klid a odpočinek bez stresu. Domovská marina leží v klidném prostředí v Lesním tábořišti Nebřich, kde najdete potřebné zázemí a klid, pokud si netroufáte vyrazit dál do neznáma.</p>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 text-center">
+                    <div class="visions-box">
+                        <h3>Přátelská atmosféra</h3>
+                        <p>K dovolené patří uvolněná přátelská atmosféra a k dovolené na vodě dvojnásob. Přejeme si, abyste se u nás cítili příjemně hned od prvních okamžiků, proto volíme neformální přístup a rádi si s vámi potykáme hned v úvodu...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="base-informations-divider"></div>
+        <a href="{{ path('aboutUs') }}" class="btn-my btn-my-red lh-60 visions-button">Přečíst si o nás víc</a>
+    </div>
+    <div class="howtorent">
+        <div class="container container-left">
+            <div class="row">
+                <div class="col-lg-7">
+                    <img src="images/content/image5.png" class="img-fluid">
+                </div>
+                <div class="col-lg-5">
+                    <h2 class="h2-blue">Jak si pronajmout naší loď ?</h2>
+                    <div class="howtorent-box">
+                        <h4 class="h4-blue"><span>1.</span>Vyberte si loď</h4>
+                        <div class="howtorent-desc right-line">
+                            <p>Prohlédněte si jednotlivé typy lodí a jejich interiéry. Některé lodě můžete řídit i bez kapitánských zkoušek, pro rychlé lodě je potřeba mít platný průkaz VMP skupiny M.</p>
+                        </div>
+                        <h4 class="h4-blue"><span>2.</span>Vyberte si termín</h4>
+                        <div class="howtorent-desc right-line">
+                            <p>Najděte volný termín ve vašem i našem kalendáři a vyberte si jej podle předem stanovených turnusů u každé lodě.</p>
+                        </div>
+                        <h4 class="h4-blue"><span>3.</span>Proveďte online rezervaci</h4>
+                        <div class="howtorent-desc">
+                            <p>Vyplňte jednoduchý formulář s potřebnými údaji a odešlete objednávku. Veškeré informace vám přijdou na e-mail.</p>
+                        </div>
+                        <a href="{{ path('boatRent') }}" class="btn-my btn-my-red lh-60 w-250">Pronajmout loď</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="preview">
+        <img src="images/content/preview-blue.png" class="preview-blue">
+        <div class="container container-right">
+            <div class="row">
+                <div class="col-xl-6">
+                    <h2 class="h2-blue">Co o nás říkají zákazníci?</h2>
+                </div>
+                <div class="col-xl-6">
+                    <img src="images/content/quotes.png" class="img-fluid preview-quotes">
+                    <div class="position-relative">
+                        <div class="preview-slider">
+                            <div class="preview-slider-item">
+                                <p>Super půjčovna, příjemný personál, který vás zaškolí, není se čeho bát. Vše vysvětlí, taková škola hrou. Pak si můžete s klidem užít báječnou plavbu. Vřele do toho.</p>
+                                <span class="name">Martin Kačer</span>
+                            </div>
+                            <div class="preview-slider-item">
+                                <p>Při předávání i při vrácení lodě profesionální a zároveň přátelský přístup bez jakýchkoliv dodatečných kliček. Poskytnutí cenných rad pro bezpečnou a pohodovou plavbu. Na lodi vše, během plavby, fungovalo.</p>
+                                <span class="name">Daniel Vlk</span>
+                            </div>
+                            <div class="preview-slider-item">
+                                <p>Jezdíme sem každý rok. Letos to bylo potřetí a jako vždy vše super. Doporučuji!!</p>
+                                <span class="name">Martin Salfický</span>
+                            </div>
+                            <div class="preview-slider-item">
+                                <p>Půjčili jsme si na tři dny loď Cobra 👍Úžasná,rychlá a krásná loď …A Roman??? je člověk na správném místě,dělá tuto práci s láskou …Všem vřele doporučuji …</p>
+                                <span class="name">Tomáš Chroust</span>
+                            </div>
+                            <div class="preview-slider-item">
+                                <p>Krásný místo a skvělá půjčovna!!! … děti nadšený! Díky moc, H. 👌🛝🛟⚓️🛥️🚤🌞👙🤩</p>
+                                <span class="name">Hana Zenkl</span>
+                            </div>
+                        </div>
+                        <div class="preview-arrow preview-arrow-left">
+                            <img src="images/icons/left.svg">
+                        </div>
+                        <div class="preview-arrow preview-arrow-right">
+                            <img src="images/icons/right.svg">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="asking">
+        <div class="container position-relative">
+            <img src="images/content/vlna.png" class="img-fluid asking-wave">
+            <div class="row align-items-center">
+                <div class="col-xl-8 text-center text-xl-start">
+                    <h2 class="h2-white">Chcete se nejdříve na&nbsp;něco zeptat?</h2>
+                    <p>Rádi vám poradíme a s výběrem pomůžeme.</p>
+                </div>
+                <div class="col-xl-4 text-center text-xl-end">
+                    <a href="{{ path('contact') }}" class="btn-my btn-my-red lh-60">Kontaktujte nás</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{ popupObj|raw }}
+{% endblock %}

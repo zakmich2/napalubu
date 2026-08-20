@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="28px" height="30px" viewBox="0 0 28 30" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>pin</title>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="trasa" transform="translate(-782.000000, -4433.000000)" fill="#900000">
+            <g id="labe" transform="translate(-268.000000, 2680.000000)">
+                <g id="rozpis-trasy" transform="translate(388.500000, 389.000000)">
+                    <g id="Group-5" transform="translate(661.500000, 53.000000)">
+                        <path d="M27.5359679,1322.75799 C27.5359679,1329.25163 16.9571268,1340.72633 13.7676062,1340.72633 C10.0264745,1340.72633 0,1329.25163 0,1322.75799 C0,1316.26435 6.16368625,1311 13.7676062,1311 C21.3715261,1311 27.5359679,1316.26435 27.5359679,1322.75799 Z" id="pin"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

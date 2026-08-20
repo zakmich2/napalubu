@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Základní pravidla plavebního provozu{% endblock %}
+
+{% block paralax %}
+    {% block navbar %}
+        {% include 'na_palubu/navbar.html.twig' %}
+    {% endblock %}
+{% endblock %}
+
+{% block body %}
+    <div class="bg-blue">
+        <div class="contact">
+            <h2 class="h2-white text-center">Základní pravidla plavebního provozu</h2>
+            <div class="container accordion-body">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <p>
+                            Vést malé plavidlo podléhající evidenci podle zákona o vnitrozemské plavbě, které není plavidlem podle <a href="https://www.aspi.cz/products/lawText/1/43003/1/ASPI%253A/114/1995%20Sb.%252324a.1">§ 24a odst. 1</a>, nebo rekreační plavidlo, které není malým plavidlem, může pouze osoba, jíž k tomu bylo uděleno oprávnění; to neplatí pro vedení plavidla
+                        </p>
+                        <p>
+                            1. během akce povolené plavebním úřadem na sledované vodní cestě ve vyznačené části této vodní cesty,
+                        </p>
+                        <p>
+                            2. během provádění zkoušky z praktických dovedností potřebných k vedení tohoto plavidla, nebo
+                        </p>
+                        <p>
+                            3. osobou, která dosáhla věku 18 let, jde-li o malé plavidlo s vlastním strojním pohonem schopné plout pouze rychlostí nepřesahující 15 km/h, při které vztlak plavidla tvoří zejména hydrostatické síly a vliv hydrodynamických sil vyvolaných rychlostí pohybu plavidla je zanedbatelný,
+                        </p>
+                        <ul>
+                            <li>
+                                plující na vodní cestě dopravně významné využívané uvedené v <a href="https://www.aspi.cz/products/lawText/1/43003/1/ASPI%253A/114/1995%20Sb.%2523P%25F8%25EDl/.2">odstavci 1 písm. c) přílohy č. 2</a> k zákonu o vnitrozemské plavbě, vodní cestě účelové nebo vodní cestě nesledované, nebo
+                            </li>
+                            <li>
+                                uvedené v seznamu obsaženém v povolení k provozování půjčovny malých plavidel.
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4">
+                        <img src="{{ asset('images/pravidla/hluboka.png') }}" />
+                    </div>
+                </div>
+                <div class="row pt-5">
+                    <div class="col-12">
+                        <p>
+                            Vůdce malého plavidla musí zachovávat přiměřenou opatrnost a chovat se tak, aby nedošlo k ohrožení bezpečnosti a plynulosti plavebního provozu, lidského života nebo zdraví, ke vzniku škody na majetku a aby nezpůsobil nehodu v plavebním provozu nebo překážku na vodní cestě, znečištění vodní cesty nebo jiné poškození životního prostředí, zejména:
+                        </p>
+                        <ul class="text-white">
+                            <li>musí zajistit, že vůdce plavidla ani jiná osoba, která se podílí na obsluze plavidla (např. vázání plavidla) nebude za plavby pod vlivem alkoholu, nebo jiných omamných či psychotropních látek</li>
+                            <li>musí zajistit, aby obsazení plavidla cestujícími nebo zatížení plavidla nákladem a jeho rozmístění na plavidle neohrožovalo bezpečnou plavbu</li>
+                            <li>je povinen řídit se plavebním značením umístěným na hladině, březích a na stavbách na vodní cestě a světelnými a zvukovými signály</li>
+                            <li>nesmí poškozovat plavební značení a jiná plavební zařízení na vodní cestě nebo je používat k vyvazování plavidla</li>
+                            <li>nesmí vyvazovat plavidlo ani za stromy, zábradlí, sloupy, pilíře, patníky, žebříky, svodidla apod.</li>
+                            <li>je povinen užívat při plavbě na plavidle vhodným způsobem optickou a zvukovou signalizaci a další zařízení určené pro zajištění bezpečnosti plavby</li>
+                            <li>je povinen plavbu včas přerušit, pokud by s ohledem k místním podmínkám další plavba nebyla již bezpečnou</li>
+                            <li>je povinen uposlechnout pokynů provozovatele půjčovny nebo pověřeného zaměstnance plavebního úřadu, které mu dá před dosažením nejvyššího povoleného vodního stavu pro plavbu nebo z jiných důvodů, pro které by další plavba již nebyla bezpečná nebo nebyla plynulá</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row pt-5">
+                    <div class="col-12">
+                        <p>
+                            Ve vztahu k ostatním účastníkům plavebního provozu, musí vůdci malých plavidel dodržet další pravidla, zejména:
+                        </p>
+                        <ul class="text-white">
+                            <li>pokud míjí malé plavidlo s vlastním strojním pohonem koupajícího se, obepluje ho ve vzdálenosti alespoň 10 m a pokud možno tak, aby koupající se zůstal mezi malým plavidlem a nejbližším břehem</li>
+                            <li>nesmí křížit směr plavby plavidel, která nejsou malými, ve vzdálenosti menší než je dvojnásobek délky plavidla, které není malým</li>
+                            <li>musí jiným než malým plavidlům vytvořit dostatek místa, aby nemusela měnit svůj směr ani rychlost plavby a nesmí vyžadovat, aby se mu tato plavidla vyhýbala</li>
+                            <li>malé plavidlo s vlastním pohonem musí uvolnit dráhu všem ostatním malým plavidlům</li>
+                            <li>malá plavidla s vlastním strojním pohonem se vzájemně potkávají levými boky</li>
+                            <li>malé plavidlo se proplavuje plavební komorou v menší skupině, nebo samostatně, není-li předpoklad, že do jedné hodiny připluje další plavidlo, které by mohlo být proplaveno současně</li>
+                            <li>v plavební komoře musí vůdce plavidla vypnout motor a zajistit použití odrazníků</li>
+                            <li>v obvodu plavební komory je zakázáno provozovat rybolov</li>
+                            <li>proplavuje-li se malé plavidlo plavební komorou společně s plavidly, která nejsou malými, smí vplout do plavební komory až po těchto plavidlech</li>
+                            <li>po dobu plnění nebo vypouštění plavební komory až do povolení k vyplutí musí být vůdce plavidla na plavidle a zajišťovat povolování a zkracování vyvazovacích lan, aby plavidla nenarážela do zdí, vrat nebo do jiných plavidel a aby nebylo narušeno plynulé proplavení</li>
+                            <li>v obvodu plavební komory je povinen řídit se pokyny obsluhy plavební komory</li>
+                            <li>vůdce plavidla dá při proplouvání plavební komorou přednost plavidlům plavebního úřadu Policie ČR, obecní policie, Celní správy ČR a plavidlům složek integrovaného záchranného systému při jejich signalizaci, dále osobním lodím plujícím podle jízdního řádu, a plavidlům správce vodního toku</li>
+                            <li>vůdce plavidla a členové posádek plavidel nacházejících se v prostoru přístaviště, vývaziště nebo kotviště jsou povinni řídit se pokyny provozovatele, případně správce, směřujícími k zajištění bezpečného provozu v těchto prostorech, zejména řídit se pokyny v souvislosti s vyvazováním plavidel tak, aby nebylo následně nutné polohy vyvázaných plavidel měnit</li>
+                            <li>jsou povinni bez prodlení hlásit Státní plavební správě nehodu, na které měli účast; plavební nehoda se oznamuje telefonicky středisku Říčních informačních služeb, které provozuje Státní plavební správa – tel. č. <a href="tel:412557425">412557425</a>, mobil <a href="tel:606690012">606690012</a>, v době od 07:00 do 19:00 hodin osobně, v době od 19:00 do 07:00 hodin je nutné zanechat hlasový záznam</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row pt-3">
+                    <div class="col-12 text-center">
+                        <img src="{{ asset('images/pravidla/Nejpouzivanejsi-plavebni-znaky.jpg') }}" class="img-fluid"/>
+                        <img src="{{ asset('images/pravidla/Zvukove-signaly.jpg') }}" class="img-fluid pt-5"/>
+                        <img src="{{ asset('images/pravidla/Plovouci-signaly.jpg') }}" class="img-fluid pt-5"/>
+                        <img src="{{ asset('images/pravidla/Mapa-plavebnich-znaku.jpg') }}" class="img-fluid pt-5"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

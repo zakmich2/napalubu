@@ -1,0 +1,80 @@
+{{ form_start(prizeListForm) }}
+<div class="row">
+    <div class="col">	
+        <h4>{{ form_widget(prizeListForm.mainSeasonName) }}</h4>
+        {{ form_widget(prizeListForm.mainSeasonFirstDate) }}
+        {{ form_widget(prizeListForm.mainSeasonSecondDate) }}
+    </div>
+    <div class="col"><h4>{{ form_widget(prizeListForm.topSeasonName) }}</h4>
+            {{ form_widget(prizeListForm.topSeasonFirstDate) }}
+            {{ form_widget(prizeListForm.topSeasonSecondDate) }}
+    </div>
+    <div class="col"><h4>{{ form_widget(prizeListForm.nextSeasonName) }}</h4>
+            {{ form_widget(prizeListForm.nextSeasonFirstDate) }}
+            {{ form_widget(prizeListForm.nextSeasonSecondDate) }}
+    </div>
+</div>
+<div class="row pt-2">
+    <div class="col">
+        <h4>{{ form_widget(prizeListForm.weekName) }}</h4>
+        {{ form_widget(prizeListForm.weekDescription) }}
+    </div>
+    <div class="col">{{ form_widget(prizeListForm.MainSeasonWeekPrize) }}</div>
+    <div class="col">{{ form_widget(prizeListForm.TopSeasonWeekPrize) }}</div>
+    <div class="col">{{ form_widget(prizeListForm.SecondSeasonWeekPrize) }}</div>
+</div>
+<div class="row pt-2">
+    <div class="col">
+        <h4>{{ form_widget(prizeListForm.longWeekName) }}</h4>
+        {{ form_widget(prizeListForm.longWeekDescription) }}
+    </div>
+    <div class="col">{{ form_widget(prizeListForm.MainSeasonLongWeekendPrize) }}</div>
+    <div class="col">{{ form_widget(prizeListForm.TopSeasonLongWeekendPrize) }}</div>
+    <div class="col">{{ form_widget(prizeListForm.SecondSeasonLongWeekendPrize) }}</div>
+</div>
+<div class="row pt-2">
+    <div class="col">
+        <h4>{{ form_widget(prizeListForm.shortWeekName) }}</h4>
+        {{ form_widget(prizeListForm.shortWeekDescription) }}
+    </div>
+    <div class="col">{{ form_widget(prizeListForm.MainSeasonExtraPrize) }}</div>
+    <div class="col">{{ form_widget(prizeListForm.TopSeasonExtraPrize) }}</div>
+    <div class="col">{{ form_widget(prizeListForm.SecondSeasonExtraPrize) }}</div>
+</div>
+<div class="row pt-2">
+    <div class="col">
+        <h4>{{ form_widget(prizeListForm.row4Name) }}</h4>
+        {{ form_widget(prizeListForm.row4Description) }}
+    </div>
+    <div class="col">{{ form_widget(prizeListForm.MainSeasonRow4Prize) }}</div>
+    <div class="col">{{ form_widget(prizeListForm.TopSeasonRow4Prize) }}</div>
+    <div class="col">{{ form_widget(prizeListForm.SecondSeasonRow4Prize) }}</div>
+</div>
+<div class="row pt-2">
+    <div class="col">
+        <h4>{{ form_widget(prizeListForm.row5Name) }}</h4>
+        {{ form_widget(prizeListForm.row5Description) }}
+    </div>
+    <div class="col">{{ form_widget(prizeListForm.MainSeasonRow5Prize) }}</div>
+    <div class="col">{{ form_widget(prizeListForm.TopSeasonRow5Prize) }}</div>
+    <div class="col">{{ form_widget(prizeListForm.SecondSeasonRow5Prize) }}</div>
+</div>
+<div class="row pt-2">
+    <div class="col">
+        <h4>{{ form_widget(prizeListForm.row6Name) }}</h4>
+        {{ form_widget(prizeListForm.row6Description) }}
+    </div>
+    <div class="col">{{ form_widget(prizeListForm.MainSeasonRow6Prize) }}</div>
+    <div class="col">{{ form_widget(prizeListForm.TopSeasonRow6Prize) }}</div>
+    <div class="col">{{ form_widget(prizeListForm.SecondSeasonRow6Prize) }}</div>
+</div>
+<div class="row pt-2">
+    <div class="col-2">
+        {{ form_label(prizeListForm.prizeFrom) }}<br/>
+        {{ form_help(prizeListForm.prizeFrom) }}
+    </div>
+    <div class="col">
+        {{ form_widget(prizeListForm.prizeFrom) }}
+    </div>
+</div>
+{{ form_end(prizeListForm) }}

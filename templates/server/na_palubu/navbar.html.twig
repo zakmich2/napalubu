@@ -1,0 +1,106 @@
+<div class="header large">
+    <nav class="navbar navbar-expand-xl">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ path('homepage') }}">
+                <img src="{{ asset('images/logo/logo.svg') }}" class="img-fluid">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fa fa-bars"></i>
+                <i class="fa fa-times"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item {% if menuItemActivatedIndex == 1 %}active{% endif %}">
+                        <a class="nav-link" href="{{ path('goodToKnow') }}">Co je potřeba vědět</a>
+                        <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                    </li>
+                    <li class="nav-item {% if menuItemActivatedIndex == 2 %}active{% endif %}">
+                        <a class="nav-link" href="{{ path('boatRent') }}">Pronájem lodí</a>
+                        <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                    </li>                    
+                    <li class="nav-item {% if menuItemActivatedIndex == 3 %}active{% endif %}">
+                        <a class="nav-link" href="{{ path('boatRent') }}#captainSail">Kapitánské kurzy</a>
+                        <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                    </li>
+                    <li class="nav-item {% if menuItemActivatedIndex == 4 %}active{% endif %}">
+                        <a class="nav-link" href="{{ path('prizes') }}">Ceník</a>
+                        <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                    </li>
+                    <li class="nav-item {% if menuItemActivatedIndex == 5 %}active{% endif %}">
+                        <a class="nav-link" href="{{ path('sailingRoute') }}">Trasa plavby</a>
+                        <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                    </li>
+                    <li class="nav-item {% if menuItemActivatedIndex == 6 %}active{% endif %}">
+                        <a class="nav-link" href="{{ path('news') }}">Aktuality</a>
+                        <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                    </li>
+                    <li class="nav-item {% if menuItemActivatedIndex == 7 %}active{% endif %}">
+                        <a class="nav-link" href="{{ path('aboutUs') }}">O nás</a>
+                        <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                    </li>
+                    <li class="nav-item {% if menuItemActivatedIndex == 8 %}active{% endif %}">
+                        <a class="nav-link" href="{{ path('contact') }}">Kontakt</a>
+                        <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                    </li>
+                    <li class="nav-item">
+                        {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+                            <a class="nav-link" href="{{ path('accountinfo') }}">
+                            {% else %}
+                                <a class="nav-link" href="javascript:LoadLoginPage();" data-bs-toggle="modal" data-bs-target="#Modal2">
+                                {% endif %}
+                                <img src="{{ asset('images/icons/user.png') }}" class="img-fluid nav-link-user">
+                                <img src="{{ asset('images/icons/user-blue.png') }}" class="img-fluid nav-link-user-blue">
+                                {% if app.user %}
+                                    {% set name = app.user.getName() %}
+                                    {% set surname = app.user.getSurname() %}
+
+                                    {% set initial_jmeno = name|slice(0, 1) %}
+                                    {% set initial_prijmeni = surname|slice(0, 1) %}
+
+                                    {{ (initial_jmeno ~ initial_prijmeni)|upper }}
+                                {% endif %}
+                            </a>
+                    </li>
+                    <li class="nav-item d-xl-none">
+                        <a class="nav-link" href="tel:+420608266677"><i class="fa fa-phone"></i>+420 608 266 677</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</div>                    
+<div class="modal fade modal-login" id="Modal2" tabindex="-1" aria-labelledby="ModalLabel2" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <img src="{{ asset('images/content/oval4.svg') }}" class="modal-login-image-left">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="tab-menu top-menu top-menu-blue">
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <a data-bs-toggle="tab" href="#login" class="nav-link active" aria-selected="true">
+                                Přihlášení
+                                <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a data-bs-toggle="tab" href="#register" class="nav-link">
+                                Registrace
+                                <img src="{{ asset('images/content/line.png') }}" class="nav-link-image">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tab-content">
+                    <div id="login" class="tab-pane fade show active">
+                        <div id="loginModal"></div>
+                    </div>
+                    <div id="register" class="tab-pane fade">
+                        <div id="registerModal"></div>
+                    </div>
+                </div>
+                <img src="{{ asset('images/content/oval2.svg') }}" class="modal-login-image-right">
+            </div>
+        </div>
+    </div>
+</div>
